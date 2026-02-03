@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import Solutions from './pages/Solutions';
 import Blog from './pages/Blog';
 import BookCall from './pages/BookCall';
+import RedirectHandler from './components/RedirectHandler';
 
 const App: React.FC = () => {
   return (
@@ -16,6 +17,10 @@ const App: React.FC = () => {
         <Route path="/blog/:slug" element={<Blog />} /> 
         <Route path="/case-studies" element={<Navigate to="/solutions" replace />} />
         <Route path="/strategy-call" element={<BookCall />} />
+        
+        {/* Cloaked Affiliate Route */}
+        <Route path="/go/:id" element={<RedirectHandler />} />
+        
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>

@@ -1,10 +1,12 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import SEOHead from '../components/SEOHead';
 import { ArrowUpRight } from 'lucide-react';
 
 const solutions = [
   {
+    id: "ai-chatbot",
     category: "Customer Support",
     title: "AI Chatbot Agents",
     description: "Train a custom GPT on your company data to answer 80% of support queries instantly.",
@@ -12,6 +14,7 @@ const solutions = [
     tags: ["Service", "Implementation"]
   },
   {
+    id: "predictive-crm",
     category: "Sales Automation",
     title: "Predictive CRM Integration",
     description: "Connect your lead sources directly to your CRM with automated scoring and follow-up sequences.",
@@ -19,6 +22,7 @@ const solutions = [
     tags: ["SaaS Partnership", "HubSpot/Salesforce"]
   },
   {
+    id: "content-scale",
     category: "Content & Marketing",
     title: "Content Scale Engine",
     description: "Generate SEO-optimized blog posts, social media captions, and newsletters in minutes, not days.",
@@ -26,6 +30,7 @@ const solutions = [
     tags: ["Tool", "Affiliate"]
   },
   {
+    id: "doc-processing",
     category: "Operations",
     title: "Document Processing Pipeline",
     description: "Automate invoice extraction, contract review, and data entry tasks with 99% accuracy.",
@@ -83,10 +88,15 @@ const Solutions: React.FC = () => {
                 </ul>
               </div>
 
-              <button className="w-full flex items-center justify-center bg-white border-2 border-brand-600 text-brand-600 font-bold py-3 px-6 rounded-lg hover:bg-brand-600 hover:text-white transition-all group-hover:shadow-md">
+              <Link 
+                to={`/go/${sol.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center bg-white border-2 border-brand-600 text-brand-600 font-bold py-3 px-6 rounded-lg hover:bg-brand-600 hover:text-white transition-all group-hover:shadow-md"
+              >
                 Learn More
                 <ArrowUpRight className="ml-2 h-4 w-4" />
-              </button>
+              </Link>
             </div>
           ))}
         </div>
