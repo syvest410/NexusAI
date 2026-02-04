@@ -5,24 +5,32 @@ export interface AffiliateLink {
 }
 
 export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
-  "ai-chatbot": {
-    url: "https://www.intercom.com/ai-bot",
-    name: "Intercom AI",
-    description: "AI-first customer service platform"
+  // TIER 1: Core Money Makers (High Retention / High Ticket)
+  "gohighlevel": {
+    url: "https://www.gohighlevel.com/", 
+    name: "HighLevel",
+    description: "The #1 All-In-One Sales & Marketing Automation Platform"
   },
-  "predictive-crm": {
-    url: "https://www.hubspot.com/products/crm",
-    name: "HubSpot CRM",
-    description: "Customer relationship management platform"
+  "hubspot": {
+    url: "https://www.hubspot.com/",
+    name: "HubSpot",
+    description: "Enterprise-Grade CRM & Marketing Suite"
   },
-  "content-scale": {
-    url: "https://jasper.ai/",
-    name: "Jasper AI",
-    description: "AI marketing copilot"
+  "customgpt": {
+    url: "https://customgpt.ai/",
+    name: "CustomGPT.ai",
+    description: "Business-Grade AI Chatbot Trained on Your Data"
   },
-  "doc-processing": {
-    url: "https://www.docparser.com/",
-    name: "Docparser",
-    description: "Document parsing automation"
+
+  // TIER 2: Authority & Traffic (Supporting Tools)
+  "surfer": {
+    url: "https://surferseo.com/",
+    name: "Surfer SEO",
+    description: "AI-Driven SEO Strategy & Content Intelligence"
+  },
+  "adcreative": {
+    url: "https://adcreative.ai/",
+    name: "AdCreative.ai",
+    description: "High-Conversion Ad Creative Automation"
   }
 };

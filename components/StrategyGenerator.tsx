@@ -1,39 +1,37 @@
 import React, { useState, useEffect } from 'react';
 import { generateStrategy, StrategyResponse } from '../services/geminiService';
-import { Loader2, Sparkles, Rocket, Target, TrendingUp, RefreshCcw, CheckCircle } from 'lucide-react';
+import { Loader2, Sparkles, Rocket, Target, TrendingUp, RefreshCcw, CheckCircle, Download, User, Briefcase, Building, AlertCircle } from 'lucide-react';
 
 const StrategyGenerator: React.FC = () => {
   const [industry, setIndustry] = useState('');
   const [size, setSize] = useState('1-10 Employees');
+  const [role, setRole] = useState('');
   const [painPoint, setPainPoint] = useState('');
   const [email, setEmail] = useState('');
   
   const [loading, setLoading] = useState(false);
-  const [loadingStep, setLoadingStep] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<StrategyResponse | null>(null);
   const [error, setError] = useState('');
 
-  // Loading text animation
+  // Progress Bar Animation
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
     if (loading) {
-      const steps = [
-        "Analyzing industry trends...",
-        "Identifying bottleneck patterns...",
-        "Selecting optimal AI tools...",
-        "Calculating ROI projections..."
-      ];
-      setLoadingStep(0);
+      setProgress(0);
       interval = setInterval(() => {
-        setLoadingStep((prev) => (prev + 1) % steps.length);
-      }, 1500);
+        setProgress((prev) => {
+          if (prev >= 90) return prev; // Hold at 90% until done
+          return prev + 10;
+        });
+      }, 300);
     }
     return () => clearInterval(interval);
   }, [loading]);
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !industry || !painPoint) {
+    if (!email || !industry || !painPoint || !role) {
       setError("Please fill in all fields to generate your plan.");
       return;
     }
@@ -42,22 +40,23 @@ const StrategyGenerator: React.FC = () => {
     setLoading(true);
     setResult(null);
 
-    const data = await generateStrategy(industry, size, painPoint);
+    const data = await generateStrategy(industry, size, painPoint, role);
     
     if (data) {
-      setResult(data);
+      setProgress(100);
+      setTimeout(() => {
+        setResult(data);
+        setLoading(false);
+      }, 500); // Small delay to show 100%
     } else {
       setError("We couldn't generate a plan at this moment. Please try again.");
+      setLoading(false);
     }
-    setLoading(false);
   };
 
-  const loadingMessages = [
-    "Analyzing industry trends...",
-    "Identifying bottleneck patterns...",
-    "Selecting optimal AI tools...",
-    "Calculating ROI projections..."
-  ];
+  const downloadReport = () => {
+    alert("Report downloaded to your device (Simulation)");
+  };
 
   return (
     <div className="bg-brand-900 rounded-3xl p-6 md:p-12 text-white overflow-hidden relative shadow-2xl border border-brand-700">
@@ -68,7 +67,7 @@ const StrategyGenerator: React.FC = () => {
       {!result ? (
         <div className="relative z-10 transition-opacity duration-500 ease-in-out">
           <div className="flex items-center space-x-3 mb-6">
-            <div className="bg-brand-800 p-2 rounded-lg">
+            <div className="bg-brand-800 p-2 rounded-lg border border-brand-600">
               <Sparkles className="text-yellow-400 h-6 w-6" />
             </div>
             <h3 className="text-2xl font-bold">Free AI Readiness Assessment</h3>
@@ -77,10 +76,24 @@ const StrategyGenerator: React.FC = () => {
             Our agent analyzes your specific constraints to generate a 3-step automation roadmap. <span className="text-white font-semibold">No generic advice.</span>
           </p>
           
-          <form onSubmit={handleGenerate} className="space-y-5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <form onSubmit={handleGenerate} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-brand-200">Industry</label>
+                <label className="flex items-center text-sm font-medium text-brand-200">
+                  <User className="w-4 h-4 mr-2" /> Your Role
+                </label>
+                <input 
+                  type="text" 
+                  placeholder="e.g. CEO, Sales Manager, Founder" 
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="flex items-center text-sm font-medium text-brand-200">
+                   <Briefcase className="w-4 h-4 mr-2" /> Industry
+                </label>
                 <input 
                   type="text" 
                   placeholder="e.g. Real Estate, Dental, Logistics" 
@@ -90,7 +103,9 @@ const StrategyGenerator: React.FC = () => {
                 />
               </div>
               <div className="space-y-2">
-                 <label className="text-sm font-medium text-brand-200">Company Size</label>
+                 <label className="flex items-center text-sm font-medium text-brand-200">
+                   <Building className="w-4 h-4 mr-2" /> Company Size
+                 </label>
                 <select 
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
                   value={size}
@@ -102,17 +117,18 @@ const StrategyGenerator: React.FC = () => {
                   <option value="200+ Employees">200+ Employees (Enterprise)</option>
                 </select>
               </div>
-            </div>
-            
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-brand-200">Biggest Operational Bottleneck</label>
-              <textarea 
-                placeholder="e.g. My sales team spends 4 hours a day manually entering data into Salesforce and answering the same FAQ emails."
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all resize-none"
-                rows={3}
-                value={painPoint}
-                onChange={(e) => setPainPoint(e.target.value)}
-              ></textarea>
+              <div className="space-y-2">
+                <label className="flex items-center text-sm font-medium text-brand-200">
+                  <AlertCircle className="w-4 h-4 mr-2" /> Biggest Bottleneck
+                </label>
+                <input 
+                   type="text"
+                   placeholder="e.g. Manual data entry, support tickets..."
+                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
+                   value={painPoint}
+                   onChange={(e) => setPainPoint(e.target.value)}
+                />
+              </div>
             </div>
             
             <div className="pt-2">
@@ -133,7 +149,7 @@ const StrategyGenerator: React.FC = () => {
                   {loading ? (
                     <div className="flex items-center">
                        <Loader2 className="animate-spin h-5 w-5 mr-2" />
-                       Processing...
+                       Generating...
                     </div>
                   ) : "Generate Roadmap"}
                 </button>
@@ -141,9 +157,12 @@ const StrategyGenerator: React.FC = () => {
             </div>
 
             {loading && (
-              <div className="flex items-center justify-center pt-2 text-brand-200 text-sm animate-pulse">
-                <Sparkles className="w-4 h-4 mr-2" />
-                {loadingMessages[loadingStep]}
+              <div className="w-full bg-brand-800 rounded-full h-2.5 mt-4">
+                <div 
+                  className="bg-brand-400 h-2.5 rounded-full transition-all duration-300" 
+                  style={{ width: `${progress}%` }}
+                ></div>
+                <p className="text-center text-xs text-brand-300 mt-2">Analyzing {industry} trends...</p>
               </div>
             )}
             
@@ -156,60 +175,75 @@ const StrategyGenerator: React.FC = () => {
         </div>
       ) : (
         <div className="relative z-10 animate-fade-in-up">
-          <div className="flex justify-between items-start mb-8 pb-6 border-b border-brand-700">
+          <div className="flex flex-col md:flex-row justify-between items-start mb-8 pb-6 border-b border-brand-700 gap-4">
             <div>
-              <h3 className="text-3xl font-bold mb-2">Custom Automation Plan</h3>
-              <p className="text-brand-200 text-sm">Based on {industry} industry standards</p>
+              <div className="flex items-center space-x-2 mb-2">
+                 <span className="bg-brand-500/20 text-brand-200 text-xs font-bold px-2 py-1 rounded border border-brand-500/30 uppercase">
+                    Custom Report for {role}
+                 </span>
+              </div>
+              <h3 className="text-3xl font-bold mb-2">Automation Strategy</h3>
+              <p className="text-brand-200 text-sm">Sector: {industry} • Size: {size}</p>
             </div>
-            <button 
-              onClick={() => setResult(null)} 
-              className="group flex items-center text-sm text-brand-200 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg"
-            >
-              <RefreshCcw className="w-4 h-4 mr-2 group-hover:-rotate-180 transition-transform duration-500" /> Start Over
-            </button>
+            <div className="flex gap-2">
+               <button 
+                onClick={downloadReport}
+                className="group flex items-center text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 transition-colors px-4 py-2 rounded-lg shadow-md"
+              >
+                <Download className="w-4 h-4 mr-2" /> Download PDF
+              </button>
+              <button 
+                onClick={() => setResult(null)} 
+                className="group flex items-center text-sm text-brand-200 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg"
+              >
+                <RefreshCcw className="w-4 h-4 mr-2 group-hover:-rotate-180 transition-transform duration-500" /> Start Over
+              </button>
+            </div>
           </div>
 
-          <div className="mb-8 bg-brand-800/50 p-6 rounded-xl border border-brand-700">
-            <h4 className="text-brand-300 text-xs font-bold uppercase tracking-wider mb-2">Executive Summary</h4>
+          <div className="mb-8 bg-brand-800/50 p-6 rounded-xl border border-brand-700 shadow-inner">
+            <h4 className="text-brand-300 text-xs font-bold uppercase tracking-wider mb-2 flex items-center">
+              <Sparkles className="w-3 h-3 mr-1" /> Executive Summary
+            </h4>
             <p className="text-lg leading-relaxed font-medium text-white">{result.executiveSummary}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {/* Quick Win Card */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-brand-400 transition-colors">
-              <div className="bg-green-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-green-400">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-green-400/50 transition-colors group">
+              <div className="bg-green-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-green-400 group-hover:scale-110 transition-transform">
                 <Rocket className="h-6 w-6" />
               </div>
               <h4 className="text-xl font-bold mb-2">Immediate Win</h4>
               <div className="h-1 w-12 bg-green-500 rounded-full mb-4"></div>
-              <h5 className="font-semibold text-brand-100 mb-2">{result.quickWin.title}</h5>
-              <p className="text-sm text-brand-200 mb-4">{result.quickWin.description}</p>
-              <div className="mt-auto inline-block bg-green-900/40 text-green-300 text-xs font-bold px-2 py-1 rounded border border-green-500/30">
+              <h5 className="font-semibold text-brand-100 mb-2 min-h-[3rem]">{result.quickWin.title}</h5>
+              <p className="text-sm text-brand-200 mb-4 leading-relaxed">{result.quickWin.description}</p>
+              <div className="mt-auto inline-block bg-green-900/40 text-green-300 text-xs font-bold px-3 py-1.5 rounded border border-green-500/30">
                  Tool: {result.quickWin.tool}
               </div>
             </div>
 
             {/* Strategic Play Card */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-brand-400 transition-colors">
-              <div className="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-blue-400">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-blue-400/50 transition-colors group">
+              <div className="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-blue-400 group-hover:scale-110 transition-transform">
                 <Target className="h-6 w-6" />
               </div>
               <h4 className="text-xl font-bold mb-2">Long Term Play</h4>
               <div className="h-1 w-12 bg-blue-500 rounded-full mb-4"></div>
-              <h5 className="font-semibold text-brand-100 mb-2">{result.longTermPlay.title}</h5>
-              <p className="text-sm text-brand-200">{result.longTermPlay.description}</p>
+              <h5 className="font-semibold text-brand-100 mb-2 min-h-[3rem]">{result.longTermPlay.title}</h5>
+              <p className="text-sm text-brand-200 leading-relaxed">{result.longTermPlay.description}</p>
             </div>
 
             {/* ROI Card */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-brand-400 transition-colors">
-              <div className="bg-purple-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-purple-400">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-purple-400/50 transition-colors group">
+              <div className="bg-purple-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-purple-400 group-hover:scale-110 transition-transform">
                 <TrendingUp className="h-6 w-6" />
               </div>
               <h4 className="text-xl font-bold mb-2">Projected Impact</h4>
               <div className="h-1 w-12 bg-purple-500 rounded-full mb-4"></div>
               <div className="text-3xl font-bold text-white mb-1">{result.roiAnalysis.timeSaved}</div>
               <p className="text-xs text-brand-200 uppercase tracking-wide mb-3">Time Saved</p>
-              <p className="text-sm text-brand-200 border-t border-white/10 pt-3">
+              <p className="text-sm text-brand-200 border-t border-white/10 pt-3 leading-relaxed">
                 {result.roiAnalysis.description}
               </p>
             </div>

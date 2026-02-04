@@ -94,6 +94,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 <li><Link to="/blog" className="hover:text-white transition">Blog</Link></li>
                 <li><Link to="/case-studies" className="hover:text-white transition">Case Studies</Link></li>
                 <li><Link to="/tools" className="hover:text-white transition">Tools Comparison</Link></li>
+                <li><Link to="/contact" className="hover:text-white transition">Contact Us</Link></li>
               </ul>
             </div>
 

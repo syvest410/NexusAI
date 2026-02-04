@@ -21,15 +21,15 @@ export interface StrategyResponse {
   };
 }
 
-export const generateStrategy = async (industry: string, businessSize: string, painPoint: string): Promise<StrategyResponse | null> => {
+export const generateStrategy = async (industry: string, businessSize: string, painPoint: string, role: string): Promise<StrategyResponse | null> => {
   // Graceful fallback if no API key is present in the environment
   if (!apiKey) {
     console.warn("API Key missing. Returning mock data for demo purposes.");
     return {
-      executiveSummary: "API Key missing. Displaying demo content. Automation is critical for scaling without headcount.",
+      executiveSummary: `As a ${role} in ${industry}, your focus is efficiency. Automation is critical for scaling without headcount in a ${businessSize} organization.`,
       quickWin: {
         title: "Automate Lead Intake",
-        description: "Connect your web forms to Slack and your CRM instantly.",
+        description: "Connect your web forms to Slack and your CRM instantly to reduce response time.",
         tool: "Zapier + HubSpot"
       },
       longTermPlay: {
@@ -47,12 +47,13 @@ export const generateStrategy = async (industry: string, businessSize: string, p
     const prompt = `
       You are an expert Enterprise AI CTO.
       Analyze the following business profile:
+      - Role of User: ${role}
       - Industry: ${industry}
       - Size: ${businessSize}
       - Core Pain Point: ${painPoint}
 
-      Generate a specific automation strategy.
-      1. Summary: A 1-sentence punchy diagnosis.
+      Generate a specific automation strategy tailored to this person's role.
+      1. Summary: A 1-sentence punchy diagnosis addressing the ${role}.
       2. Quick Win: A specific "Low Hanging Fruit" automation they can build in 24 hours. Be specific about tools (e.g. Zapier, Make, ChatGPT).
       3. Long Term Play: A strategic AI implementation for the next 6 months.
       4. ROI: Estimate time saved per week.
