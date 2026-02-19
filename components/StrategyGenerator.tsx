@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { generateStrategy, StrategyResponse } from '../services/geminiService';
-import { Loader2, Sparkles, Rocket, Target, TrendingUp, RefreshCcw, CheckCircle, Download, User, Briefcase, Building, AlertCircle } from 'lucide-react';
+import { Loader2, Sparkles, Rocket, Target, TrendingUp, RefreshCcw, CheckCircle, Download, User, Briefcase, Building, AlertCircle, Share2 } from 'lucide-react';
 
 const StrategyGenerator: React.FC = () => {
   const [industry, setIndustry] = useState('');
@@ -8,11 +8,14 @@ const StrategyGenerator: React.FC = () => {
   const [role, setRole] = useState('');
   const [painPoint, setPainPoint] = useState('');
   const [email, setEmail] = useState('');
+  const [channel, setChannel] = useState('Email');
   
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<StrategyResponse | null>(null);
   const [error, setError] = useState('');
+
+  const resultRef = useRef<HTMLDivElement>(null);
 
   // Progress Bar Animation
   useEffect(() => {
@@ -40,14 +43,18 @@ const StrategyGenerator: React.FC = () => {
     setLoading(true);
     setResult(null);
 
-    const data = await generateStrategy(industry, size, painPoint, role);
+    const data = await generateStrategy(industry, size, painPoint, role, channel);
     
     if (data) {
       setProgress(100);
       setTimeout(() => {
         setResult(data);
         setLoading(false);
-      }, 500); // Small delay to show 100%
+        // Scroll results into view after render
+        setTimeout(() => {
+          resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }, 500); 
     } else {
       setError("We couldn't generate a plan at this moment. Please try again.");
       setLoading(false);
@@ -55,7 +62,49 @@ const StrategyGenerator: React.FC = () => {
   };
 
   const downloadReport = () => {
-    alert("Report downloaded to your device (Simulation)");
+    if (!result) return;
+
+    const content = `
+NEXUS AI - STRATEGIC AUTOMATION ROADMAP
+=======================================
+Generated for: ${role} @ ${size} Company
+Sector: ${industry}
+Focus: ${painPoint}
+Format Preference: ${channel}
+Date: ${new Date().toLocaleDateString()}
+
+1. EXECUTIVE SUMMARY
+--------------------
+${result.executiveSummary}
+
+2. IMMEDIATE WIN (24-48 Hours)
+------------------------------
+Title: ${result.quickWin.title}
+Tool: ${result.quickWin.tool}
+Action: ${result.quickWin.description}
+
+3. LONG TERM PLAY (6 Months)
+----------------------------
+Strategy: ${result.longTermPlay.title}
+Vision: ${result.longTermPlay.description}
+
+4. PROJECTED IMPACT
+-------------------
+Time Saved: ${result.roiAnalysis.timeSaved}
+Analysis: ${result.roiAnalysis.description}
+
+---------------------------------------
+Ready to build this? Book a call: https://nexusai.demo/strategy-call
+    `;
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `NexusAI_Strategy_${industry.replace(/\s+/g, '_')}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -80,7 +129,7 @@ const StrategyGenerator: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="flex items-center text-sm font-medium text-brand-200">
-                  <User className="w-4 h-4 mr-2" /> Your Role
+                  <User className="w-4 h-4 mr-2" /> Your Role <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input 
                   type="text" 
@@ -88,11 +137,12 @@ const StrategyGenerator: React.FC = () => {
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
+                  required
                 />
               </div>
               <div className="space-y-2">
                 <label className="flex items-center text-sm font-medium text-brand-200">
-                   <Briefcase className="w-4 h-4 mr-2" /> Industry
+                   <Briefcase className="w-4 h-4 mr-2" /> Industry <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input 
                   type="text" 
@@ -100,6 +150,7 @@ const StrategyGenerator: React.FC = () => {
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
+                  required
                 />
               </div>
               <div className="space-y-2">
@@ -118,8 +169,22 @@ const StrategyGenerator: React.FC = () => {
                 </select>
               </div>
               <div className="space-y-2">
+                 <label className="flex items-center text-sm font-medium text-brand-200">
+                   <Share2 className="w-4 h-4 mr-2" /> Preferred Format
+                 </label>
+                <select 
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
+                  value={channel}
+                  onChange={(e) => setChannel(e.target.value)}
+                >
+                  <option value="Email">Email Report</option>
+                  <option value="Slack">Slack Integration</option>
+                  <option value="PDF">Download PDF</option>
+                </select>
+              </div>
+              <div className="space-y-2 md:col-span-2">
                 <label className="flex items-center text-sm font-medium text-brand-200">
-                  <AlertCircle className="w-4 h-4 mr-2" /> Biggest Bottleneck
+                  <AlertCircle className="w-4 h-4 mr-2" /> Biggest Bottleneck <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input 
                    type="text"
@@ -127,12 +192,13 @@ const StrategyGenerator: React.FC = () => {
                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                    value={painPoint}
                    onChange={(e) => setPainPoint(e.target.value)}
+                   required
                 />
               </div>
             </div>
             
             <div className="pt-2">
-              <label className="text-sm font-medium text-brand-200 mb-2 block">Where should we send the detailed report?</label>
+              <label className="text-sm font-medium text-brand-200 mb-2 block">Where should we send the detailed report? <span className="text-red-400 ml-1">*</span></label>
               <div className="flex flex-col md:flex-row gap-4">
                 <input 
                   type="email" 
@@ -140,6 +206,7 @@ const StrategyGenerator: React.FC = () => {
                   className="flex-grow px-4 py-3 rounded-xl bg-white text-dark-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-400 shadow-lg"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  required
                 />
                 <button 
                   type="submit" 
@@ -174,7 +241,7 @@ const StrategyGenerator: React.FC = () => {
           </form>
         </div>
       ) : (
-        <div className="relative z-10 animate-fade-in-up">
+        <div className="relative z-10 animate-fade-in-up" ref={resultRef}>
           <div className="flex flex-col md:flex-row justify-between items-start mb-8 pb-6 border-b border-brand-700 gap-4">
             <div>
               <div className="flex items-center space-x-2 mb-2">
@@ -190,7 +257,7 @@ const StrategyGenerator: React.FC = () => {
                 onClick={downloadReport}
                 className="group flex items-center text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 transition-colors px-4 py-2 rounded-lg shadow-md"
               >
-                <Download className="w-4 h-4 mr-2" /> Download PDF
+                <Download className="w-4 h-4 mr-2" /> Download Report
               </button>
               <button 
                 onClick={() => setResult(null)} 

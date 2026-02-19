@@ -21,7 +21,7 @@ export interface StrategyResponse {
   };
 }
 
-export const generateStrategy = async (industry: string, businessSize: string, painPoint: string, role: string): Promise<StrategyResponse | null> => {
+export const generateStrategy = async (industry: string, businessSize: string, painPoint: string, role: string, channel: string): Promise<StrategyResponse | null> => {
   // Graceful fallback if no API key is present in the environment
   if (!apiKey) {
     console.warn("API Key missing. Returning mock data for demo purposes.");
@@ -51,8 +51,13 @@ export const generateStrategy = async (industry: string, businessSize: string, p
       - Industry: ${industry}
       - Size: ${businessSize}
       - Core Pain Point: ${painPoint}
+      - Preferred Communication Channel: ${channel}
 
       Generate a specific automation strategy tailored to this person's role.
+      Note: The user prefers receiving info via ${channel}. 
+      - If 'Slack', emphasize Slack-based alerts or bots in the Quick Win.
+      - If 'Email', emphasize automated reporting or digest workflows.
+      
       1. Summary: A 1-sentence punchy diagnosis addressing the ${role}.
       2. Quick Win: A specific "Low Hanging Fruit" automation they can build in 24 hours. Be specific about tools (e.g. Zapier, Make, ChatGPT).
       3. Long Term Play: A strategic AI implementation for the next 6 months.
