@@ -1,7 +1,6 @@
 import { GoogleGenAI, Type, GenerateContentResponse } from "@google/genai";
 
 const apiKey = process.env.API_KEY || '';
-const ai = new GoogleGenAI({ apiKey });
 
 // Define the interface for the structured response
 export interface StrategyResponse {
@@ -44,6 +43,8 @@ export const generateStrategy = async (industry: string, businessSize: string, p
   }
 
   try {
+    const ai = new GoogleGenAI({ apiKey });
+    
     const prompt = `
       You are an expert Enterprise AI CTO.
       Analyze the following business profile:
@@ -100,8 +101,11 @@ export const generateStrategy = async (industry: string, businessSize: string, p
       }
     });
 
-    const jsonStr = response.text;
+    let jsonStr = response.text;
     if (!jsonStr) throw new Error("Empty response from AI");
+
+    // Clean markdown code blocks if present
+    jsonStr = jsonStr.replace(/```json\n?|\n?```/g, "").trim();
     
     return JSON.parse(jsonStr) as StrategyResponse;
 
