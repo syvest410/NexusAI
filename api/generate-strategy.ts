@@ -83,7 +83,7 @@ async function enforceRateLimit(req: any, res: any): Promise<boolean> {
   const key = `nexusai:strategy:rate:${ipHash}`;
 
   try {
-    const response = await fetch(`${redisUrl.replace(/\\/$/, "")}/pipeline`, {
+    const response = await fetch(`${redisUrl.endsWith("/") ? redisUrl.slice(0, -1) : redisUrl}/pipeline`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${redisToken}`,
@@ -264,8 +264,9 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  if (!(await enforceRateLimit(req, res))) return;\n\n  const body = req.body ?? {};
-  const { industry, businessSize, painPoint, role, channel } = body;
+  if (!(await enforceRateLimit(req, res))) return;
+
+  const body = req.body ?? {};
 
   if (
     !isText(industry) ||
