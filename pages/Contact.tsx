@@ -13,7 +13,7 @@ const Contact: React.FC = () => {
     <Layout>
       <SEOHead
         title="Discuss a website or automation project"
-        description="Tell NexusAI what your business needs to improve. Start with a practical conversation about your website, lead follow-up or workflows."
+        description="Tell Umsetzia what your business needs to improve. Start with a practical conversation about your website, lead follow-up or workflows."
       />
 
       <section className="bg-dark-900 py-16 text-white">
