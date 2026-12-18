@@ -39,7 +39,7 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
   const subject = callRequest ? 'Introductory call request' : defaultTopic;
 
   const emailBody = useMemo(() => [
-    callRequest ? 'Introductory call request' : 'NexusAI project enquiry',
+    callRequest ? 'Introductory call request' : 'Umsetzia project enquiry',
     '',
     `Name: ${name}`,
     `Email: ${email}`,
@@ -64,7 +64,7 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!CONTACT_EMAIL) {
-      setStatus('The NexusAI business inbox has not been configured yet. Your details have not been sent or stored.');
+      setStatus('The Umsetzia business inbox has not been configured yet. Your details have not been sent or stored.');
       return;
     }
 
@@ -126,7 +126,7 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
 
       {!CONTACT_EMAIL && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="status">
-          The business inbox is not connected yet. You can copy your enquiry, but it cannot be sent from this page until the official NexusAI email address is configured.
+          The business inbox is not connected yet. You can copy your enquiry, but it cannot be sent from this page until the official Umsetzia email address is configured.
         </p>
       )}
 
