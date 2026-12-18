@@ -45,9 +45,10 @@ const Contact: React.FC = () => {
               </div>
             </div>
           </div>
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950">
-            <strong>Contact details are being finalised.</strong>
-            <p className="mt-2">The live business email address and legal business details have not been configured yet. The form will not pretend to send a message while the inbox is missing.</p>
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 text-sm leading-relaxed text-gray-700">
+            <strong className="text-gray-900">Email contact</strong>
+            <p className="mt-2">You can reach Umsetzia at <a className="font-semibold text-brand-700 underline" href="mailto:support.umsetzia@gmail.com">support.umsetzia@gmail.com</a>.</p>
+            <p className="mt-2">The enquiry form opens a draft in your own email app. Review the details and press Send there; nothing is sent automatically by this website.</p>
           </div>
         </aside>
 
