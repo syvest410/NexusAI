@@ -205,6 +205,18 @@ Use this roadmap as a starting point. Validate the assumptions and scope any imp
               <strong className="text-white">No email address needed.</strong> The result appears on this page and can be downloaded as a text file. Your answers are sent to the configured AI provider to generate the result; do not enter passwords, payment information or sensitive personal data.
             </div>
 
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex w-full items-center justify-center rounded-xl bg-brand-500 px-7 py-4 font-bold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+            >
+              {loading ? (
+                <><Loader2 className="mr-2 h-5 w-5 animate-spin" />Generating roadmap...</>
+              ) : (
+                <><Sparkles className="mr-2 h-5 w-5" />Generate my workflow roadmap</>
+              )}
+            </button>
+
             {loading && (
               <div className="w-full bg-brand-800 rounded-full h-2.5 mt-4">
                 <div
