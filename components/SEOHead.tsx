@@ -1,7 +1,7 @@
 import React from 'react';
 import { MetaSEO } from '../types';
 
-const SEOHead: React.FC<MetaSEO> = ({ title, description, canonical, schema }) => {
+const SEOHead: React.FC<MetaSEO> = ({ title, description, canonical, schema, noIndex = false }) => {
   const siteTitle = "Umsetzia | Websites & Workflow Automation";
   const fullTitle = `${title} | ${siteTitle}`;
 
@@ -12,7 +12,7 @@ const SEOHead: React.FC<MetaSEO> = ({ title, description, canonical, schema }) =
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={noIndex ? "noindex,nofollow" : "index,follow"} />
       {canonical && <link rel="canonical" href={canonical} />}
       {schema && (
         <script type="application/ld+json">
