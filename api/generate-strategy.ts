@@ -267,6 +267,7 @@ export default async function handler(req: any, res: any) {
   if (!(await enforceRateLimit(req, res))) return;
 
   const body = req.body ?? {};
+  const { industry, businessSize, painPoint, role, channel } = body;
 
   if (
     !isText(industry) ||
