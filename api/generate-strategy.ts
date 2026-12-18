@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
+import { createHash } from "node:crypto";
 
 const MAX_FIELD_LENGTH = 500;
 const allowedChannels = new Set(["Email", "Slack", "PDF"]);
@@ -54,6 +55,77 @@ const strategyJsonSchema = {
   },
   required: ["executiveSummary", "quickWin", "longTermPlay", "roiAnalysis"]
 } as const;
+
+
+const RATE_LIMIT_WINDOW_SECONDS = 60;
+const RATE_LIMIT_MAX_REQUESTS = 10;
+const RATE_LIMIT_SCRIPT = [
+  "local count = redis.call('INCR', KEYS[1])",
+  "if count == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end",
+  "return count"
+].join("\\n");
+
+async function enforceRateLimit(req: any, res: any): Promise<boolean> {
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (!redisUrl || !redisToken) {
+    console.error("AI endpoint unavailable: Upstash rate limiting is not configured.");
+    res.status(503).json({ error: "The AI service is temporarily unavailable. Please try again later." });
+    return false;
+  }
+
+  const forwardedFor = req.headers["x-forwarded-for"];
+  const clientIp = typeof forwardedFor === "string"
+    ? forwardedFor.split(",")[0].trim()
+    : "unknown";
+  const ipHash = createHash("sha256").update(clientIp).digest("hex");
+  const key = `nexusai:strategy:rate:${ipHash}`;
+
+  try {
+    const response = await fetch(`${redisUrl.replace(/\\/$/, "")}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${redisToken}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify([[
+        "EVAL",
+        RATE_LIMIT_SCRIPT,
+        "1",
+        key,
+        String(RATE_LIMIT_WINDOW_SECONDS)
+      ]])
+    });
+
+    if (!response.ok) {
+      console.error("Rate-limit service returned HTTP", response.status);
+      res.status(503).json({ error: "The AI service is temporarily unavailable. Please try again later." });
+      return false;
+    }
+
+    const result = await response.json();
+    const count = Number(result?.[0]?.result);
+
+    if (!Number.isFinite(count)) {
+      console.error("Rate-limit service returned an invalid result.");
+      res.status(503).json({ error: "The AI service is temporarily unavailable. Please try again later." });
+      return false;
+    }
+
+    if (count > RATE_LIMIT_MAX_REQUESTS) {
+      res.setHeader("Retry-After", String(RATE_LIMIT_WINDOW_SECONDS));
+      res.status(429).json({ error: "Too many strategy requests. Please wait a minute and try again." });
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Rate-limit check failed:", error);
+    res.status(503).json({ error: "The AI service is temporarily unavailable. Please try again later." });
+    return false;
+  }
+}
 
 function isText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0 && value.length <= MAX_FIELD_LENGTH;
@@ -192,7 +264,7 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const body = req.body ?? {};
+  if (!(await enforceRateLimit(req, res))) return;\n\n  const body = req.body ?? {};
   const { industry, businessSize, painPoint, role, channel } = body;
 
   if (
