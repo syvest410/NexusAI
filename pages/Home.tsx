@@ -50,7 +50,7 @@ const Home: React.FC = () => {
     <Layout>
       <SEOHead
         title="Websites and practical automation for small businesses"
-        description="NexusAI helps small businesses in Germany improve their websites, enquiry handling and repetitive workflows with practical digital systems."
+        description="Umsetzia helps small businesses in Germany improve their websites, enquiry handling and repetitive workflows with practical digital systems."
       />
 
       <section className="relative overflow-hidden bg-white py-20 md:py-28">
@@ -66,7 +66,7 @@ const Home: React.FC = () => {
               More time for customers.
             </h1>
             <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-gray-600 md:text-xl">
-              NexusAI helps small businesses in Germany improve how they attract, respond to and serve customers — with useful websites, better enquiry handling and automation designed around real work.
+              Umsetzia helps small businesses in Germany improve how they attract, respond to and serve customers — with useful websites, better enquiry handling and automation designed around real work.
             </p>
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <Link to="/contact" className="inline-flex items-center justify-center rounded-xl bg-brand-600 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/20 transition hover:bg-brand-700">
@@ -120,7 +120,7 @@ const Home: React.FC = () => {
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-300">Who we are testing the offer with</p>
             <h2 className="text-3xl font-bold md:text-4xl">Three business types. Different problems. One practical approach.</h2>
-            <p className="mt-4 text-lg leading-relaxed text-brand-100">NexusAI is starting in Germany and validating these customer groups before narrowing the offer. These are example use cases, not claimed client results.</p>
+            <p className="mt-4 text-lg leading-relaxed text-brand-100">Umsetzia is starting in Germany and validating these customer groups before narrowing the offer. These are example use cases, not claimed client results.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {segments.map((segment) => (
