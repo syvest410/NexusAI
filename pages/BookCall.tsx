@@ -8,7 +8,7 @@ const BookCall: React.FC = () => (
   <Layout>
     <SEOHead
       title="Request an introductory call"
-      description="Request an introductory conversation with NexusAI about a website, lead follow-up or workflow automation project."
+      description="Request an introductory conversation with Umsetzia about a website, lead follow-up or workflow automation project."
     />
 
     <section className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
