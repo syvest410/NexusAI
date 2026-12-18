@@ -63,7 +63,7 @@ const RATE_LIMIT_SCRIPT = [
   "local count = redis.call('INCR', KEYS[1])",
   "if count == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end",
   "return count"
-].join("\\n");
+].join("\n");
 
 async function enforceRateLimit(req: any, res: any): Promise<boolean> {
   const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
