@@ -31,3 +31,13 @@ Supported strategy providers:
 Set `AI_PROVIDER` separately for Preview and Production in Vercel. Only configure the key for the selected provider. OpenAI requests use the Responses API with Structured Outputs and `store: false`.
 
 Anthropic Claude and additional providers are intentionally not enabled yet. Add them through the same server-side provider adapter after comparing quality, latency, privacy requirements, and actual per-task cost. The browser must never choose a provider or submit provider credentials.
+
+
+### Required rate-limit configuration
+
+The public strategy endpoint fails closed unless Upstash Redis rate limiting is configured. Create a Redis database in Upstash and add these server-side Vercel Environment Variables for Preview, Production, and Development:
+
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+
+The endpoint allows 10 strategy requests per minute per client IP (the IP is SHA-256 hashed before it is used as a Redis key). If the rate-limit service is unavailable, the endpoint returns HTTP 503 rather than processing an unmetered paid AI request. Do not expose either value to the browser or commit them to Git.
