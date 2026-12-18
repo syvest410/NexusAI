@@ -1,4 +1,4 @@
-import generateStrategy from "./generate-strategy";
+import generateStrategy from "./generate-strategy.ts";
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "GET") {
@@ -22,17 +22,24 @@ export default async function handler(req: any, res: any) {
     }
   };
 
-  await generateStrategy({
-    method: "POST",
-    headers: req.headers,
-    body: {
-      industry: "local plumbing services",
-      businessSize: "5-10 employees",
-      painPoint: "missed enquiries outside business hours",
-      role: "Owner",
-      channel: "Email"
-    }
-  }, internalResponse as any);
+  try {
+    await generateStrategy({
+      method: "POST",
+      headers: req.headers,
+      body: {
+        industry: "local plumbing services",
+        businessSize: "5-10 employees",
+        painPoint: "missed enquiries outside business hours",
+        role: "Owner",
+        channel: "Email"
+      }
+    }, internalResponse as any);
+  } catch (error) {
+    return res.status(500).json({
+      ok: false,
+      error: error instanceof Error ? error.message : "Unhandled strategy test error."
+    });
+  }
 
   if (apiStatus !== 200 || !apiPayload || typeof apiPayload.executiveSummary !== "string") {
     return res.status(apiStatus || 502).json({
