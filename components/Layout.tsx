@@ -1,119 +1,87 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Bot, ShieldCheck, TrendingUp, BookOpen } from 'lucide-react';
+import { Bot, Menu, X } from 'lucide-react';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
-  const isActive = (path: string) => location.pathname === path ? 'text-brand-600 font-semibold' : 'text-gray-600 hover:text-brand-600';
+  const isActive = (path: string) => location.pathname === path
+    ? 'font-semibold text-brand-700'
+    : 'text-gray-600 transition hover:text-brand-700';
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <div className="flex flex-col min-h-screen font-sans">
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2">
-              <div className="bg-brand-600 p-2 rounded-lg">
-                <Bot className="h-6 w-6 text-white" />
-              </div>
-              <span className="text-xl font-bold text-dark-900 tracking-tight">Nexus<span className="text-brand-600">AI</span></span>
+    <div className="flex min-h-screen flex-col font-sans">
+      <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-sm">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between">
+            <Link to="/" className="flex items-center gap-2" onClick={closeMenu} aria-label="NexusAI home">
+              <span className="rounded-lg bg-brand-600 p-2"><Bot className="h-6 w-6 text-white" /></span>
+              <span className="text-xl font-bold tracking-tight text-dark-900">Nexus<span className="text-brand-600">AI</span></span>
             </Link>
 
-            {/* Desktop Nav */}
-            <nav className="hidden md:flex space-x-8 items-center">
+            <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
               <Link to="/" className={isActive('/')}>Home</Link>
-              <Link to="/solutions" className={isActive('/solutions')}>Solutions</Link>
-              <Link to="/case-studies" className={isActive('/case-studies')}>Results</Link>
-              <Link to="/blog" className={isActive('/blog')}>Knowledge Hub</Link>
-              <Link 
-                to="/strategy-call" 
-                className="bg-brand-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-brand-900 transition-colors shadow-lg shadow-brand-500/20"
-              >
-                Book Strategy Call
-              </Link>
+              <Link to="/solutions" className={isActive('/solutions')}>Services</Link>
+              <Link to="/contact" className={isActive('/contact')}>Contact</Link>
+              <Link to="/strategy-call" className="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-700">Request a call</Link>
             </nav>
 
-            {/* Mobile Menu Button */}
-            <button 
-              className="md:hidden p-2 text-gray-600"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
+            <button type="button" className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 md:hidden" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen}>
               {isMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Nav */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-100">
-            <div className="px-4 pt-2 pb-6 space-y-2">
-              <Link to="/" className="block py-3 text-base font-medium text-gray-700" onClick={() => setIsMenuOpen(false)}>Home</Link>
-              <Link to="/solutions" className="block py-3 text-base font-medium text-gray-700" onClick={() => setIsMenuOpen(false)}>Solutions</Link>
-              <Link to="/case-studies" className="block py-3 text-base font-medium text-gray-700" onClick={() => setIsMenuOpen(false)}>Results</Link>
-              <Link to="/blog" className="block py-3 text-base font-medium text-gray-700" onClick={() => setIsMenuOpen(false)}>Knowledge Hub</Link>
-              <Link to="/strategy-call" className="block py-3 text-base font-medium text-brand-600" onClick={() => setIsMenuOpen(false)}>Book Strategy Call</Link>
+          <nav className="border-t border-gray-100 bg-white md:hidden" aria-label="Mobile navigation">
+            <div className="space-y-1 px-4 py-4">
+              <Link to="/" onClick={closeMenu} className="block rounded-lg px-3 py-3 font-medium text-gray-700 hover:bg-gray-50">Home</Link>
+              <Link to="/solutions" onClick={closeMenu} className="block rounded-lg px-3 py-3 font-medium text-gray-700 hover:bg-gray-50">Services</Link>
+              <Link to="/contact" onClick={closeMenu} className="block rounded-lg px-3 py-3 font-medium text-gray-700 hover:bg-gray-50">Contact</Link>
+              <Link to="/strategy-call" onClick={closeMenu} className="block rounded-lg bg-brand-50 px-3 py-3 font-semibold text-brand-700">Request a call</Link>
             </div>
-          </div>
+          </nav>
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="flex-grow">
-        {children}
-      </main>
+      <main className="flex-grow">{children}</main>
 
-      {/* Compliance Footer */}
-      <footer className="bg-dark-900 text-slate-300 py-12 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            <div className="col-span-1 md:col-span-1">
-               <div className="flex items-center space-x-2 mb-4">
-                <Bot className="h-6 w-6 text-brand-500" />
-                <span className="text-xl font-bold text-white tracking-tight">NexusAI</span>
+      <footer className="border-t border-slate-800 bg-dark-900 py-12 text-slate-300">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+            <div>
+              <div className="mb-4 flex items-center gap-2">
+                <Bot className="h-6 w-6 text-brand-400" />
+                <span className="text-xl font-bold text-white">NexusAI</span>
               </div>
-              <p className="text-sm text-slate-400">
-                Helping businesses scale operations and reduce overhead through proven AI automation frameworks.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-semibold mb-4">Solutions</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/solutions" className="hover:text-white transition">CRM Automation</Link></li>
-                <li><Link to="/solutions" className="hover:text-white transition">Support Chatbots</Link></li>
-                <li><Link to="/solutions" className="hover:text-white transition">Sales Workflows</Link></li>
-              </ul>
+              <p className="max-w-sm text-sm leading-relaxed text-slate-400">Websites and practical workflow automation for small businesses in Germany. Start with one useful improvement and build from there.</p>
             </div>
 
-             <div>
-              <h4 className="text-white font-semibold mb-4">Resources</h4>
+            <div>
+              <h2 className="mb-4 font-semibold text-white">Explore</h2>
               <ul className="space-y-2 text-sm">
-                <li><Link to="/blog" className="hover:text-white transition">Blog</Link></li>
-                <li><Link to="/case-studies" className="hover:text-white transition">Case Studies</Link></li>
-                <li><Link to="/tools" className="hover:text-white transition">Tools Comparison</Link></li>
-                <li><Link to="/contact" className="hover:text-white transition">Contact Us</Link></li>
+                <li><Link to="/solutions" className="hover:text-white">Services</Link></li>
+                <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+                <li><Link to="/strategy-call" className="hover:text-white">Request an introductory call</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-white font-semibold mb-4">Legal & Compliance</h4>
+              <h2 className="mb-4 font-semibold text-white">Legal information</h2>
               <ul className="space-y-2 text-sm">
-                <li><Link to="/privacy" className="hover:text-white transition">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="hover:text-white transition">Terms of Service</Link></li>
-                <li><Link to="/disclaimer" className="hover:text-white transition">Earnings Disclaimer</Link></li>
+                <li><Link to="/impressum" className="hover:text-white">Impressum</Link></li>
+                <li><Link to="/datenschutz" className="hover:text-white">Privacy information</Link></li>
+                <li><Link to="/bedingungen" className="hover:text-white">Terms</Link></li>
               </ul>
+              <p className="mt-4 text-xs leading-relaxed text-amber-200">These legal pages are draft placeholders and must be completed and reviewed before public business launch.</p>
             </div>
           </div>
-          
-          <div className="border-t border-slate-800 pt-8 mt-8 text-xs text-slate-500 text-center">
-            <p className="mb-2">
-              DISCLAIMER: Results vary based on industry, implementation speed, and existing infrastructure. 
-              We do not guarantee specific income results. All testimonials are real client examples.
-            </p>
-            <p>&copy; {new Date().getFullYear()} NexusAI Automation. All rights reserved.</p>
+
+          <div className="mt-10 border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
+            <p>© {new Date().getFullYear()} NexusAI. No client results or savings are claimed on this website.</p>
           </div>
         </div>
       </footer>

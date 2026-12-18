@@ -1,101 +1,71 @@
-import React, { useState, useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import React, { useMemo, useState } from 'react';
+
+const euro = new Intl.NumberFormat('de-DE', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+});
 
 const ROICalculator: React.FC = () => {
-  const [employees, setEmployees] = useState(2);
-  const [avgSalary, setAvgSalary] = useState(50000);
-  const [automationRate, setAutomationRate] = useState(30); // % of work automated
+  const [hoursPerWeek, setHoursPerWeek] = useState(5);
+  const [hourlyCost, setHourlyCost] = useState(35);
+  const [reduction, setReduction] = useState(25);
 
-  const data = useMemo(() => {
-    const annualCost = employees * avgSalary;
-    const automatedSavings = annualCost * (automationRate / 100);
-    const softwareCost = 500 * 12; // Assumed $500/mo for high-end stack
-    const implementationCost = 3000; // One time
-
-    const year1Cost = implementationCost + softwareCost + (annualCost - automatedSavings);
-    const year1Savings = automatedSavings - (implementationCost + softwareCost);
-
-    return [
-      {
-        name: 'Current Process',
-        Cost: annualCost,
-        Savings: 0,
-      },
-      {
-        name: 'With NexusAI',
-        Cost: year1Cost,
-        Savings: Math.max(0, year1Savings),
-      },
-    ];
-  }, [employees, avgSalary, automationRate]);
+  const estimate = useMemo(() => {
+    const safeHours = Math.max(0, Math.min(80, hoursPerWeek));
+    const safeRate = Math.max(0, Math.min(1000, hourlyCost));
+    const safeReduction = Math.max(0, Math.min(100, reduction));
+    const weeklyHours = safeHours * (safeReduction / 100);
+    const monthlyHours = weeklyHours * 4.33;
+    return {
+      monthlyHours,
+      monthlyValue: monthlyHours * safeRate,
+    };
+  }, [hoursPerWeek, hourlyCost, reduction]);
 
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
-      <h3 className="text-2xl font-bold text-dark-900 mb-6">ROI & Savings Estimator</h3>
-      
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-xl sm:p-8">
+      <div className="mb-7">
+        <p className="text-sm font-bold uppercase tracking-[0.15em] text-brand-600">Your assumptions</p>
+        <h3 className="mt-2 text-2xl font-bold text-dark-900">Explore a time-value scenario</h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">Change the inputs to match your own process. Nothing here is an estimate of guaranteed savings.</p>
+      </div>
+
+      <div className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Team Size (Employees)</label>
-          <input 
-            type="number" 
-            value={employees} 
-            onChange={(e) => setEmployees(Number(e.target.value))}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Avg. Annual Salary ($)</label>
-          <input 
-            type="number" 
-            value={avgSalary} 
-            onChange={(e) => setAvgSalary(Number(e.target.value))}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Potential Automation (%)</label>
-          <div className="flex items-center space-x-2">
-            <input 
-              type="range" 
-              min="10" 
-              max="80" 
-              value={automationRate} 
-              onChange={(e) => setAutomationRate(Number(e.target.value))}
-              className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-            />
-            <span className="text-brand-600 font-bold w-12">{automationRate}%</span>
+          <div className="mb-2 flex items-center justify-between gap-4">
+            <label htmlFor="hours-week" className="text-sm font-semibold text-gray-700">Hours spent on this task each week</label>
+            <span className="font-bold tabular-nums text-dark-900">{hoursPerWeek} h</span>
           </div>
+          <input id="hours-week" type="range" min="0" max="40" step="1" value={hoursPerWeek} onChange={(event) => setHoursPerWeek(Number(event.target.value))} className="w-full accent-sky-600" />
+          <div className="mt-1 flex justify-between text-xs text-gray-400"><span>0 h</span><span>40 h</span></div>
+        </div>
+
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-4">
+            <label htmlFor="hourly-cost" className="text-sm font-semibold text-gray-700">Internal cost per hour</label>
+            <span className="font-bold tabular-nums text-dark-900">{euro.format(hourlyCost)}</span>
+          </div>
+          <input id="hourly-cost" type="range" min="10" max="150" step="5" value={hourlyCost} onChange={(event) => setHourlyCost(Number(event.target.value))} className="w-full accent-sky-600" />
+          <div className="mt-1 flex justify-between text-xs text-gray-400"><span>€10</span><span>€150</span></div>
+        </div>
+
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-4">
+            <label htmlFor="reduction" className="text-sm font-semibold text-gray-700">Possible reduction in time spent</label>
+            <span className="font-bold tabular-nums text-dark-900">{reduction}%</span>
+          </div>
+          <input id="reduction" type="range" min="0" max="80" step="5" value={reduction} onChange={(event) => setReduction(Number(event.target.value))} className="w-full accent-sky-600" />
+          <div className="mt-1 flex justify-between text-xs text-gray-400"><span>0%</span><span>80%</span></div>
         </div>
       </div>
 
-      <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-            <XAxis dataKey="name" axisLine={false} tickLine={false} />
-            <YAxis axisLine={false} tickLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
-            <Tooltip 
-              cursor={{ fill: '#f0f9ff' }}
-              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
-            />
-            <Legend />
-            <Bar dataKey="Cost" fill="#94a3b8" radius={[4, 4, 0, 0]} barSize={50} />
-            <Bar dataKey="Savings" fill="#0ea5e9" radius={[4, 4, 0, 0]} barSize={50} />
-          </BarChart>
-        </ResponsiveContainer>
+      <div className="mt-8 rounded-2xl bg-brand-50 p-6">
+        <p className="text-sm font-semibold text-brand-900">Illustrative monthly value of released capacity</p>
+        <p className="mt-2 text-3xl font-bold tabular-nums text-brand-700">{euro.format(estimate.monthlyValue)}</p>
+        <p className="mt-2 text-sm text-brand-900">{estimate.monthlyHours.toFixed(1)} hours per month in this scenario</p>
       </div>
-      
-      <div className="mt-6 text-center">
-        <p className="text-gray-600">
-          Estimated 1st Year Savings: <span className="text-3xl font-bold text-green-600">${data[1].Savings.toLocaleString()}</span>
-        </p>
-        <p className="text-xs text-gray-400 mt-2">
-          *Estimates based on industry averages. Includes implementation and software costs.
-        </p>
-      </div>
+      <p className="mt-4 text-xs leading-relaxed text-gray-500">Calculation: weekly hours × your chosen reduction × 4.33 weeks × your chosen hourly cost. It excludes software, implementation, maintenance and the possibility that some tasks cannot be automated. Actual outcomes depend on testing and process design.</p>
     </div>
   );
 };
