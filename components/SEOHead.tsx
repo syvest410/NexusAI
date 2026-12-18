@@ -2,7 +2,7 @@ import React from 'react';
 import { MetaSEO } from '../types';
 
 const SEOHead: React.FC<MetaSEO> = ({ title, description, canonical, schema }) => {
-  const siteTitle = "NexusAI | Websites & Workflow Automation";
+  const siteTitle = "Umsetzia | Websites & Workflow Automation";
   const fullTitle = `${title} | ${siteTitle}`;
 
   return (
