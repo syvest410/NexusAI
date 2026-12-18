@@ -11,34 +11,39 @@ type LegalPageProps = {
 const pageContent: Record<LegalPageKind, { title: string; intro: string; sections: { title: string; body: string }[] }> = {
   imprint: {
     title: 'Impressum',
-    intro: 'This is a pre-launch draft. It is not a completed legal notice and must not be treated as the final Impressum.',
+    intro: 'Vorläufiger Entwurf – nicht vollständig und nicht zur Veröffentlichung freigegeben. Die fehlenden Pflichtangaben müssen vor dem öffentlichen Geschäftsbetrieb ergänzt und rechtlich geprüft werden.',
     sections: [
-      { title: 'Business identity', body: 'Insert the full legal name of the business operator, legal form and the name of the person responsible for the website. Do not publish a trading name alone where the legal operator must be identified.' },
-      { title: 'Business address', body: 'Insert the complete geographic address at which the operator can be contacted. A mailbox or virtual-only address may not be sufficient for every legal form or circumstance.' },
-      { title: 'Contact details', body: 'Insert an active email address and any additional contact channel required for the business. The contact details on the site must match the details used in customer communications.' },
-      { title: 'Additional disclosures', body: 'Confirm whether register details, VAT identification, professional rules, supervisory authorities or other disclosures apply to the actual legal form and services.' },
+      { title: 'Anbieter / verantwortliche Person', body: '[Vollständiger bürgerlicher Name oder vollständige Firma und Rechtsform ergänzen. Bei einem Einzelunternehmen ist zu prüfen, welche natürliche Person als Anbieter zu nennen ist.]' },
+      { title: 'Anschrift', body: 'Teplitzstraße [Hausnummer und ggf. weitere Adressangaben fehlen], 65203 Wiesbaden, Deutschland. Vor Veröffentlichung muss eine vollständige ladungsfähige Anschrift eingetragen werden.' },
+      { title: 'Kontakt', body: 'E-Mail: support.umsetzia@gmail.com. Weitere Kontaktangaben ergänzen, soweit sie gesetzlich erforderlich sind.' },
+      { title: 'Weitere Angaben – je nach Anbieter und Tätigkeit', body: '[Register und Registernummer, Umsatzsteuer-Identifikationsnummer oder Wirtschafts-Identifikationsnummer, zuständige Aufsichtsbehörde, Kammerzugehörigkeit, Berufsbezeichnung und berufsrechtliche Regelungen ergänzen, soweit anwendbar.]' },
+      { title: 'Inhaltlich verantwortlich', body: '[Name und vollständige Anschrift der inhaltlich verantwortlichen Person ergänzen, soweit die medienrechtlichen Vorschriften dies für die konkreten Inhalte verlangen.]' },
     ],
   },
   privacy: {
-    title: 'Privacy information',
-    intro: 'This is a pre-launch privacy checklist, not a completed GDPR privacy notice. The final notice must describe the real data flows on the live website and in project delivery.',
+    title: 'Datenschutzhinweise',
+    intro: 'Vorläufiger Transparenzentwurf auf Basis der derzeit erkennbaren Website-Funktionen. Verantwortlicher, Rechtsgrundlagen, Empfänger, Speicherfristen, Drittlandtransfers und Betroffenenrechte müssen vor Veröffentlichung vollständig geprüft und ergänzt werden.',
     sections: [
-      { title: 'Data controller', body: 'Insert the legal identity and contact details of the controller, and the contact details of a data protection officer if one is required.' },
-      { title: 'Website and enquiry data', body: 'List the data collected through forms, server logs, hosting, security controls and any analytics or embedded services. Explain each purpose and the applicable legal basis.' },
-      { title: 'Recipients and processors', body: 'Identify the actual hosting, AI, email, scheduling, analytics and automation providers that receive personal data. Add the relevant transfer information and data processing arrangements where applicable.' },
-      { title: 'Retention and data subject rights', body: 'State the real retention periods or criteria, explain the rights available to individuals, and identify the competent supervisory authority and how to contact it.' },
-      { title: 'Cookies and similar technologies', body: 'Describe the technologies actually used by the website. Add consent information where required; do not claim that a consent banner covers services that have not been assessed.' },
+      { title: 'Verantwortlicher', body: '[Vollständigen rechtlichen Namen, Rechtsform und ladungsfähige Anschrift ergänzen.] Kontakt: support.umsetzia@gmail.com. Einen Datenschutzbeauftragten mit Kontaktdaten nennen, falls ein solcher bestellt werden muss.' },
+      { title: 'Kontaktformular und E-Mail', body: 'Die Website übermittelt die Eingaben des Kontakt- oder Gesprächsanfrageformulars nicht an einen eigenen Formularspeicher. Beim Auswählen der Schaltfläche wird ein E-Mail-Entwurf im E-Mail-Programm der besuchenden Person vorbereitet. Die Nachricht wird erst versendet, wenn die Person sie in ihrem E-Mail-Programm selbst absendet. Ab diesem Zeitpunkt werden die Angaben im Rahmen der E-Mail-Kommunikation verarbeitet. Die tatsächlich eingesetzten E-Mail-Dienste und deren Bedingungen müssen in der finalen Datenschutzerklärung berücksichtigt werden.' },
+      { title: 'KI-gestützte Workflow-Einschätzung', body: 'Wenn die freiwillige Workflow-Einschätzung verwendet wird, werden die eingegebenen Angaben zu Rolle, Branche, Unternehmensgröße, Arbeitsproblem und gewünschtem Ausgabeformat an die serverseitige API dieser Website übermittelt und zur Erstellung einer Antwort an die Google-Gemini-API weitergegeben. Bitte keine Passwörter, besonderen Kategorien personenbezogener Daten oder vertraulichen Kundendaten eingeben. Die genaue Google-Vertragskonfiguration, Datenverarbeitung, mögliche Drittlandübermittlungen und Speicherfristen müssen vor dem Start geprüft und hier konkret beschrieben werden.' },
+      { title: 'Hosting, technische Protokolle und Missbrauchsschutz', body: 'Die Website wird über Vercel bereitgestellt. Für den Schutz des KI-Endpunkts wird Upstash Redis als Ratenbegrenzung eingesetzt. Dabei wird eine aus der Client-IP gebildete SHA-256-Kennung als Schlüssel für ein zeitlich begrenztes Zählfenster verwendet; die unveränderte IP-Adresse wird nicht als Redis-Schlüssel gespeichert. Technische Zugriffs- und Fehlerprotokolle der eingesetzten Anbieter sowie deren Speicherfristen müssen anhand der tatsächlichen Kontoeinstellungen und Verträge ergänzt werden.' },
+      { title: 'Schriftarten', body: 'Die aktuelle Startseite bindet die Schriftart Inter über Google Fonts ein. Beim Laden der Seite kann der Browser deshalb eine Verbindung zu Google-Servern herstellen. Vor Veröffentlichung sollte entschieden werden, ob die Schrift lokal gehostet wird; andernfalls sind die damit verbundenen Empfänger- und Transferinformationen sowie die Rechtsgrundlage zu prüfen und korrekt zu erläutern.' },
+      { title: 'Cookies und ähnliche Technologien', body: 'Die aktuell überprüften Dateien enthalten keine bewusst eingebundene Analyse- oder Werbeplattform. Das ist keine abschließende technische Prüfung aller ausgelieferten Skripte und Anbieter. Vor Veröffentlichung müssen sämtliche Cookies, Local-Storage-Einträge, eingebetteten Dienste und sonstigen Zugriffe auf Endgeräte geprüft werden. Eine Einwilligung ist nach § 25 TDDDG erforderlich, soweit keine gesetzliche Ausnahme greift.' },
+      { title: 'Rechtsgrundlagen, Empfänger und Drittlandübermittlungen', body: '[Für jeden einzelnen Zweck die konkrete Rechtsgrundlage nach DSGVO angeben. Alle Empfänger und Auftragsverarbeiter, Rollen, eingesetzten Vertragsgrundlagen, Drittlandtransfers und ggf. Garantien konkret benennen. Keine pauschale Einwilligung für alle Verarbeitungen verwenden.]' },
+      { title: 'Speicherdauer und Betroffenenrechte', body: '[Konkrete Speicherdauer oder nachvollziehbare Kriterien je Verarbeitung nennen. Informationen zu Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch, Widerruf erteilter Einwilligungen und Beschwerderecht bei einer Datenschutzaufsichtsbehörde ergänzen.]' },
     ],
   },
   terms: {
-    title: 'Terms of service',
-    intro: 'This is a pre-launch outline. It is not a contract and must be adapted to the actual business, services and customer types before use.',
+    title: 'Allgemeine Geschäftsbedingungen',
+    intro: 'Vorläufige Gliederung – keine fertigen Vertragsbedingungen. Vor Verwendung müssen Zielkundschaft, Rechtsform, konkrete Leistungen und Vertragsabläufe feststehen und rechtlich geprüft werden.',
     sections: [
-      { title: 'Scope and acceptance', body: 'Define how offers are made and accepted, how project scope and deliverables are documented, and how changes are approved.' },
-      { title: 'Fees and payment', body: 'Set out the applicable prices, VAT treatment, payment milestones, third-party software costs and any recurring fees.' },
-      { title: 'Delivery and handover', body: 'Clarify dependencies, customer responsibilities, testing, acceptance, support, maintenance and ownership or licensing of deliverables.' },
-      { title: 'AI and third-party services', body: 'Explain when AI or external platforms are used, what data may be processed, what human review is included and which provider terms apply.' },
-      { title: 'Liability and cancellation', body: 'Have the applicable consumer and business-to-business provisions reviewed for the specific services and customer types.' },
+      { title: 'Vertragspartner und Geltungsbereich', body: '[Vollständigen Anbieter und Rechtsform ergänzen. Festlegen, ob und in welchem Umfang die Bedingungen gegenüber Unternehmern, Verbrauchern oder beiden Gruppen gelten.]' },
+      { title: 'Angebot, Leistungsumfang und Änderungen', body: 'Leistungsumfang, Meilensteine, Mitwirkungspflichten, Abnahme und Änderungswünsche müssen im jeweiligen Angebot oder Projektvertrag eindeutig beschrieben werden. Diese Website stellt derzeit kein verbindliches Preis- oder Leistungsangebot dar.' },
+      { title: 'Vergütung und Zahlung', body: '[Preise, Umsatzsteuerbehandlung, Zahlungsplan, Fälligkeit, Auslagen, Drittanbieter- und Lizenzkosten sowie mögliche laufende Gebühren konkret festlegen.]' },
+      { title: 'Drittanbieter und KI', body: 'Bei Websites und Automatisierungen können externe Hosting-, Software-, E-Mail- und KI-Dienste eingesetzt werden. Die konkret eingesetzten Dienste, Verantwortlichkeiten, Datenverarbeitungen, Nutzungsrechte und laufenden Kosten müssen vor jedem Projekt transparent vereinbart werden.' },
+      { title: 'Rechte an Arbeitsergebnissen und Mitwirkung', body: '[Regeln zu Nutzungsrechten, Quellmaterial, Lizenzen, Zugangsdaten, Datensicherung, Übergabe, Kundenzuarbeit und Freigaben ergänzen.]' },
+      { title: 'Laufzeit, Kündigung, Widerruf und Haftung', body: '[Projektbeendigung, Kündigungsfristen, gesetzliche Widerrufsrechte für Verbraucher, Mängelrechte und Haftungsregelungen passend zum konkreten Vertrag und Kundentyp rechtlich prüfen und formulieren.]' },
     ],
   },
 };
@@ -52,7 +57,7 @@ const LegalPage: React.FC<LegalPageProps> = ({ page }) => {
       <meta name="robots" content="noindex,nofollow" />
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
-          <p className="text-sm font-bold uppercase tracking-wide">Pre-launch draft — not final</p>
+          <p className="text-sm font-bold uppercase tracking-wide">Vorläufiger Entwurf – nicht final</p>
           <p className="mt-2 text-sm leading-relaxed">{content.intro}</p>
         </div>
         <h1 className="mt-10 text-4xl font-bold text-dark-900">{content.title}</h1>
@@ -64,7 +69,7 @@ const LegalPage: React.FC<LegalPageProps> = ({ page }) => {
             </section>
           ))}
         </div>
-        <p className="mt-12 border-t border-gray-200 pt-6 text-sm leading-relaxed text-gray-500">The final wording depends on the operator's legal identity, actual website technologies, service contracts and customer base. Obtain an appropriate review before accepting customers.</p>
+        <p className="mt-12 border-t border-gray-200 pt-6 text-sm leading-relaxed text-gray-500">Diese Seiten sind noch nicht vollständig und dürfen erst nach Ergänzung der tatsächlichen Anbieterangaben, Prüfung der technischen Datenflüsse und rechtlicher Prüfung als endgültige Rechtstexte verwendet werden.</p>
       </section>
     </Layout>
   );
