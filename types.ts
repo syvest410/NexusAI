@@ -31,6 +31,7 @@ export interface MetaSEO {
   description: string;
   canonical?: string;
   schema?: object; // JSON-LD
+  noIndex?: boolean;
 }
 
 export enum Industry {

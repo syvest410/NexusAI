@@ -1,178 +1,167 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Zap, BarChart3, Users, Clock } from 'lucide-react';
+import { ArrowRight, Bot, CheckCircle2, ClipboardList, Globe2, MessageSquareText, Workflow } from 'lucide-react';
 import Layout from '../components/Layout';
 import SEOHead from '../components/SEOHead';
 import ROICalculator from '../components/ROICalculator';
 import StrategyGenerator from '../components/StrategyGenerator';
 
-const Home: React.FC = () => {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "NexusAI",
-    "url": "https://nexusai.demo",
-    "logo": "https://picsum.photos/200/200",
-    "description": "Enterprise AI Automation Solutions for SMBs."
-  };
+const segments = [
+  {
+    title: 'Local service businesses',
+    examples: 'Trades, repair, home services and local providers',
+    focus: 'Make it easier for nearby customers to understand your offer, enquire and get a timely response.',
+  },
+  {
+    title: 'Professional services',
+    examples: 'Consultants, agencies and independent specialists',
+    focus: 'Turn repeated admin, document handling and follow-up into clearer, more consistent workflows.',
+  },
+  {
+    title: 'E-commerce',
+    examples: 'Small online shops and growing product brands',
+    focus: 'Improve product discovery, customer questions, order communication and internal hand-offs.',
+  },
+];
 
+const services = [
+  {
+    icon: <Globe2 className="h-7 w-7" />,
+    title: 'Websites that guide customers',
+    description: 'Clear service pages, useful calls to action and mobile-friendly layouts that help visitors understand what to do next.',
+    items: ['Website structure and copy', 'Lead forms and enquiry paths', 'Local search foundations'],
+  },
+  {
+    icon: <MessageSquareText className="h-7 w-7" />,
+    title: 'Lead capture and follow-up',
+    description: 'Reduce avoidable gaps between a new enquiry and the next useful action, using tools that fit the business.',
+    items: ['Enquiry routing and notifications', 'Follow-up reminders', 'Simple CRM setup and hand-off'],
+  },
+  {
+    icon: <Workflow className="h-7 w-7" />,
+    title: 'Practical workflow automation',
+    description: 'Connect repetitive steps across the tools you already use. Add AI only where it improves a defined process.',
+    items: ['Admin and document workflows', 'Customer support triage', 'AI-assisted internal processes'],
+  },
+];
+
+const Home: React.FC = () => {
   return (
     <Layout>
-      <SEOHead 
-        title="Automate Your Business with Proven AI Systems" 
-        description="NexusAI helps small and mid-size businesses scale operations, reduce overhead, and improve customer experience through custom AI automation workflows."
-        schema={schema}
+      <SEOHead
+        title="Websites and practical automation for small businesses"
+        description="Umsetzia helps small businesses in Germany improve their websites, enquiry handling and repetitive workflows with practical digital systems."
       />
 
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-32 bg-white overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-30"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-sm font-medium mb-6 border border-brand-100">
-              <span className="flex h-2 w-2 rounded-full bg-brand-500 mr-2"></span>
-              Accepting New Enterprise Clients for Q4
+      <section className="relative overflow-hidden bg-white py-20 md:py-28">
+        <div className="absolute inset-0 bg-[radial-gradient(#dbeafe_1px,transparent_1px)] [background-size:18px_18px] opacity-50" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">
+              <Bot className="h-4 w-4" /> Websites · Enquiries · Automation
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-dark-900 tracking-tight mb-6">
-              Scale Your Operations <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-brand-400">Without Hiring More Staff</span>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-dark-900 sm:text-5xl md:text-6xl">
+              A clearer website.
+              <span className="block text-brand-600">Fewer repetitive tasks.</span>
+              More time for customers.
             </h1>
-            <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-              We build custom AI ecosystems that automate your sales, support, and workflows. Stop trading time for money.
+            <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-gray-600 md:text-xl">
+              Umsetzia helps small businesses in Germany improve how they attract, respond to and serve customers — with useful websites, better enquiry handling and automation designed around real work.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link to="/strategy-call" className="flex items-center justify-center px-8 py-4 text-lg font-bold rounded-xl text-white bg-brand-600 hover:bg-brand-700 transition-all shadow-xl shadow-brand-500/20">
-                Book Free Strategy Call
-                <ArrowRight className="ml-2 h-5 w-5" />
+            <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+              <Link to="/contact" className="inline-flex items-center justify-center rounded-xl bg-brand-600 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/20 transition hover:bg-brand-700">
+                Discuss your project <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
-              <Link to="/solutions" className="flex items-center justify-center px-8 py-4 text-lg font-bold rounded-xl text-dark-900 bg-white border border-gray-200 hover:bg-gray-50 transition-all">
-                Explore Solutions
+              <Link to="/solutions" className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-8 py-4 text-base font-bold text-dark-900 transition hover:border-brand-200 hover:bg-brand-50">
+                Explore how we help
               </Link>
             </div>
-            <p className="mt-4 text-sm text-gray-400">No credit card required • 15-min discovery call</p>
+            <p className="mt-5 text-sm text-gray-500">Start with one bottleneck. No need to replace every tool you already use.</p>
           </div>
         </div>
       </section>
 
-      {/* Trust Section */}
-      <section className="py-10 bg-gray-50 border-y border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">Trusted by forward-thinking companies</p>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-             {/* Placeholders for logos */}
-             {[1, 2, 3, 4, 5].map((i) => (
-               <div key={i} className="flex justify-center items-center">
-                 <div className="h-8 w-32 bg-gray-300 rounded"></div>
-               </div>
-             ))}
+      <section className="border-y border-gray-100 bg-gray-50 py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 text-center sm:grid-cols-3">
+            <div><p className="text-lg font-bold text-dark-900">Built around your process</p><p className="mt-1 text-sm text-gray-600">Understand the work before choosing software.</p></div>
+            <div><p className="text-lg font-bold text-dark-900">A sensible first step</p><p className="mt-1 text-sm text-gray-600">Scope one useful improvement before expanding.</p></div>
+            <div><p className="text-lg font-bold text-dark-900">Clear handover</p><p className="mt-1 text-sm text-gray-600">Document what has been built and how to use it.</p></div>
           </div>
         </div>
       </section>
 
-      {/* Value Prop / Explainer */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-dark-900 mb-6">Why Businesses Are Switching to AI Now</h2>
-              <p className="text-lg text-gray-600 mb-8">
-                The traditional scaling model is broken. Hiring is expensive, slow, and risky. AI allows you to clone your best employees and run them 24/7 at a fraction of the cost.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  "Reduce operational costs by up to 60%",
-                  "Instant response times for customer support (24/7)",
-                  "Automated lead nurturing and appointment setting",
-                  "Error-free data entry and processing"
-                ].map((item, idx) => (
-                  <li key={idx} className="flex items-start">
-                    <CheckCircle2 className="h-6 w-6 text-green-500 mr-3 flex-shrink-0" />
-                    <span className="text-gray-700 font-medium">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative">
-              <div className="absolute -inset-4 bg-brand-100 rounded-3xl transform rotate-3"></div>
-              <img 
-                src="https://picsum.photos/800/600?grayscale" 
-                alt="AI Dashboard Workflow" 
-                className="relative rounded-2xl shadow-2xl border border-gray-100"
-              />
-            </div>
+      <section className="py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-600">What we work on</p>
+            <h2 className="text-3xl font-bold text-dark-900 md:text-4xl">Digital improvements with a job to do</h2>
+            <p className="mt-4 text-lg leading-relaxed text-gray-600">The goal is not to add AI everywhere. It is to make a customer-facing or internal process simpler, more reliable or easier to manage.</p>
           </div>
-        </div>
-      </section>
 
-      {/* Lead Magnet: Strategy Generator */}
-      <section className="py-20 bg-dark-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StrategyGenerator />
-        </div>
-      </section>
-
-      {/* Features Grid */}
-      <section className="py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-dark-900 mb-4">Complete Automation Ecosystem</h2>
-            <p className="text-gray-600 text-lg">We don't just give you a tool. We build the entire machine.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { icon: <Zap className="h-8 w-8 text-brand-500" />, title: "Intelligent CRM", desc: "Auto-update deals, track conversations, and score leads without lifting a finger." },
-              { icon: <Users className="h-8 w-8 text-brand-500" />, title: "AI Staff Augmentation", desc: "Deploy AI agents to handle support tickets, scheduling, and basic inquiries." },
-              { icon: <BarChart3 className="h-8 w-8 text-brand-500" />, title: "Predictive Analytics", desc: "Know exactly which leads will close and where your revenue is coming from." },
-            ].map((feature, i) => (
-              <div key={i} className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100">
-                <div className="bg-brand-50 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
-                  {feature.icon}
-                </div>
-                <h3 className="text-xl font-bold text-dark-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{feature.desc}</p>
-              </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {services.map((service) => (
+              <article key={service.title} className="flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">{service.icon}</div>
+                <h3 className="text-xl font-bold text-dark-900">{service.title}</h3>
+                <p className="mt-3 leading-relaxed text-gray-600">{service.description}</p>
+                <ul className="mt-6 space-y-3">
+                  {service.items.map((item) => <li key={item} className="flex items-start gap-2 text-sm text-gray-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{item}</li>)}
+                </ul>
+                <Link to="/contact" className="mt-7 inline-flex items-center font-bold text-brand-700 hover:text-brand-900">Discuss this area <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ROI Calculator Section */}
-      <section className="py-24 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1">
-              <ROICalculator />
-            </div>
-            <div className="order-1 lg:order-2">
-              <h2 className="text-3xl md:text-4xl font-bold text-dark-900 mb-6">Math That Makes Sense</h2>
-              <p className="text-lg text-gray-600 mb-6">
-                Most businesses are overpaying for repetitive tasks. See how much you could save in year one by automating just 30% of your operational workflow.
-              </p>
-              <div className="flex items-center space-x-4 text-gray-700 font-medium">
-                <Clock className="h-5 w-5 text-brand-500" />
-                <span>Implementation takes 2-4 weeks</span>
-              </div>
-            </div>
+      <section className="bg-dark-900 py-20 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-300">Who we are testing the offer with</p>
+            <h2 className="text-3xl font-bold md:text-4xl">Three business types. Different problems. One practical approach.</h2>
+            <p className="mt-4 text-lg leading-relaxed text-brand-100">Umsetzia is starting in Germany and validating these customer groups before narrowing the offer. These are example use cases, not claimed client results.</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {segments.map((segment) => (
+              <article key={segment.title} className="rounded-2xl border border-brand-700 bg-brand-800/50 p-7">
+                <h3 className="text-xl font-bold">{segment.title}</h3>
+                <p className="mt-2 text-sm font-semibold text-brand-300">{segment.examples}</p>
+                <p className="mt-5 leading-relaxed text-brand-100">{segment.focus}</p>
+                <Link to={`/contact?topic=${encodeURIComponent(segment.title)}`} className="mt-6 inline-flex items-center font-bold text-white hover:text-brand-200">Talk about your business <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-brand-600">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Future-Proof Your Business?</h2>
-          <p className="text-brand-100 text-lg mb-10 max-w-2xl mx-auto">
-            Schedule a free consultation. We'll audit your current workflow and show you exactly where AI can add value.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-             <Link to="/strategy-call" className="bg-white text-brand-600 font-bold py-4 px-8 rounded-xl hover:bg-brand-50 transition-colors shadow-lg">
-                Book Your Strategy Session
-              </Link>
-              <Link to="/case-studies" className="bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-xl hover:bg-white/10 transition-colors">
-                View Case Studies
-              </Link>
+      <section className="py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-600">A transparent estimate</p>
+            <h2 className="text-3xl font-bold text-dark-900 md:text-4xl">What could a little less admin be worth?</h2>
+            <p className="mt-4 text-lg leading-relaxed text-gray-600">Use your own assumptions to estimate the monthly value of time that might be freed up. This is a planning aid, not a savings promise or a quote.</p>
+            <div className="mt-7 space-y-3 text-sm text-gray-700">
+              <p className="flex items-start gap-2"><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" /> Choose a task you repeat every week.</p>
+              <p className="flex items-start gap-2"><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" /> Estimate the time and internal hourly cost.</p>
+              <p className="flex items-start gap-2"><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" /> Set a realistic reduction percentage to explore a scenario.</p>
+            </div>
           </div>
+          <ROICalculator />
+        </div>
+      </section>
+
+      <section className="bg-brand-600 py-16 text-white">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold md:text-4xl">Start with the problem, not the platform.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-brand-100">Tell us what takes too long, where customers get stuck, or what your website should do better. We can then decide whether a website change, an automation or a small pilot makes sense.</p>
+          <Link to="/contact" className="mt-8 inline-flex items-center rounded-xl bg-white px-8 py-4 font-bold text-brand-900 shadow-lg transition hover:bg-brand-50">Tell us what you need <ArrowRight className="ml-2 h-5 w-5" /></Link>
+        </div>
+      </section>
+
+      <section className="bg-dark-900 py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <StrategyGenerator />
         </div>
       </section>
     </Layout>

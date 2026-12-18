@@ -1,12 +1,6 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Umsetzia
 
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/456eef45-adae-4f67-b04a-15b228d5ec53
+Umsetzia is a Germany-first website and workflow automation service for small businesses. The current website is a pre-launch build; contact and legal details must be completed before public business launch.
 
 ## Run Locally
 
@@ -15,9 +9,8 @@ View your app in AI Studio: https://ai.studio/apps/456eef45-adae-4f67-b04a-15b22
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+2. For local Vercel Function testing, configure the required server-side variables in a local environment file that is never committed.
+3. Run the app with `vercel dev` to exercise the API route, or use `npm run dev` for frontend-only work.
 
 ## AI provider configuration
 
@@ -41,3 +34,9 @@ The public strategy endpoint fails closed unless Upstash Redis rate limiting is 
 - `UPSTASH_REDIS_REST_TOKEN`
 
 The endpoint allows 10 strategy requests per minute per client IP (the IP is SHA-256 hashed before it is used as a Redis key). If the rate-limit service is unavailable, the endpoint returns HTTP 503 rather than processing an unmetered paid AI request. Do not expose either value to the browser or commit them to Git.
+
+## Website contact configuration
+
+Set `VITE_CONTACT_EMAIL` to the official public business inbox before enabling the enquiry and call-request handoff. This value is intentionally public because it appears as the recipient in a visitor's email draft. The forms do not submit or store visitor details on the site; they open the visitor's email application for review and manual sending. Do not put secret credentials in `VITE_*` variables.
+
+The `/impressum`, `/datenschutz` and `/bedingungen` pages are clearly marked pre-launch drafts. Complete them for the actual legal operator, website data flows, tools and customer contracts before public business launch.

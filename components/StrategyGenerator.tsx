@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { generateStrategy, StrategyResponse } from '../services/geminiService';
 import { Loader2, Sparkles, Rocket, Target, TrendingUp, RefreshCcw, CheckCircle, Download, User, Briefcase, Building, AlertCircle, Share2 } from 'lucide-react';
 
@@ -7,9 +8,8 @@ const StrategyGenerator: React.FC = () => {
   const [size, setSize] = useState('1-10 Employees');
   const [role, setRole] = useState('');
   const [painPoint, setPainPoint] = useState('');
-  const [email, setEmail] = useState('');
   const [channel, setChannel] = useState('Email');
-  
+
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<StrategyResponse | null>(null);
@@ -34,17 +34,17 @@ const StrategyGenerator: React.FC = () => {
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !industry || !painPoint || !role) {
-      setError("Please fill in all fields to generate your plan.");
+    if (!industry.trim() || !painPoint.trim() || !role.trim()) {
+      setError("Please fill in your role, industry and main bottleneck.");
       return;
     }
-    
+
     setError('');
     setLoading(true);
     setResult(null);
 
     const data = await generateStrategy(industry, size, painPoint, role, channel);
-    
+
     if (data) {
       setProgress(100);
       setTimeout(() => {
@@ -54,7 +54,7 @@ const StrategyGenerator: React.FC = () => {
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
-      }, 500); 
+      }, 500);
     } else {
       setError("We couldn't generate a plan at this moment. Please try again.");
       setLoading(false);
@@ -65,46 +65,47 @@ const StrategyGenerator: React.FC = () => {
     if (!result) return;
 
     const content = `
-NEXUS AI - STRATEGIC AUTOMATION ROADMAP
+UMSETZIA - STRATEGIC AUTOMATION ROADMAP
 =======================================
 Generated for: ${role} @ ${size} Company
 Sector: ${industry}
 Focus: ${painPoint}
-Format Preference: ${channel}
+Preferred workflow: ${channel}
 Date: ${new Date().toLocaleDateString()}
 
 1. EXECUTIVE SUMMARY
 --------------------
 ${result.executiveSummary}
 
-2. IMMEDIATE WIN (24-48 Hours)
+2. FIRST OPPORTUNITY
 ------------------------------
 Title: ${result.quickWin.title}
 Tool: ${result.quickWin.tool}
 Action: ${result.quickWin.description}
 
-3. LONG TERM PLAY (6 Months)
+3. NEXT STEP
 ----------------------------
 Strategy: ${result.longTermPlay.title}
 Vision: ${result.longTermPlay.description}
 
-4. PROJECTED IMPACT
+4. POTENTIAL TIME IMPACT (AI-GENERATED ESTIMATE)
 -------------------
 Time Saved: ${result.roiAnalysis.timeSaved}
 Analysis: ${result.roiAnalysis.description}
 
 ---------------------------------------
-Ready to build this? Book a call: https://nexusai.demo/strategy-call
+Use this roadmap as a starting point. Validate the assumptions and scope any implementation before committing.
     `;
 
     const blob = new Blob([content], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `NexusAI_Strategy_${industry.replace(/\s+/g, '_')}.txt`;
+    link.download = `Umsetzia_Strategy_${industry.replace(/\s+/g, '_')}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -112,28 +113,29 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
       {/* Background Effects */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform -translate-x-1/2 translate-y-1/2"></div>
-      
+
       {!result ? (
         <div className="relative z-10 transition-opacity duration-500 ease-in-out">
           <div className="flex items-center space-x-3 mb-6">
             <div className="bg-brand-800 p-2 rounded-lg border border-brand-600">
               <Sparkles className="text-yellow-400 h-6 w-6" />
             </div>
-            <h3 className="text-2xl font-bold">Free AI Readiness Assessment</h3>
+            <h3 className="text-2xl font-bold">Free workflow assessment</h3>
           </div>
           <p className="text-brand-100 mb-8 max-w-xl text-lg">
-            Our agent analyzes your specific constraints to generate a 3-step automation roadmap. <span className="text-white font-semibold">No generic advice.</span>
+            Describe one repetitive task or customer bottleneck and get a practical starting point. The result is AI-generated guidance, not a quote or a guarantee.
           </p>
-          
+
           <form onSubmit={handleGenerate} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="flex items-center text-sm font-medium text-brand-200">
                   <User className="w-4 h-4 mr-2" /> Your Role <span className="text-red-400 ml-1">*</span>
                 </label>
-                <input 
-                  type="text" 
-                  placeholder="e.g. CEO, Sales Manager, Founder" 
+                <input
+                  type="text"
+                  placeholder="e.g. Owner, Consultant, Operations Manager"
+                  maxLength={500}
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
@@ -144,9 +146,10 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
                 <label className="flex items-center text-sm font-medium text-brand-200">
                    <Briefcase className="w-4 h-4 mr-2" /> Industry <span className="text-red-400 ml-1">*</span>
                 </label>
-                <input 
-                  type="text" 
-                  placeholder="e.g. Real Estate, Dental, Logistics" 
+                <input
+                  type="text"
+                  placeholder="e.g. Plumbing, Consulting, Online retail"
+                  maxLength={500}
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
@@ -157,7 +160,7 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
                  <label className="flex items-center text-sm font-medium text-brand-200">
                    <Building className="w-4 h-4 mr-2" /> Company Size
                  </label>
-                <select 
+                <select
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
@@ -170,25 +173,26 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
               </div>
               <div className="space-y-2">
                  <label className="flex items-center text-sm font-medium text-brand-200">
-                   <Share2 className="w-4 h-4 mr-2" /> Preferred Format
+                   <Share2 className="w-4 h-4 mr-2" /> Which workflow area is closest?
                  </label>
-                <select 
+                <select
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
                   value={channel}
                   onChange={(e) => setChannel(e.target.value)}
                 >
-                  <option value="Email">Email Report</option>
-                  <option value="Slack">Slack Integration</option>
-                  <option value="PDF">Download PDF</option>
+                  <option value="Email">Email follow-up</option>
+                  <option value="Slack">Team communication</option>
+                  <option value="PDF">Documents and PDFs</option>
                 </select>
               </div>
               <div className="space-y-2 md:col-span-2">
                 <label className="flex items-center text-sm font-medium text-brand-200">
                   <AlertCircle className="w-4 h-4 mr-2" /> Biggest Bottleneck <span className="text-red-400 ml-1">*</span>
                 </label>
-                <input 
+                <input
                    type="text"
                    placeholder="e.g. Manual data entry, support tickets..."
+                   maxLength={500}
                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                    value={painPoint}
                    onChange={(e) => setPainPoint(e.target.value)}
@@ -196,47 +200,37 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
                 />
               </div>
             </div>
-            
-            <div className="pt-2">
-              <label className="text-sm font-medium text-brand-200 mb-2 block">Where should we send the detailed report? <span className="text-red-400 ml-1">*</span></label>
-              <div className="flex flex-col md:flex-row gap-4">
-                <input 
-                  type="email" 
-                  placeholder="name@company.com"
-                  className="flex-grow px-4 py-3 rounded-xl bg-white text-dark-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-400 shadow-lg"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-                <button 
-                  type="submit" 
-                  disabled={loading}
-                  className="bg-brand-500 hover:bg-brand-400 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-brand-500/30 flex items-center justify-center min-w-[200px] disabled:opacity-70 disabled:cursor-not-allowed"
-                >
-                  {loading ? (
-                    <div className="flex items-center">
-                       <Loader2 className="animate-spin h-5 w-5 mr-2" />
-                       Generating...
-                    </div>
-                  ) : "Generate Roadmap"}
-                </button>
-              </div>
+
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-brand-100">
+              <strong className="text-white">No email address needed.</strong> The result appears on this page and can be downloaded as a text file. Your answers are sent to the configured AI provider to generate the result; do not enter passwords, payment information or sensitive personal data.
             </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex w-full items-center justify-center rounded-xl bg-brand-500 px-7 py-4 font-bold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+            >
+              {loading ? (
+                <><Loader2 className="mr-2 h-5 w-5 animate-spin" />Generating roadmap...</>
+              ) : (
+                <><Sparkles className="mr-2 h-5 w-5" />Generate my workflow roadmap</>
+              )}
+            </button>
 
             {loading && (
               <div className="w-full bg-brand-800 rounded-full h-2.5 mt-4">
-                <div 
-                  className="bg-brand-400 h-2.5 rounded-full transition-all duration-300" 
+                <div
+                  className="bg-brand-400 h-2.5 rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 ></div>
                 <p className="text-center text-xs text-brand-300 mt-2">Analyzing {industry} trends...</p>
               </div>
             )}
-            
+
             {error && <p className="text-red-300 text-sm mt-2 bg-red-900/20 p-2 rounded border border-red-500/30">{error}</p>}
-            
+
             <p className="text-xs text-brand-300 mt-4 text-center">
-              Generated by NexusAI's AI strategy engine. Your submitted details are used to generate this report.
+              AI-generated planning guidance. Review tool suggestions, time estimates and suitability before acting.
             </p>
           </form>
         </div>
@@ -253,14 +247,14 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
               <p className="text-brand-200 text-sm">Sector: {industry} • Size: {size}</p>
             </div>
             <div className="flex gap-2">
-               <button 
+               <button
                 onClick={downloadReport}
                 className="group flex items-center text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 transition-colors px-4 py-2 rounded-lg shadow-md"
               >
-                <Download className="w-4 h-4 mr-2" /> Download Report
+                <Download className="w-4 h-4 mr-2" /> Download text report
               </button>
-              <button 
-                onClick={() => setResult(null)} 
+              <button
+                onClick={() => setResult(null)}
                 className="group flex items-center text-sm text-brand-200 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg"
               >
                 <RefreshCcw className="w-4 h-4 mr-2 group-hover:-rotate-180 transition-transform duration-500" /> Start Over
@@ -281,7 +275,7 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
               <div className="bg-green-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-green-400 group-hover:scale-110 transition-transform">
                 <Rocket className="h-6 w-6" />
               </div>
-              <h4 className="text-xl font-bold mb-2">Immediate Win</h4>
+              <h4 className="text-xl font-bold mb-2">First opportunity</h4>
               <div className="h-1 w-12 bg-green-500 rounded-full mb-4"></div>
               <h5 className="font-semibold text-brand-100 mb-2 min-h-[3rem]">{result.quickWin.title}</h5>
               <p className="text-sm text-brand-200 mb-4 leading-relaxed">{result.quickWin.description}</p>
@@ -295,7 +289,7 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
               <div className="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-blue-400 group-hover:scale-110 transition-transform">
                 <Target className="h-6 w-6" />
               </div>
-              <h4 className="text-xl font-bold mb-2">Long Term Play</h4>
+              <h4 className="text-xl font-bold mb-2">Next step</h4>
               <div className="h-1 w-12 bg-blue-500 rounded-full mb-4"></div>
               <h5 className="font-semibold text-brand-100 mb-2 min-h-[3rem]">{result.longTermPlay.title}</h5>
               <p className="text-sm text-brand-200 leading-relaxed">{result.longTermPlay.description}</p>
@@ -306,10 +300,10 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
               <div className="bg-purple-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-purple-400 group-hover:scale-110 transition-transform">
                 <TrendingUp className="h-6 w-6" />
               </div>
-              <h4 className="text-xl font-bold mb-2">Projected Impact</h4>
+              <h4 className="text-xl font-bold mb-2">Potential time impact</h4>
               <div className="h-1 w-12 bg-purple-500 rounded-full mb-4"></div>
               <div className="text-3xl font-bold text-white mb-1">{result.roiAnalysis.timeSaved}</div>
-              <p className="text-xs text-brand-200 uppercase tracking-wide mb-3">Time Saved</p>
+              <p className="text-xs text-brand-200 uppercase tracking-wide mb-3">AI estimate — not guaranteed</p>
               <p className="text-sm text-brand-200 border-t border-white/10 pt-3 leading-relaxed">
                 {result.roiAnalysis.description}
               </p>
@@ -319,12 +313,12 @@ Ready to build this? Book a call: https://nexusai.demo/strategy-call
           <div className="text-center bg-brand-800/30 rounded-2xl p-6 border border-brand-500/30">
             <h4 className="text-xl font-bold text-white mb-2">Ready to implement this?</h4>
             <p className="text-brand-200 mb-6 max-w-lg mx-auto">
-              This roadmap is just the beginning. Our team can build the "{result.quickWin.title}" workflow for you in under 48 hours.
+              Use this roadmap as a discussion starter. Any implementation needs a separate scope, feasibility check and agreed timeline.
             </p>
-            <a href="/strategy-call" className="inline-flex items-center bg-white text-brand-900 font-bold py-4 px-8 rounded-xl hover:bg-brand-50 transition-colors shadow-lg">
+            <Link to="/contact" className="inline-flex items-center bg-white text-brand-900 font-bold py-4 px-8 rounded-xl hover:bg-brand-50 transition-colors shadow-lg">
               <CheckCircle className="w-5 h-5 mr-2 text-brand-600" />
-              Book Implementation Call
-            </a>
+              Discuss an implementation
+            </Link>
           </div>
         </div>
       )}
