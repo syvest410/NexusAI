@@ -65,7 +65,7 @@ const StrategyGenerator: React.FC = () => {
     if (!result) return;
 
     const content = `
-NEXUS AI - STRATEGIC AUTOMATION ROADMAP
+UMSETZIA - STRATEGIC AUTOMATION ROADMAP
 =======================================
 Generated for: ${role} @ ${size} Company
 Sector: ${industry}
@@ -101,7 +101,7 @@ Use this roadmap as a starting point. Validate the assumptions and scope any imp
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `NexusAI_Strategy_${industry.replace(/\s+/g, '_')}.txt`;
+    link.download = `Umsetzia_Strategy_${industry.replace(/\s+/g, '_')}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
