@@ -39,7 +39,7 @@ const Solutions: React.FC = () => (
   <Layout>
     <SEOHead
       title="Website, lead and automation services"
-      description="Explore NexusAI services for small businesses in Germany: websites, enquiry handling, practical automation and search visibility."
+      description="Explore Umsetzia services for small businesses in Germany: websites, enquiry handling, practical automation and search visibility."
     />
 
     <section className="bg-dark-900 py-20 text-white">
