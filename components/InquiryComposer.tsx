@@ -50,7 +50,7 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
     '',
     'Project details:',
     message || 'No additional details provided.',
-  ].join('\n'), [businessType, callRequest, email, message, name, service, timing]);
+  ].join('\n'), [businessType, callAvailability, callRequest, email, message, name, service, timing]);
 
   const copyInquiry = async () => {
     try {
