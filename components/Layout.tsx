@@ -17,9 +17,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">
-            <Link to="/" className="flex items-center gap-2" onClick={closeMenu} aria-label="NexusAI home">
+            <Link to="/" className="flex items-center gap-2" onClick={closeMenu} aria-label="Umsetzia home">
               <span className="rounded-lg bg-brand-600 p-2"><Bot className="h-6 w-6 text-white" /></span>
-              <span className="text-xl font-bold tracking-tight text-dark-900">Nexus<span className="text-brand-600">AI</span></span>
+              <span className="text-xl font-bold tracking-tight text-dark-900">Umsetzia</span>
             </Link>
 
             <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
@@ -55,7 +55,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <div>
               <div className="mb-4 flex items-center gap-2">
                 <Bot className="h-6 w-6 text-brand-400" />
-                <span className="text-xl font-bold text-white">NexusAI</span>
+                <span className="text-xl font-bold text-white">Umsetzia</span>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-slate-400">Websites and practical workflow automation for small businesses in Germany. Start with one useful improvement and build from there.</p>
             </div>
@@ -81,7 +81,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </div>
 
           <div className="mt-10 border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
-            <p>© {new Date().getFullYear()} NexusAI. No client results or savings are claimed on this website.</p>
+            <p>© {new Date().getFullYear()} Umsetzia. No client results or savings are claimed on this website.</p>
           </div>
         </div>
       </footer>
