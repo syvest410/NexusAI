@@ -1,6 +1,6 @@
-# NexusAI
+# Umsetzia
 
-NexusAI is a Germany-first website and workflow automation service for small businesses. The current website is a pre-launch build; contact and legal details must be completed before public business launch.
+Umsetzia is a Germany-first website and workflow automation service for small businesses. The current website is a pre-launch build; contact and legal details must be completed before public business launch.
 
 ## Run Locally
 
