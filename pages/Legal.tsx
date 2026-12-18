@@ -53,8 +53,7 @@ const LegalPage: React.FC<LegalPageProps> = ({ page }) => {
 
   return (
     <Layout>
-      <SEOHead title={content.title} description={content.intro} />
-      <meta name="robots" content="noindex,nofollow" />
+      <SEOHead title={content.title} description={content.intro} noIndex />
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
           <p className="text-sm font-bold uppercase tracking-wide">Vorläufiger Entwurf – nicht final</p>
