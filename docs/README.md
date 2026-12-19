@@ -10,6 +10,9 @@ These documents support the zero-cost preparation phase. They are internal worki
 
 ## Sales and discovery
 - [Customer discovery guide](CUSTOMER-DISCOVERY-GUIDE.md) — interview process and evidence capture.
+- [30-day customer validation plan](30-DAY-CUSTOMER-VALIDATION.md) — focused segment test, conversation targets, and decision criteria.
+- [Initial offers and pricing test](OFFER-AND-PRICING-TEST.md) — bounded service hypotheses and an effort-based pricing method.
+- [German outreach scripts](OUTREACH-MESSAGES-DE.md) — warm introductions, permission-based openers, follow-ups, and pilot proposal.
 - [Sales pipeline CSV](SALES-PIPELINE-TEMPLATE.csv) — blank, minimal lead-tracking structure; apply retention and contact rules before live use.
 - [Website and enquiry audit](WEBSITE-ENQUIRY-AUDIT-CHECKLIST.md) — repeatable preliminary review.
 
