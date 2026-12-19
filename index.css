@@ -106,3 +106,20 @@ body { margin: 0; font-family: var(--font-sans); background: #080d13; color: #e5
 .um-skip-link:focus { transform: translateY(0); }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid #bef264; outline-offset: 3px; }
 #main-content:focus { outline: none; }
+
+
+/* Animated process map used by the interactive service showcase. */
+.um-flow-visual { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:22px;padding:4px 1px 14px;perspective:900px; }
+.um-flow-node { position:relative;display:flex;min-width:0;min-height:84px;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:10px 6px;background:linear-gradient(145deg,rgba(42,59,63,.7),rgba(15,26,32,.92));text-align:center;transform:rotateX(5deg) rotateY(-7deg);box-shadow:0 12px 24px rgba(0,0,0,.18);transition:border-color .35s,background .35s,transform .35s,box-shadow .35s; }
+.um-flow-node:not(:last-child)::after { position:absolute;top:24px;left:calc(100% + 1px);width:10px;height:1px;background:rgba(190,242,100,.32);content:""; }
+.um-flow-node-orb { display:grid;width:27px;height:27px;place-items:center;border:1px solid rgba(190,242,100,.2);border-radius:50%;color:#9ba9a5;background:rgba(163,230,53,.06);font-size:9px;font-weight:900; }
+.um-flow-node-label { max-width:100%;color:#aab8b8;font-size:9px;font-weight:750;line-height:1.35;overflow-wrap:anywhere; }
+.um-flow-node.current { z-index:1;border-color:rgba(190,242,100,.58);background:linear-gradient(145deg,rgba(75,106,58,.42),rgba(19,38,34,.96));transform:translateY(-5px) rotateX(0deg) rotateY(0deg);box-shadow:0 15px 32px rgba(120,180,66,.13),inset 0 0 24px rgba(163,230,53,.06); }
+.um-flow-node.current .um-flow-node-orb { color:#13200e;background:#c1ef85;box-shadow:0 0 20px rgba(190,242,100,.35);animation:um-node-pulse 1.8s ease-in-out infinite; }
+.um-flow-node.current .um-flow-node-label { color:#f0ffd9; }
+.um-flow-node.done { border-color:rgba(190,242,100,.25);background:linear-gradient(145deg,rgba(43,67,48,.46),rgba(15,29,29,.92)); }
+.um-flow-node.done .um-flow-node-orb { color:#17220e;background:#a3e635; }
+.um-flow-node.done .um-flow-node-label { color:#d5e9c2; }
+@keyframes um-node-pulse { 0%,100% { box-shadow:0 0 0 0 rgba(190,242,100,.12); } 50% { box-shadow:0 0 0 7px rgba(190,242,100,0); } }
+@media (max-width:420px) { .um-flow-visual { gap:5px; }.um-flow-node { min-height:78px;padding:8px 3px; }.um-flow-node-label { font-size:8px; } }
+@media (prefers-reduced-motion:reduce) { .um-flow-node,.um-flow-node.current { transition:none;transform:none; }.um-flow-node.current .um-flow-node-orb { animation:none; } }
