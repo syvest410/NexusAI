@@ -11,6 +11,8 @@
 - Marked the CSS orbit illustration as a labelled image for assistive technology.
 - Connected all five Strategy Generator labels to explicit input/select IDs and added useful `name` attributes.
 - Added a labelled progressbar with current value, polite progress announcement and an alert role for validation/API errors.
+- Moved focus to the generated strategy report after completion, with a named region for assistive technology.
+- Exposed the selected live-demo mode as a pressed state and announced changing workflow steps/completion politely.
 - Existing system-font implementation and reduced-motion CSS support were retained.
 
 ## Functional and content observations
