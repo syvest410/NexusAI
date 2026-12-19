@@ -5,10 +5,10 @@ import { Loader2, Sparkles, Rocket, Target, TrendingUp, RefreshCcw, CheckCircle,
 
 const StrategyGenerator: React.FC = () => {
   const [industry, setBranche] = useState('');
-  const [size, setSize] = useState('1-10 Employees');
+  const [size, setSize] = useState('1–10 Mitarbeitende');
   const [role, setRole] = useState('');
   const [painPoint, setPainPoint] = useState('');
-  const [channel, setChannel] = useState('Email');
+  const [channel, setChannel] = useState('E-Mail-Nachverfolgung');
 
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -65,36 +65,36 @@ const StrategyGenerator: React.FC = () => {
     if (!result) return;
 
     const content = `
-UMSETZIA - STRATEGIC AUTOMATION ROADMAP
+UMSETZIA – STRATEGIE FÜR PROZESSAUTOMATISIERUNG
 =======================================
-Generated for: ${role} @ ${size} Company
+Erstellt für: ${role} · Unternehmensgröße: ${size}
 Branche: ${industry}
-Focus: ${painPoint}
-Preferred workflow: ${channel}
-Date: ${new Date().toLocaleDateString()}
+Schwerpunkt: ${painPoint}
+Gewünschter Arbeitsbereich: ${channel}
+Datum: ${new Date().toLocaleDateString('de-DE')}
 
-1. EXECUTIVE SUMMARY
+1. ZUSAMMENFASSUNG
 --------------------
 ${result.executiveSummary}
 
-2. FIRST OPPORTUNITY
+2. ERSTE MÖGLICHKEIT
 ------------------------------
-Title: ${result.quickWin.title}
+Titel: ${result.quickWin.title}
 Werkzeug: ${result.quickWin.tool}
-Action: ${result.quickWin.description}
+Maßnahme: ${result.quickWin.description}
 
-3. NEXT STEP
+3. NÄCHSTER SCHRITT
 ----------------------------
-Strategy: ${result.longTermPlay.title}
-Vision: ${result.longTermPlay.description}
+Strategie: ${result.longTermPlay.title}
+Zielbild: ${result.longTermPlay.description}
 
-4. POTENTIAL TIME IMPACT (AI-GENERATED ESTIMATE)
+4. MÖGLICHE ZEITWIRKUNG (KI-SCHÄTZUNG)
 -------------------
-Time Saved: ${result.roiAnalysis.timeSaved}
-Analysis: ${result.roiAnalysis.description}
+Mögliche Zeitersparnis: ${result.roiAnalysis.timeSaved}
+Einschätzung: ${result.roiAnalysis.description}
 
 ---------------------------------------
-Use this roadmap as a starting point. Validate the assumptions and scope any implementation before committing.
+Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären Sie den Umfang einer Umsetzung vor einer Beauftragung.
     `;
 
     const blob = new Blob([content], { type: 'text/plain' });
@@ -165,10 +165,10 @@ Use this roadmap as a starting point. Validate the assumptions and scope any imp
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
                 >
-                  <option value="1-10 Employees">1–10 Mitarbeitende (Solo/Kleinstunternehmen)</option>
-                  <option value="11-50 Employees">11–50 Mitarbeitende (kleines Unternehmen)</option>
-                  <option value="51-200 Employees">51–200 Mitarbeitende (mittleres Unternehmen)</option>
-                  <option value="200+ Employees">Über 200 Mitarbeitende (Großunternehmen)</option>
+                  <option value="1–10 Mitarbeitende">1–10 Mitarbeitende (Solo/Kleinstunternehmen)</option>
+                  <option value="11–50 Mitarbeitende">11–50 Mitarbeitende (kleines Unternehmen)</option>
+                  <option value="51–200 Mitarbeitende">51–200 Mitarbeitende (mittleres Unternehmen)</option>
+                  <option value="Über 200 Mitarbeitende">Über 200 Mitarbeitende (Großunternehmen)</option>
                 </select>
               </div>
               <div className="space-y-2">
@@ -180,9 +180,9 @@ Use this roadmap as a starting point. Validate the assumptions and scope any imp
                   value={channel}
                   onChange={(e) => setChannel(e.target.value)}
                 >
-                  <option value="Email">E-Mail-Nachverfolgung</option>
-                  <option value="Slack">Teamkommunikation</option>
-                  <option value="PDF">Dokumente und PDFs</option>
+                  <option value="E-Mail-Nachverfolgung">E-Mail-Nachverfolgung</option>
+                  <option value="Teamkommunikation">Teamkommunikation</option>
+                  <option value="Dokumente und PDFs">Dokumente und PDFs</option>
                 </select>
               </div>
               <div className="space-y-2 md:col-span-2">
