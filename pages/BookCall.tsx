@@ -31,7 +31,7 @@ const BookCall: React.FC = () => (
       <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-9">
         <h2 className="mb-2 text-2xl font-bold text-dark-900">Gespräch anfragen</h2>
         <p className="mb-7 text-sm leading-relaxed text-gray-600">Teilen Sie uns Ihren bevorzugten Zeitraum und Ihr Anliegen mit. Ihr E-Mail-Programm öffnet anschließend einen Entwurf.</p>
-        <InquiryComposer defaultTopic="Introductory call request" callRequest />
+        <InquiryComposer defaultTopic="Anfrage für ein Erstgespräch" callRequest />
       </div>
     </section>
   </Layout>
