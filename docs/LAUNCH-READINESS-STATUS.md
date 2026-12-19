@@ -20,20 +20,21 @@
 - [x] Vercel build command configured to run `npm run lint` before `npm run build`.
 - [x] Removed the external Google Fonts request; the site now uses a system font stack, reducing third-party browser requests.
 - [x] Updated the privacy-notice draft so its font description matches the implementation.
-- [x] Latest preview deployment at commit `c3aba9c5b001c0824cae833531053e893bc76e8a` reached READY; TypeScript check and Vite build completed successfully (1,733 modules transformed).
+- [x] Latest previously recorded preview deployment at commit `c3aba9c5b001c0824cae833531053e893bc76e8a` reached READY; TypeScript check and Vite build completed successfully (1,733 modules transformed).
 - [x] At commit `ec9af597e8e62cadc237c2374f4de42841d74c4b`, TypeScript check completed and Vite built successfully (1,731 modules); deployment reached READY.
 
 ## In progress / verification
 
 - [x] Latest deployment containing both interactive demos and launch documents reached READY at commit `59ceea6efd5a6695aae4a711768c813f5ab19dff`.
-- [ ] Visually inspect both demos at desktop and mobile widths; static preview asset checks passed, but interactive browser inspection is still outstanding.
-- [ ] Complete route-by-route browser QA on the latest preview, including enquiry and email handoff.
-- [x] Focused dependency advisory review documented in `DEPENDENCY-SECURITY-REVIEW.md`; no package upgrades or install-script permissions changed. Full lockfile audit still outstanding.
+- [x] Production-build Chromium browser QA completed across all nine routes at 320px, 390px, 768px and 1440px widths; no horizontal overflow, axe-core WCAG 2.1 A/AA findings, console errors or page exceptions remained.
+- [x] Interactive checks completed for desktop/mobile navigation, calculator, live simulator, synthetic enquiry workflow, copy/email handoff, call-request disclosure and required-field validation.
+- [x] Full lockfile `npm audit` and production-only audit completed with zero known vulnerabilities; 125 registry signatures and 45 attestations verified. Full report in `DEPENDENCY-SECURITY-REVIEW.md`.
+- [x] Reviewed `esbuild` and `protobufjs` install scripts without executing or approving them; no package permissions changed.
 - [x] Source-level accessibility fixes added: skip link, visible keyboard focus, mobile menu semantics, form labels, and strategy progress/error announcements.
 - [x] `VITE_CONTACT_EMAIL` configured for the PR #4 Preview branch only; Production remains unchanged.
-- [ ] Complete visual/browser route QA, keyboard/screen-reader checks, zoom/mobile checks, and automated accessibility scan.
-- [ ] Complete full dependency audit and review remaining npm install-script warnings; no package permissions were changed.
-- [ ] Confirm latest PR diff is clean and ready for owner review.
+- [ ] Repeat smoke tests on the hosted Vercel preview after authenticated access is available; Deployment Protection prevented this test box from opening the protected deployment.
+- [ ] Complete manual keyboard-only, screen-reader, 200% zoom/reflow, physical-device and browser-specific mail-client checks.
+- [ ] Complete final visual review and confirm the latest PR diff is clean and ready for owner review.
 
 ## Not started / intentionally gated
 
@@ -56,7 +57,7 @@ The following must be resolved before accepting paid work or publicly launching:
 3. Approve final website provider information and privacy/legal content based on real data flows.
 4. Finalize scope, customer contract, pricing, VAT treatment, and consumer/B2B rules.
 5. Complete trademark/domain screening and decide whether to register the domain.
-6. Verify all website routes and both demos in a real browser.
+6. Re-verify all website routes and both demos on the hosted preview, and complete the remaining manual accessibility checks.
 7. Obtain explicit owner approval for merge, production deployment, purchases, and launch.
 
 ## Operating decision

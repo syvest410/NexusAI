@@ -42,7 +42,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <div><h2 className="mb-4 text-sm font-bold text-white">Entdecken</h2><ul className="space-y-3 text-sm"><li><Link to="/solutions">Leistungen</Link></li><li><Link to="/contact">Kontakt</Link></li><li><Link to="/strategy-call">Erstgespräch</Link></li></ul></div>
             <div><h2 className="mb-4 text-sm font-bold text-white">Rechtliches</h2><ul className="space-y-3 text-sm"><li><Link to="/impressum">Impressum</Link></li><li><Link to="/datenschutz">Datenschutzhinweise</Link></li><li><Link to="/bedingungen">AGB</Link></li></ul><p className="mt-4 text-xs leading-5 text-amber-200">Rechtstexte sind Entwürfe und müssen vor dem öffentlichen Geschäftsstart vervollständigt und geprüft werden.</p></div>
           </div>
-          <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-slate-600"><p>© {new Date().getFullYear()} Umsetzia. Keine behaupteten Kundenergebnisse oder garantierten Einsparungen.</p></div>
+          <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-slate-400"><p>© {new Date().getFullYear()} Umsetzia. Keine behaupteten Kundenergebnisse oder garantierten Einsparungen.</p></div>
         </div>
       </footer>
     </div>

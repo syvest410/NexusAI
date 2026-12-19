@@ -54,12 +54,12 @@ const LegalPage: React.FC<LegalPageProps> = ({ page }) => {
   return (
     <Layout>
       <SEOHead title={content.title} description={content.intro} noIndex />
-      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="w-full bg-white px-4 py-14 text-slate-900 sm:px-6 lg:px-8"><div className="mx-auto max-w-4xl">
         <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
           <p className="text-sm font-bold uppercase tracking-wide">Vorläufiger Entwurf – nicht final</p>
           <p className="mt-2 text-sm leading-relaxed">{content.intro}</p>
         </div>
-        <h1 className="mt-10 text-4xl font-bold text-dark-900">{content.title}</h1>
+        <h1 className="mt-10 break-words text-4xl font-bold text-dark-900">{content.title}</h1>
         <div className="mt-8 space-y-8">
           {content.sections.map((section) => (
             <section key={section.title}>
@@ -68,8 +68,8 @@ const LegalPage: React.FC<LegalPageProps> = ({ page }) => {
             </section>
           ))}
         </div>
-        <p className="mt-12 border-t border-gray-200 pt-6 text-sm leading-relaxed text-gray-500">Diese Seiten sind noch nicht vollständig und dürfen erst nach Ergänzung der tatsächlichen Anbieterangaben, Prüfung der technischen Datenflüsse und rechtlicher Prüfung als endgültige Rechtstexte verwendet werden.</p>
-      </section>
+        <p className="mt-12 border-t border-gray-200 pt-6 text-sm leading-relaxed text-gray-600">Diese Seiten sind noch nicht vollständig und dürfen erst nach Ergänzung der tatsächlichen Anbieterangaben, Prüfung der technischen Datenflüsse und rechtlicher Prüfung als endgültige Rechtstexte verwendet werden.</p>
+      </div></section>
     </Layout>
   );
 };

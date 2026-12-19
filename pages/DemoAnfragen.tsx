@@ -96,17 +96,17 @@ Ihr Team`
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
+      <section className="w-full bg-white"><div className="mx-auto grid min-w-0 max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+        <div className="min-w-0 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-bold text-slate-950">Eingegangene Anfragen</h2>
             <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">{leads.length} Demo-Einträge</span>
           </div>
           {leads.map((lead) => (
             <button key={lead.id} type="button" aria-pressed={selectedId === lead.id} onClick={() => { setSelectedId(lead.id); setShowDraft(false); }} className={`w-full rounded-2xl border p-5 text-left transition ${selectedId === lead.id ? 'border-sky-500 bg-sky-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
               <div className="flex items-start justify-between gap-3">
-                <div><p className="text-xs font-bold tracking-wide text-slate-500">{lead.id} · {lead.received}</p><p className="mt-2 font-bold text-slate-950">{lead.company}</p><p className="mt-1 text-sm text-slate-600">{lead.service}</p></div>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">{lead.status}</span>
+                <div className="min-w-0"><p className="text-xs font-bold tracking-wide text-slate-600">{lead.id} · {lead.received}</p><p className="mt-2 break-words font-bold text-slate-950">{lead.company}</p><p className="mt-1 break-words text-sm text-slate-600">{lead.service}</p></div>
+                <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">{lead.status}</span>
               </div>
               <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600">{lead.summary}</p>
             </button>
@@ -114,9 +114,9 @@ Ihr Team`
         </div>
 
         {selected && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8" role="region" aria-label="Details zur ausgewählten Demo-Anfrage" aria-live="polite">
+          <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8" role="region" aria-label="Details zur ausgewählten Demo-Anfrage" aria-live="polite">
             <div className="flex items-center justify-between gap-3">
-              <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-sky-700">Ausgewählte Anfrage</p><h2 className="mt-2 text-2xl font-bold text-slate-950">{selected.company}</h2></div>
+              <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.15em] text-sky-700">Ausgewählte Anfrage</p><h2 className="mt-2 break-words text-2xl font-bold text-slate-950">{selected.company}</h2></div>
               <div className="rounded-xl bg-sky-50 p-3 text-sky-800"><ClipboardCheck className="h-7 w-7" /></div>
             </div>
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -136,7 +136,7 @@ Ihr Team`
             {selected.status === 'Geschlossen' && <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-emerald-700"><CheckCircle2 className="h-4 w-4" /> Demo-Vorgang abgeschlossen.</p>}
           </div>
         )}
-      </section>
+      </div></section>
 
       <section className="bg-slate-50 py-12">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">

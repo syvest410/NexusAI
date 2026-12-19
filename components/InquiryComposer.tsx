@@ -32,7 +32,7 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
   const [businessType, setBusinessType] = useState(businessTypes[0]);
   const [service, setService] = useState(serviceTypes[0]);
   const [timing, setTiming] = useState('Ich informiere mich noch');
-  const [callAvailability, setCallAvailability] = useState('Flexibel – bitte schlagen Sie einen Termin vor');
+  const [callAvailability, setCallAvailability] = useState('Flexibel');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');
 
@@ -78,27 +78,27 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="inquiry-name" className="block text-sm font-semibold text-gray-700 mb-2">Ihr Name</label>
-          <input id="inquiry-name" name="name" autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="Ihr Name" />
+          <input id="inquiry-name" name="name" autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} className="w-full min-w-0 text-gray-900 rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="Ihr Name" />
         </div>
         <div>
           <label htmlFor="inquiry-email" className="block text-sm font-semibold text-gray-700 mb-2">E-Mail-Adresse</label>
-          <input id="inquiry-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="you@company.de" />
+          <input id="inquiry-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="w-full min-w-0 text-gray-900 rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="you@company.de" />
         </div>
         <div>
           <label htmlFor="inquiry-business" className="block text-sm font-semibold text-gray-700 mb-2">Ihr Unternehmen</label>
-          <select id="inquiry-business" value={businessType} onChange={(event) => setBusinessType(event.target.value)} className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+          <select id="inquiry-business" value={businessType} onChange={(event) => setBusinessType(event.target.value)} className="w-full min-w-0 text-gray-900 rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
             {businessTypes.map((option) => <option key={option}>{option}</option>)}
           </select>
         </div>
         <div>
           <label htmlFor="inquiry-service" className="block text-sm font-semibold text-gray-700 mb-2">Was möchten Sie verbessern?</label>
-          <select id="inquiry-service" value={service} onChange={(event) => setService(event.target.value)} className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+          <select id="inquiry-service" value={service} onChange={(event) => setService(event.target.value)} className="w-full min-w-0 text-gray-900 rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
             {serviceTypes.map((option) => <option key={option}>{option}</option>)}
           </select>
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="inquiry-timing" className="block text-sm font-semibold text-gray-700 mb-2">Wann möchten Sie starten?</label>
-          <select id="inquiry-timing" value={timing} onChange={(event) => setTiming(event.target.value)} className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+          <select id="inquiry-timing" value={timing} onChange={(event) => setTiming(event.target.value)} className="w-full min-w-0 text-gray-900 rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
             <option>Ich informiere mich noch</option>
             <option>Innerhalb des nächsten Monats</option>
             <option>In 1–3 Monaten</option>
@@ -108,14 +108,14 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
         {callRequest && (
           <div className="sm:col-span-2">
             <label htmlFor="inquiry-availability" className="block text-sm font-semibold text-gray-700 mb-2">Bevorzugte Gesprächszeit oder Zeitzone (optional)</label>
-            <input id="inquiry-availability" value={callAvailability} onChange={(event) => setCallAvailability(event.target.value)} maxLength={200} className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="z. B. werktags nachmittags, Europe/Berlin" />
+            <input id="inquiry-availability" value={callAvailability} onChange={(event) => setCallAvailability(event.target.value)} maxLength={200} className="w-full min-w-0 text-gray-900 rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="z. B. werktags nachmittags, Europe/Berlin" />
           </div>
         )}
         <div className="sm:col-span-2">
           <label htmlFor="inquiry-message" className="block text-sm font-semibold text-gray-700 mb-2">
             {callRequest ? 'Was möchten Sie besprechen?' : 'Ein paar Hintergrundinformationen (optional)'}
           </label>
-          <textarea id="inquiry-message" rows={5} value={message} onChange={(event) => setMessage(event.target.value)} className="w-full resize-y rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="Was kostet aktuell zu viel Zeit? Wo stocken Anfragen? Was soll Ihre Website besser leisten?" />
+          <textarea id="inquiry-message" rows={5} value={message} onChange={(event) => setMessage(event.target.value)} className="w-full min-w-0 text-gray-900 resize-y rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="Was kostet aktuell zu viel Zeit? Wo stocken Anfragen? Was soll Ihre Website besser leisten?" />
         </div>
       </div>
 
@@ -131,7 +131,7 @@ const InquiryComposer: React.FC<InquiryComposerProps> = ({
       )}
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <button type="submit" disabled={!CONTACT_EMAIL} className="inline-flex flex-1 items-center justify-center rounded-xl bg-brand-600 px-6 py-4 font-bold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="submit" disabled={!CONTACT_EMAIL} className="inline-flex flex-1 items-center justify-center rounded-xl bg-dark-900 px-6 py-4 font-bold text-white shadow-lg transition hover:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-50">
           {callRequest ? 'Gesprächsanfrage vorbereiten' : 'Anfrage vorbereiten'} <Send className="ml-2 h-4 w-4" />
         </button>
         <button type="button" onClick={copyInquiry} className="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white px-6 py-4 font-semibold text-gray-700 transition hover:border-brand-300 hover:text-brand-700">

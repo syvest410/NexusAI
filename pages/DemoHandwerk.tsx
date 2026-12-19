@@ -59,7 +59,7 @@ const DemoHandwerk: React.FC = () => (
       </div>
     </section>
 
-    <section id="leistungen" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section id="leistungen" className="w-full bg-white"><div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.16em] text-sky-700">Beispielhafte Leistungen</p>
         <h2 className="mt-3 text-3xl font-bold text-slate-950 md:text-4xl">Was soll bei Ihnen besser werden?</h2>
@@ -74,7 +74,7 @@ const DemoHandwerk: React.FC = () => (
           </article>
         ))}
       </div>
-    </section>
+    </div></section>
 
     <section className="bg-slate-50 py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 md:grid-cols-2 md:items-center lg:px-8">

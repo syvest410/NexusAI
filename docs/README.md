@@ -3,8 +3,8 @@
 These documents support the zero-cost preparation phase. They are internal working materials, not public promises, approved prices, contracts, or legal advice.
 
 ## Operating system
-- [Accessibility and functional QA](ACCESSIBILITY-FUNCTIONAL-QA.md) — source-level accessibility fixes, preview configuration, and remaining manual tests.
-- [Dependency and security review](DEPENDENCY-SECURITY-REVIEW.md) — focused lockfile/advisory review; full dependency audit still outstanding.
+- [Accessibility and functional QA](ACCESSIBILITY-FUNCTIONAL-QA.md) — Chromium/Playwright production-build route and interaction matrix, axe-core results, fixes, and remaining manual checks.
+- [Dependency and security review](DEPENDENCY-SECURITY-REVIEW.md) — full npm lockfile audit, registry signature/attestation checks, install-script review, and remaining security limits.
 - [Launch readiness status](LAUNCH-READINESS-STATUS.md) — current completion, blockers, and approval gates.
 - [Operating playbook](UMSETZIA-OPERATING-PLAYBOOK.md) — business model, hybrid delivery, weekly rhythm, spending gate.
 - [Project estimation worksheet](PROJECT-ESTIMATION-WORKSHEET.md) — delivery hours, direct costs, contribution, capacity and risk.

@@ -52,19 +52,19 @@ const Solutions: React.FC = () => (
 
     <section className="mx-auto max-w-7xl space-y-7 px-4 py-16 sm:px-6 lg:px-8">
       {offers.map((offer, index) => (
-        <article key={offer.title} className="grid gap-8 rounded-3xl border border-gray-200 bg-white p-7 shadow-sm md:grid-cols-[1.1fr_0.9fr] md:p-10">
-          <div>
-            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">{offer.icon}</div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-brand-600">0{index + 1}</p>
-            <h2 className="text-2xl font-bold text-dark-900 md:text-3xl">{offer.title}</h2>
+        <article key={offer.title} className="grid min-w-0 gap-8 rounded-3xl border border-gray-200 bg-white p-7 shadow-sm md:grid-cols-[1.1fr_0.9fr] md:p-10">
+          <div className="min-w-0">
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-900">{offer.icon}</div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-brand-900">0{index + 1}</p>
+            <h2 className="break-words text-2xl font-bold text-dark-900 md:text-3xl">{offer.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-gray-600">{offer.description}</p>
             <p className="mt-6 rounded-xl bg-gray-50 p-4 text-sm leading-relaxed text-gray-700"><strong>Passt häufig, wenn:</strong> {offer.fit}</p>
           </div>
-          <div className="flex flex-col justify-between rounded-2xl bg-gray-50 p-6">
+          <div className="flex min-w-0 flex-col justify-between rounded-2xl bg-gray-50 p-6">
             <div>
               <h3 className="mb-5 font-bold text-dark-900">Mögliche Projektbausteine</h3>
               <ul className="space-y-3">
-                {offer.deliverables.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-gray-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{item}</li>)}
+                {offer.deliverables.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-gray-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" /><span className="min-w-0 break-words">{item}</span></li>)}
               </ul>
             </div>
             <Link to={`/contact?topic=${encodeURIComponent(offer.title)}`} className="mt-8 inline-flex items-center justify-center rounded-xl bg-dark-900 px-5 py-3 font-bold text-white transition hover:bg-brand-600">Leistung besprechen <ArrowRight className="ml-2 h-4 w-4" /></Link>
@@ -74,10 +74,10 @@ const Solutions: React.FC = () => (
     </section>
 
     <section className="bg-sky-50 py-16">
-      <div className="mx-auto grid max-w-5xl gap-8 px-4 text-center sm:px-6 md:grid-cols-[1fr_auto] md:items-center md:text-left lg:px-8">
-        <div>
+      <div className="mx-auto grid min-w-0 max-w-5xl gap-8 px-4 text-center sm:px-6 md:grid-cols-[1fr_auto] md:items-center md:text-left lg:px-8">
+        <div className="min-w-0">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-sky-700">Ein konkretes Beispiel</p>
-          <h2 className="mt-2 text-3xl font-bold text-dark-900">So kann eine Website für einen lokalen Handwerksbetrieb aussehen.</h2>
+          <h2 className="mt-2 break-words text-3xl font-bold text-dark-900">So kann eine Website für einen lokalen Handwerksbetrieb aussehen.</h2>
           <p className="mt-3 leading-relaxed text-gray-600">Die Demo nutzt ausschließlich erfundene Firmendaten. Sie zeigt Struktur, Leistungsdarstellung und einen nachvollziehbaren Anfrageweg – keine echte Kundenreferenz.</p>
         </div>
         <Link to="/demo/handwerk" className="inline-flex items-center justify-center rounded-xl bg-dark-900 px-6 py-4 font-bold text-white transition hover:bg-sky-700">Demo ansehen <ArrowRight className="ml-2 h-5 w-5" /></Link>
@@ -88,7 +88,7 @@ const Solutions: React.FC = () => (
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-dark-900">Nicht jedes Unternehmen braucht dieselben Werkzeuge.</h2>
         <p className="mt-4 text-lg leading-relaxed text-gray-600">Die passende Lösung hängt von Ihren Systemen, Kundenerwartungen, Daten und Ihrem Budget ab. Erst klären wir den Umfang, dann sprechen wir über Preis und Umsetzung.</p>
-        <Link to="/contact" className="mt-8 inline-flex items-center rounded-xl bg-brand-600 px-8 py-4 font-bold text-white transition hover:bg-brand-700">Projekt beschreiben <ArrowRight className="ml-2 h-5 w-5" /></Link>
+        <Link to="/contact" className="mt-8 inline-flex items-center rounded-xl bg-dark-900 px-8 py-4 font-bold text-white transition hover:bg-brand-900">Projekt beschreiben <ArrowRight className="ml-2 h-5 w-5" /></Link>
       </div>
     </section>
   </Layout>

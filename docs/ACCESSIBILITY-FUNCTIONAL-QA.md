@@ -1,41 +1,48 @@
-# Accessibility and functional QA — current pass
+# Accessibility and functional QA — browser pass
 
-**Review date:** 19 December 2026  
-**Scope:** Static source review of the Umsetzia feature branch. This is not a WCAG conformance audit and does not replace keyboard, screen-reader, browser, zoom, contrast, or mobile device testing.
+**Review date:** 19 December 2026
+**Scope:** Production Vite build for `feature/umsetzia-operating-system`, tested in headless Chromium using Playwright and axe-core. The local build was produced from the locked dependency tree with `VITE_CONTACT_EMAIL` set to the existing Umsetzia support inbox for handoff testing. No message was sent.
 
-## Changes applied
+## Browser test matrix
 
-- Added a keyboard-visible “Zum Inhalt springen” skip link and a focusable main landmark.
-- Added a consistent high-visibility `:focus-visible` outline for links, buttons, form controls, summaries and other tab stops.
-- Added an `aria-controls` relationship for the mobile menu and kept its controlled navigation element present while collapsed; Escape closes the menu when the header has focus.
-- Marked the CSS orbit illustration as a labelled image for assistive technology.
-- Connected all five Strategy Generator labels to explicit input/select IDs and added useful `name` attributes.
-- Added a labelled progressbar with current value, polite progress announcement and an alert role for validation/API errors.
-- Moved focus to the generated strategy report after completion, with a named region for assistive technology.
-- Exposed the selected live-demo mode and selected enquiry record as pressed states; workflow-step changes and enquiry-detail updates are announced politely.
-- Existing system-font implementation and reduced-motion CSS support were retained.
+All nine application routes were checked at four viewport sizes (36 route/viewport checks total):
 
-## Functional and content observations
+| Viewport | Size | Routes | HTTP | Horizontal overflow | axe-core WCAG 2.1 A/AA violations | Console/page errors |
+|---|---:|---:|---|---|---|---|
+| Small mobile | 320 × 780 | 9/9 | All 200 | None | 0 | 0 |
+| Mobile | 390 × 844 | 9/9 | All 200 | None | 0 | 0 |
+| Tablet | 768 × 1024 | 9/9 | All 200 | None | 0 | 0 |
+| Desktop | 1440 × 1000 | 9/9 | All 200 | None | 0 | 0 |
 
-- The app uses a HashRouter. The intended routes are `/#/`, `/#/solutions`, `/#/contact`, `/#/strategy-call`, `/#/demo/handwerk`, `/#/demo/anfragen`, `/#/impressum`, `/#/datenschutz`, and `/#/bedingungen`.
-- Contact and call-request forms are email-draft handoffs, not server-side form submissions or bookings. The user must review and send the email themselves.
-- The enquiry workflow demo uses fictional in-memory records only. It does not persist data or send messages.
-- The handcraft demo is fictional and must not be presented as a real customer website or case study.
-- Legal pages remain visibly marked as incomplete drafts and are noindex.
-- The ROI calculator describes a scenario based on visitor assumptions, not guaranteed savings.
+Routes checked: `/#/`, `/#/solutions`, `/#/demo/handwerk`, `/#/demo/anfragen`, `/#/contact`, `/#/strategy-call`, `/#/impressum`, `/#/datenschutz`, and `/#/bedingungen`.
 
-## Preview environment correction
+## Interaction checks passed
 
-The PR #4 preview branch initially lacked the public `VITE_CONTACT_EMAIL` variable, which meant the enquiry composer would show its “Postfach noch nicht eingerichtet” state and disable the email-draft action. Added `VITE_CONTACT_EMAIL=support.umsetzia@gmail.com` for **Preview only**, scoped to `feature/umsetzia-operating-system`. No Production or Development environment variable was changed. A fresh deployment is required for the built frontend to include it.
+- Desktop navigation is visible. The mobile menu opens, navigates to the selected route, and closes.
+- ROI calculator slider updates the displayed calculation.
+- Live simulator changes between Website, Anfragen and Automatisierung modes; advancing and resetting the steps works.
+- Synthetic enquiry dashboard selects a record, shows a non-sent draft, advances statuses, reaches the closed state, and disables further status progression.
+- Contact form accepts valid test values, copies the enquiry to the clipboard, and uses the disclosed `mailto:` handoff. The browser stayed on the page after the handoff attempt; no server-side POST was made. Sending remains the user's action in their email client.
+- Introductory-call request form accepts test values and explicitly states that no calendar entry is reserved.
+- Strategy generator blocks submission when its three required fields are empty; three invalid required inputs were detected and no generation API request was made.
+- Reduced-motion preference was enabled for browser checks.
+- The 320px pass initially found overflow in the offers grid and synthetic enquiry dashboard; both were corrected and the complete route matrix rerun successfully.
 
-## Manual QA still required
+## Changes made during this pass
 
-1. Test every listed route in a real browser, including direct route refresh and unknown-route redirect.
-2. Complete keyboard-only navigation, visible focus, Escape behavior and mobile menu checks.
-3. Test the strategy generator's validation, loading, error, result and download states with non-sensitive sample data.
-4. Test the mailto handoff and copy fallback in browsers with and without a configured mail client.
-5. Check at 200% zoom and narrow mobile widths; confirm no horizontal overflow or clipped controls.
-6. Run an automated axe/WAVE scan and manually inspect contrast, heading order, landmark names, accessible names, and screen-reader announcements.
-7. Test reduced-motion settings and confirm the animated hero remains understandable when motion is reduced.
+- Added a local SVG favicon to remove the missing favicon request.
+- Corrected low-contrast labels and CTA text/background combinations in the calculator, enquiry form, footer and services page.
+- Put legal-page draft text on a readable light surface and allowed long legal headings to wrap.
+- Added light backgrounds to the content areas of both demos so their dark text is readable.
+- Fixed narrow-screen grid sizing and long-text wrapping in the services and enquiry demos.
+- Added explicit text colors to enquiry controls and shortened the optional default call-availability value to `Flexibel`.
 
-**Decision:** targeted source-level accessibility fixes are committed. Full visual/browser QA and WCAG conformance remain **not verified**.
+## Boundaries and remaining checks
+
+- This was browser automation against the local production build, not a browser session against the hosted Vercel preview. Vercel Deployment Protection requires authenticated access; the test box did not have that access. Re-run a smoke test on the hosted preview after authorized access is available.
+- The strategy-generation API was not invoked in this browser pass because the local production preview does not have the production serverless environment. The owner previously confirmed successful German report generation and download on the preview; that test is recorded separately.
+- A zero axe-core result is not WCAG certification. Manual keyboard-only testing, screen-reader testing, 200% zoom/reflow, browser-specific email-client behavior, and a final visual review on physical devices remain outstanding.
+- The call-request page is an email handoff, not a calendar integration. The contact form is not a server-side lead inbox.
+- Legal pages remain incomplete, noindex drafts. This QA pass does not approve legal or tax content for launch.
+
+**Decision:** automated production-build browser and interaction QA passed for all nine routes at four viewport sizes. Manual assistive-technology/device checks and authenticated hosted-preview verification remain open.
