@@ -1,4 +1,4 @@
-import { assertCan } from './authorization.ts';
+import { assertCan, assertSupportRecordScope } from './authorization.ts';
 import type {
   AuthenticatedPrincipal,
   EnquiryRecord,
@@ -115,6 +115,7 @@ export async function getEnquiry(
   now = new Date(),
 ): Promise<EnquiryRecord> {
   assertCan(principal, 'read', now);
+  assertSupportRecordScope(principal, enquiryId);
   const record = await repository.findByTenant(principal.tenantId, enquiryId);
   if (!record) throw new EnquiryNotFoundError();
   return record;
@@ -160,9 +161,14 @@ export async function updateEnquiryStatus(
     tenantId: principal.tenantId,
     enquiryId,
     actorUserId: principal.userId,
+    expectedStatus: current.status,
     nextStatus: status,
   });
-  if (!updated) throw new EnquiryNotFoundError();
+  if (!updated) {
+    const latest = await repository.findByTenant(principal.tenantId, enquiryId);
+    if (!latest) throw new EnquiryNotFoundError();
+    throw new EnquiryConflictError('The enquiry changed while the status was being updated. Refresh and try again.');
+  }
   return updated;
 }
 
