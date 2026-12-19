@@ -17,7 +17,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">
-            <Link to="/" className="flex items-center gap-2" onClick={closeMenu} aria-label="Umsetzia home">
+            <Link to="/" className="flex items-center gap-2" onClick={closeMenu} aria-label="Umsetzia Startseite">
               <span className="rounded-lg bg-brand-600 p-2"><Bot className="h-6 w-6 text-white" /></span>
               <span className="text-xl font-bold tracking-tight text-dark-900">Umsetzia</span>
             </Link>
@@ -29,7 +29,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <Link to="/strategy-call" className="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-700">Gespräch anfragen</Link>
             </nav>
 
-            <button type="button" className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 md:hidden" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen}>
+            <button type="button" className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 md:hidden" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={isMenuOpen}>
               {isMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
