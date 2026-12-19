@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Clock3, MapPin, Menu, Phone, Mail, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock3, MapPin, Phone, Mail, ShieldCheck, Wrench } from 'lucide-react';
 import { ClientSiteConfig } from '../types/clientSite';
 
 const themeClasses = {
@@ -64,7 +64,7 @@ const ClientSiteTemplate: React.FC<{ config: ClientSiteConfig }> = ({ config }) 
         </div>
       )}
 
-      <header className={`sticky top-0 z-30 border-b backdrop-blur-xl ${theme.header}`}>
+      <header className={`sticky top-[76px] z-30 border-b backdrop-blur-xl ${theme.header}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
           <a href="#start" className="flex min-w-0 items-center gap-3" aria-label={`${config.businessName} – Startseite`}>
             <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${theme.accent}`}><Wrench className="h-5 w-5" /></span>
