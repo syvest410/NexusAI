@@ -8,6 +8,10 @@
 
 ## Completed in the repository
 
+- [x] Created a reusable website delivery kit and client content/asset brief covering discovery, content, implementation, QA, release and handover.
+- [x] Expanded the enquiry workflow demo with search, status filtering, local-only sample record creation and CSV export; retained explicit synthetic-data/no-persistence/no-external-action disclosures.
+- [x] Added a dedicated enquiry-demo test plan and updated the service readiness matrix.
+
 - [x] Added an internal service catalogue/business model with concrete scope, deliverables, exclusions, acceptance criteria, revenue model and delivery lifecycle.
 - [x] Added a per-service readiness matrix and a safe automation delivery runbook covering human approval, privacy/security review, testing, rollback and handover.
 - [x] Updated the German services page to describe bounded deliverables, a four-step delivery lifecycle and ongoing care with explicit limits; removed the standalone SEO product framing.
