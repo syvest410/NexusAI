@@ -62,11 +62,12 @@ export class SyntheticEnquiryRepository implements EnquiryRepository {
     tenantId: string;
     enquiryId: string;
     actorUserId: string;
+    expectedStatus: EnquiryStatus;
     nextStatus: EnquiryStatus;
   }): Promise<EnquiryRecord | null> {
     const key = this.key(input.tenantId, input.enquiryId);
     const current = this.records.get(key);
-    if (!current) return null;
+    if (!current || current.status !== input.expectedStatus) return null;
     const updated = {
       ...current,
       status: input.nextStatus,
