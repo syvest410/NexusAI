@@ -6,6 +6,9 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Accessibility and functional QA](ACCESSIBILITY-FUNCTIONAL-QA.md) — Chromium/Playwright production-build route and interaction matrix, axe-core results, fixes, and remaining manual checks.
 - [Dependency and security review](DEPENDENCY-SECURITY-REVIEW.md) — full npm lockfile audit, registry signature/attestation checks, install-script review, and remaining security limits.
 - [Launch readiness status](LAUNCH-READINESS-STATUS.md) — current completion, blockers, and approval gates.
+- [Website delivery kit](WEBSITE-DELIVERY-KIT.md) — repeatable website project sequence, content rules, technical baseline, acceptance checks and handover pack.
+- [Enquiry demo test plan](ENQUIRY-DEMO-TEST-PLAN.md) — test cases and explicit limits for the synthetic enquiry pipeline.
+- [Client website content brief](../templates/website-starter/CLIENT-CONTENT-BRIEF.md) — reusable content and asset collection template.
 - [Service readiness matrix](SERVICE-READINESS-MATRIX.md) — current state and gates for each service before it can be offered.
 - [Automation delivery runbook](AUTOMATION-DELIVERY-RUNBOOK.md) — scoped implementation, privacy/security review, testing, human approval and rollback.
 - [Service catalogue and business model](SERVICE-CATALOGUE-AND-BUSINESS-MODEL.md) — defined offers, deliverables, exclusions, revenue model, delivery lifecycle and readiness gates.
