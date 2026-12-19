@@ -16,6 +16,8 @@ export interface SupportGrant {
   approvedBy: string;
   approvedAt: string;
   expiresAt: string;
+  /** Optional support access is bound to one enquiry, never the whole tenant. */
+  enquiryId: string;
 }
 
 export interface AuthenticatedPrincipal {
@@ -88,6 +90,7 @@ export interface EnquiryRepository {
     tenantId: string;
     enquiryId: string;
     actorUserId: string;
+    expectedStatus: EnquiryStatus;
     nextStatus: EnquiryStatus;
   }): Promise<EnquiryRecord | null>;
   deleteForTenant(input: {
