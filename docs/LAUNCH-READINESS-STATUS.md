@@ -9,6 +9,9 @@
 ## Completed in the repository
 
 - [x] Created a reusable website delivery kit and client content/asset brief covering discovery, content, implementation, QA, release and handover.
+- [x] Added a typed, configuration-driven React website starter with reusable sections and a clearly marked, noindex fictional preview route.
+- [x] Added a provider-neutral production enquiry architecture covering tenant isolation, RBAC, data model, APIs, security, GDPR operations, retention and go-live blockers.
+- [x] Added internal bounded offer envelopes for website, enquiry workflow, automation and maintenance; prices remain unapproved and quote calculations remain effort/cost based.
 - [x] Added a dedicated workflow automation demo with synthetic inputs, human approval, a simulated connection failure, retry and manual handoff; added a route and links from the services page.
 - [x] Expanded the enquiry workflow demo with search, status filtering, local-only sample record creation and CSV export; retained explicit synthetic-data/no-persistence/no-external-action disclosures.
 - [x] Added a dedicated enquiry-demo test plan and updated the service readiness matrix.
@@ -44,6 +47,7 @@
 - [x] Reviewed `esbuild` and `protobufjs` install scripts without executing or approving them; no package permissions changed.
 - [x] Source-level accessibility fixes added: skip link, visible keyboard focus, mobile menu semantics, form labels, and strategy progress/error announcements.
 - [x] `VITE_CONTACT_EMAIL` configured for the PR #4 Preview branch only; Production remains unchanged.
+- [ ] Run fresh TypeScript/build and route-level QA for the new website starter and confirm a Vercel preview deployment for the latest branch commit.
 - [ ] Repeat smoke tests on the hosted Vercel preview after authenticated access is available; Deployment Protection prevented this test box from opening the protected deployment.
 - [ ] Complete manual keyboard-only, screen-reader, 200% zoom/reflow, physical-device and browser-specific mail-client checks.
 - [ ] Complete final visual review and confirm the latest PR diff is clean and ready for owner review.
