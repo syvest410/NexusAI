@@ -166,7 +166,7 @@ export function createEnquiryApi(dependencies: EnquiryApiDependencies) {
       }
       if (method === 'PATCH') {
         const parsed = await readJsonBody(request);
-        if (!parsed.ok) return json(parsed.status, { error: parsed.error });
+        if (parsed.ok === false) return json(parsed.status, { error: parsed.error });
         const body = parsed.value && typeof parsed.value === 'object' ? parsed.value as Record<string, unknown> : null;
         const record = await updateEnquiryStatus(principal, dependencies.repository, enquiryId, body?.status, now());
         return json(200, { data: record });
