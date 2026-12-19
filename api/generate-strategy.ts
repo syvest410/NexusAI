@@ -2,7 +2,15 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { createHash } from "node:crypto";
 
 const MAX_FIELD_LENGTH = 500;
-const channelLabels: Record<string, string> = {\n  "E-Mail-Nachverfolgung": "Email",\n  "Teamkommunikation": "Slack",\n  "Dokumente und PDFs": "PDF",\n  "Email": "Email",\n  "Slack": "Slack",\n  "PDF": "PDF"\n};\nconst allowedChannels = new Set(Object.keys(channelLabels));
+const channelLabels: Record<string, string> = {
+  "E-Mail-Nachverfolgung": "Email",
+  "Teamkommunikation": "Slack",
+  "Dokumente und PDFs": "PDF",
+  "Email": "Email",
+  "Slack": "Slack",
+  "PDF": "PDF"
+};
+const allowedChannels = new Set(Object.keys(channelLabels));
 
 type StrategyInput = {
   industry: string;
