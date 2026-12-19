@@ -108,6 +108,7 @@ test('create assigns tenant from verified principal and rejects caller-supplied 
   assert.equal(created.status, 'new');
   assert.equal(created.source, 'manual');
   assert.equal(created.email, 'hello@example.invalid');
+  assert.equal(repository.auditEvents().at(-1)?.eventType, 'created');
   await assert.rejects(
     createEnquiry(ownerA, repository, {
       tenantId: 'tenant-b',
@@ -123,6 +124,7 @@ test('read-only users cannot create, staff cannot delete, owner can delete only 
   await assert.rejects(deleteEnquiry(staffA, repository, 'inq-1', fixedNow), EnquiryAuthorizationError);
   await assert.rejects(deleteEnquiry(ownerA, repository, 'inq-b', fixedNow), EnquiryNotFoundError);
   await deleteEnquiry(ownerA, repository, 'inq-1', fixedNow);
+  assert.equal(repository.auditEvents().at(-1)?.eventType, 'deleted');
   await assert.rejects(getEnquiry(ownerA, repository, 'inq-1', fixedNow), EnquiryNotFoundError);
 });
 
@@ -130,8 +132,26 @@ test('status changes follow the workflow and reject invalid transitions', async 
   const repository = fixture();
   const updated = await updateEnquiryStatus(staffA, repository, 'inq-1', 'in_review', fixedNow);
   assert.equal(updated.status, 'in_review');
+  assert.equal(repository.auditEvents().at(-1)?.eventType, 'status_changed');
   await assert.rejects(updateEnquiryStatus(staffA, repository, 'inq-1', 'new', fixedNow), EnquiryConflictError);
   await assert.rejects(updateEnquiryStatus(staffA, repository, 'inq-1', 'arbitrary', fixedNow));
+});
+
+
+test('concurrent status change is rejected instead of overwriting newer state', async () => {
+  class ConcurrentRepository extends SyntheticEnquiryRepository {
+    override async transitionForTenant() {
+      this.seed(record({ status: 'waiting' }));
+      return null;
+    }
+  }
+  const repository = new ConcurrentRepository();
+  repository.seed(record({ status: 'new' }));
+  await assert.rejects(
+    updateEnquiryStatus(staffA, repository, 'inq-1', 'in_review', fixedNow),
+    EnquiryConflictError,
+  );
+  assert.equal((await repository.findByTenant('tenant-a', 'inq-1'))?.status, 'waiting');
 });
 
 test('HTTP API requires authentication, trusted origin and JSON mutation requests', async () => {
@@ -174,6 +194,35 @@ test('HTTP API requires authentication, trusted origin and JSON mutation request
     body: JSON.stringify({ email: 'hello@example.invalid', message: 'Synthetic' }),
   }));
   assert.equal(readonlyCreate.status, 403);
+});
+
+
+test('HTTP API bounds and validates JSON request bodies', async () => {
+  const api = createEnquiryApi({
+    authenticator: { authenticate: async () => ownerA },
+    repository: fixture(),
+    rateLimiter: { allow: async () => true },
+    allowedOrigins: ['https://synthetic.umsetzia.test'],
+    now: () => fixedNow,
+  });
+  const oversized = await api(new Request('https://api.umsetzia.test/api/v1/enquiries', {
+    method: 'POST',
+    headers: {
+      authorization: 'Bearer owner-token',
+      origin: 'https://synthetic.umsetzia.test',
+      'content-type': 'application/json',
+      'content-length': '9000',
+    },
+    body: JSON.stringify({ email: 'hello@example.invalid', message: 'Synthetic' }),
+  }));
+  assert.equal(oversized.status, 413);
+
+  const malformed = await api(new Request('https://api.umsetzia.test/api/v1/enquiries', {
+    method: 'POST',
+    headers: { origin: 'https://synthetic.umsetzia.test', 'content-type': 'application/json' },
+    body: '{invalid',
+  }));
+  assert.equal(malformed.status, 400);
 });
 
 test('HTTP list ignores a tenant query parameter and uses server-resolved identity', async () => {
