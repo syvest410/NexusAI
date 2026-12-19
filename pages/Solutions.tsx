@@ -7,46 +7,46 @@ import SEOHead from '../components/SEOHead';
 const offers = [
   {
     icon: <Globe2 className="h-7 w-7" />,
-    title: 'Website and conversion foundation',
-    description: 'A clear, fast and mobile-friendly website that explains what you do and guides the right visitors towards an enquiry.',
-    deliverables: ['Page structure and service messaging', 'Responsive website implementation', 'Enquiry form and clear next steps', 'Basic technical and local SEO foundations'],
-    fit: 'For businesses whose website is missing, outdated or not generating useful enquiries.',
+    title: 'Website und bessere Anfragen',
+    description: 'Eine klare, schnelle und mobilfreundliche Website, die Ihr Angebot erklärt und passende Besucher zur Anfrage führt.',
+    deliverables: ['Seitenstruktur und Leistungsbeschreibungen', 'Technische Umsetzung für Mobilgeräte und Desktop', 'Anfrageformular und klare nächste Schritte', 'Technische Grundlagen und lokale SEO'],
+    fit: 'Für Unternehmen ohne Website, mit veraltetem Auftritt oder zu wenigen passenden Anfragen.',
   },
   {
     icon: <MessageSquareText className="h-7 w-7" />,
-    title: 'Lead capture and follow-up',
-    description: 'A practical flow from first contact to next action, so enquiries are easier to track and less likely to be forgotten.',
-    deliverables: ['Lead capture and routing', 'Email or team notifications', 'Follow-up reminders and status tracking', 'CRM setup or cleanup where appropriate'],
-    fit: 'For businesses that receive enquiries across phone, website, email or social channels.',
+    title: 'Anfragen erfassen und nachfassen',
+    description: 'Ein klarer Ablauf vom Erstkontakt bis zum nächsten Schritt, damit Anfragen nachvollziehbar bleiben und nicht untergehen.',
+    deliverables: ['Anfragen erfassen und weiterleiten', 'E-Mail- oder Team-Benachrichtigungen', 'Erinnerungen und Statusübersicht', 'CRM einrichten oder aufräumen, falls sinnvoll'],
+    fit: 'Für Unternehmen, die Anfragen per Telefon, Website, E-Mail oder über soziale Medien erhalten.',
   },
   {
     icon: <Workflow className="h-7 w-7" />,
-    title: 'Workflow automation and AI',
-    description: 'Connect the repetitive steps that slow down delivery. AI is used selectively for tasks where it can be checked and safely handed to a person.',
-    deliverables: ['Process map and opportunity review', 'Automation of agreed repetitive steps', 'AI-assisted drafting, triage or document handling', 'Testing, documentation and handover'],
-    fit: 'For teams that repeat the same admin or information-handling tasks every week.',
+    title: 'Prozessautomatisierung und KI',
+    description: 'Verbinden Sie wiederkehrende Arbeitsschritte, die Abläufe bremsen. KI setzen wir gezielt dort ein, wo Ergebnisse geprüft und sicher an Menschen übergeben werden können.',
+    deliverables: ['Prozessaufnahme und Potenzialanalyse', 'Automatisierung vereinbarter Routineaufgaben', 'KI-gestützte Entwürfe, Vorsortierung oder Dokumentenbearbeitung', 'Tests, Dokumentation und Übergabe'],
+    fit: 'Für Teams mit wiederkehrenden Verwaltungs- und Informationsaufgaben.',
   },
   {
     icon: <Search className="h-7 w-7" />,
-    title: 'Search visibility and content structure',
-    description: 'Make it easier for customers and search engines to understand your services, service areas and important pages.',
-    deliverables: ['Search intent and page mapping', 'Local service page structure', 'On-page SEO foundations', 'Simple measurement plan'],
-    fit: 'For businesses that need a clearer foundation before investing in larger marketing activity.',
+    title: 'Suchmaschinen-Sichtbarkeit und Inhalte',
+    description: 'Machen Sie es Kunden und Suchmaschinen leichter, Ihre Leistungen, Einsatzgebiete und wichtigen Seiten zu verstehen.',
+    deliverables: ['Suchintention und Seitenstruktur', 'Struktur lokaler Leistungsseiten', 'Grundlagen der Onpage-SEO', 'Einfacher Messplan'],
+    fit: 'Für Unternehmen, die zunächst eine solide Grundlage schaffen möchten.',
   },
 ];
 
 const Solutions: React.FC = () => (
   <Layout>
     <SEOHead
-      title="Website, lead and automation services"
-      description="Explore Umsetzia services for small businesses in Germany: websites, enquiry handling, practical automation and search visibility."
+      title="Websites, Anfragen und Automatisierung"
+      description="Entdecken Sie die Leistungen von Umsetzia für kleine Unternehmen in Deutschland: Websites, Anfragebearbeitung, Automatisierung und Sichtbarkeit."
     />
 
     <section className="bg-dark-900 py-20 text-white">
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-brand-300">Services</p>
-        <h1 className="text-4xl font-bold md:text-5xl">A useful digital system, built one step at a time.</h1>
-        <p className="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-brand-100">Start with your customer journey or the task that takes too much time. We will scope the simplest sensible improvement before recommending software or AI.</p>
+        <p className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-brand-300">Leistungen</p>
+        <h1 className="text-4xl font-bold md:text-5xl">Ein nützliches digitales System – Schritt für Schritt.</h1>
+        <p className="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-brand-100">Wir beginnen bei Ihrer Customer Journey oder einer Aufgabe, die zu viel Zeit kostet. Bevor wir Software oder KI empfehlen, planen wir die einfachste sinnvolle Verbesserung.</p>
       </div>
     </section>
 
@@ -62,12 +62,12 @@ const Solutions: React.FC = () => (
           </div>
           <div className="flex flex-col justify-between rounded-2xl bg-gray-50 p-6">
             <div>
-              <h3 className="mb-5 font-bold text-dark-900">Possible project components</h3>
+              <h3 className="mb-5 font-bold text-dark-900">Mögliche Projektbausteine</h3>
               <ul className="space-y-3">
                 {offer.deliverables.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-gray-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{item}</li>)}
               </ul>
             </div>
-            <Link to={`/contact?topic=${encodeURIComponent(offer.title)}`} className="mt-8 inline-flex items-center justify-center rounded-xl bg-dark-900 px-5 py-3 font-bold text-white transition hover:bg-brand-600">Discuss this service <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            <Link to={`/contact?topic=${encodeURIComponent(offer.title)}`} className="mt-8 inline-flex items-center justify-center rounded-xl bg-dark-900 px-5 py-3 font-bold text-white transition hover:bg-brand-600">Leistung besprechen <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </div>
         </article>
       ))}
@@ -75,9 +75,9 @@ const Solutions: React.FC = () => (
 
     <section className="bg-brand-50 py-16">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-dark-900">No fixed tool stack for every business.</h2>
-        <p className="mt-4 text-lg leading-relaxed text-gray-600">The right setup depends on your current systems, customer expectations, data and budget. A short scoping conversation comes before a price or implementation promise.</p>
-        <Link to="/contact" className="mt-8 inline-flex items-center rounded-xl bg-brand-600 px-8 py-4 font-bold text-white transition hover:bg-brand-700">Describe your project <ArrowRight className="ml-2 h-5 w-5" /></Link>
+        <h2 className="text-3xl font-bold text-dark-900">Nicht jedes Unternehmen braucht dieselben Werkzeuge.</h2>
+        <p className="mt-4 text-lg leading-relaxed text-gray-600">Die passende Lösung hängt von Ihren Systemen, Kundenerwartungen, Daten und Ihrem Budget ab. Erst klären wir den Umfang, dann sprechen wir über Preis und Umsetzung.</p>
+        <Link to="/contact" className="mt-8 inline-flex items-center rounded-xl bg-brand-600 px-8 py-4 font-bold text-white transition hover:bg-brand-700">Projekt beschreiben <ArrowRight className="ml-2 h-5 w-5" /></Link>
       </div>
     </section>
   </Layout>
