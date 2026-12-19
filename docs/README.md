@@ -7,6 +7,9 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Dependency and security review](DEPENDENCY-SECURITY-REVIEW.md) — full npm lockfile audit, registry signature/attestation checks, install-script review, and remaining security limits.
 - [Launch readiness status](LAUNCH-READINESS-STATUS.md) — current completion, blockers, and approval gates.
 - [Website delivery kit](WEBSITE-DELIVERY-KIT.md) — repeatable website project sequence, content rules, technical baseline, acceptance checks and handover pack.
+- [Configurable client website starter](CLIENT-WEBSITE-STARTER.md) — typed React configuration, reusable site sections, demo route and release gates.
+- [Enquiry system architecture](ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md) — tenant isolation, roles, data model, API, security, GDPR operations and go-live gates.
+- [Offer package envelopes](OFFER-PACKAGE-ENVELOPES.md) — bounded internal package definitions and cost-based quote method.
 - [Automation demo test plan](AUTOMATION-DEMO-TEST-PLAN.md) — manual checks for synthetic processing, human approval, failure, retry and manual fallback.
 - [Enquiry demo test plan](ENQUIRY-DEMO-TEST-PLAN.md) — test cases and explicit limits for the synthetic enquiry pipeline.
 - [Client website content brief](../templates/website-starter/CLIENT-CONTENT-BRIEF.md) — reusable content and asset collection template.
@@ -33,6 +36,7 @@ These documents support the zero-cost preparation phase. They are internal worki
 
 ## Demonstration
 - Workflow automation demo route: `/#/demo/automation` — synthetic processing, human approval and failure/fallback simulation.
+- Configurable website starter preview: `/#/demo/website-starter` — a typed configuration rendered by a reusable React template.
 - Website demo route in the application: `/#/demo/handwerk`.
 - Interactive enquiry workflow demo: `/#/demo/anfragen`.
 - Demo business name and content are fictional. Do not present it as a customer project or case study.
