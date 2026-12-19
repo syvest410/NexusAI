@@ -22,7 +22,7 @@
 
 ## In progress / verification
 
-- [ ] Verify latest deployment containing both interactive demos and the latest documents reaches READY.
+- [x] Latest deployment containing both interactive demos and launch documents reached READY at commit `59ceea6efd5a6695aae4a711768c813f5ab19dff`.
 - [ ] Visually inspect both demos at desktop and mobile widths.
 - [ ] Complete route-by-route browser QA on the latest preview, including enquiry and email handoff.
 - [ ] Review remaining language/SEO/accessibility issues and dependency audit.
