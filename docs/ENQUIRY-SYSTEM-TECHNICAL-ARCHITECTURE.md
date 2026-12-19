@@ -1,8 +1,8 @@
 # Umsetzia — Technische Architektur für ein echtes Anfrage-System
 
-**Status:** Architekturentwurf / vor Implementierung. Kein produktives Anfrage-System ist damit eingerichtet.  
+**Status:** Provider-neutrale Anwendungs-/HTTP-Schicht und synthetische Berechtigungstests implementiert; noch kein produktives Anfrage-System. Die API-Factory ist nicht als Vercel-Route eingebunden.  
 **Ziel:** Eine kleine, wartbare und mandantenfähige Lösung für strukturierte Kundenanfragen, Aufgaben und menschlich freigegebene Antworten.  
-**Entscheidung:** Noch kein Datenbank-, Auth-, E-Mail- oder CRM-Anbieter verbindlich ausgewählt. Keine Kundendaten anschließen.
+**Entscheidung:** Noch kein Datenbank-, Auth-, E-Mail- oder CRM-Anbieter verbindlich ausgewählt. Keine Kundendaten anschließen. Authentifizierung, Repository und Rate-Limiter sind derzeit injizierte Schnittstellen; die synthetische Repository-Implementierung ist ausschließlich Testhilfe.
 
 ## 1. Produktgrenze und erste Version
 
@@ -66,7 +66,7 @@ Ein Mandant ist ein Kundenbetrieb. Jede Anfrage, jeder Nutzer, jede Konfiguratio
 | Owner | Mandantenkonfiguration, Nutzerverwaltung, alle Anfragen, Export/Löschung |
 | Staff | Anfragen lesen und bearbeiten, keine Mandanten-/Nutzerverwaltung |
 | Read-only | Nur freigegebene Datensätze ansehen |
-| Umsetzia Support | Kein standardmäßiger Dauerzugriff; zeitlich begrenzter, genehmigter Supportzugriff mit Protokollierung |
+| Umsetzia Support | Kein Standardzugriff; nur eine einzelne Anfrage lesen, mit ticketgebundener, vom Owner genehmigter Freigabe von höchstens 30 Minuten |
 
 Kein mandantenübergreifender Zugriff darf aus einer vom Browser gelieferten `tenantId` allein abgeleitet werden. Der Server ermittelt den Mandanten aus der authentifizierten Mitgliedschaft und prüft ihn bei jedem Datensatzzugriff erneut.
 
@@ -77,7 +77,7 @@ Kein mandantenübergreifender Zugriff darf aus einer vom Browser gelieferten `te
 - Datenbank-Row-Level-Security (oder ein gleichwertiger, getesteter Schutz) ergänzt die Anwendungskontrollen.
 - Fremde Datensatz-IDs dürfen weder gelesen noch geändert werden können.
 - Tests umfassen zwei Mandanten und versuchen systematisch unberechtigte Cross-Tenant-Zugriffe.
-- Supportzugriff ist standardmäßig deaktiviert und muss explizit aktiviert, begrenzt und protokolliert werden.
+- Supportzugriff ist standardmäßig deaktiviert, auf eine einzelne Anfrage beschränkt, ticketgebunden und auf maximal 30 Minuten begrenzt; er darf keine Listen- oder Änderungsrechte geben.
 
 ## 4. Minimales Datenmodell
 
@@ -246,7 +246,33 @@ Eine rein EU-basierte Datenbank garantiert für sich genommen keine DSGVO-Konfor
 11. Pilot mit schriftlicher Kundenfreigabe, begrenztem Umfang, Datenverarbeitungsvertrag und klarer Abschalt-/Exportoption.
 12. Erst nach mehreren belastbaren Piloten SaaS-Produktisierung und Abrechnung erwägen.
 
-## 11. Go-live-Blocker
+## 11. Implementierte Anwendungsgrundlage
+
+Die folgenden provider-neutralen Dateien sind auf dem Feature-Branch vorhanden:
+
+- `server/enquiries/types.ts` — Auth-, Rollen-, Daten- und Repository-Verträge.
+- `server/enquiries/authorization.ts` — Role-action matrix und ticketgebundene Supportfreigabe.
+- `server/enquiries/service.ts` — tenant-scoped list/read/create/status/delete use cases, allow-listed payload validation and status transition rules.
+- `server/enquiries/http.ts` — Framework-neutral HTTP factory with authentication dependency, exact Origin allowlist for mutations, JSON content-type check, 8 KB body limit, rate-limit dependency, no-store responses and non-disclosing 404 for foreign records.
+- `server/enquiries/test-support.ts` — in-memory synthetic repository with test audit-event capture only.
+- `server/enquiries/enquiries.security.test.ts` — Node test-runner regression suite.
+
+Repository implementations are contractually required to scope every operation by tenant and commit record changes with their audit event in one database transaction. A production database/RLS implementation still does not exist. Optimistic status transitions require both tenant and expected previous status in the eventual atomic database update.
+
+Run the suite with `npm test` or `npm run test:security`. The production build also runs the security tests before Vite compiles the browser application.
+
+### Verified test coverage (synthetic only)
+
+- Role permissions for owner, staff, readonly and support.
+- Expired, absent, overlong and record-mismatched support grants.
+- Cross-tenant record lookup and list isolation.
+- Caller-supplied tenant/source/status field rejection.
+- Creation, status transition and deletion audit-event behaviour in the test repository.
+- Invalid workflow transitions and concurrent-update conflict handling.
+- Unauthenticated request, bad Origin, wrong Content-Type, malformed/oversized JSON, denied role and rate limiting.
+- Tenant query-string tampering does not override server-resolved tenant identity.
+
+## 12. Go-live-Blocker
 
 - [ ] Provider und Verträge freigegeben.
 - [ ] EU-/Drittland-Datenflüsse dokumentiert und geprüft.
@@ -260,4 +286,4 @@ Eine rein EU-basierte Datenbank garantiert für sich genommen keine DSGVO-Konfor
 - [ ] Contract, support hours and responsibilities approved.
 - [ ] Written customer go-live approval obtained.
 
-**Derzeitiger Status:** Es existiert nur eine lokale synthetische Demo. Keine echte Datenbank, Anmeldung, dauerhafte Speicherung, Benachrichtigung oder Kundendatenverarbeitung wurde eingerichtet.
+**Derzeitiger Status:** Die Anwendungslogik und HTTP factory sind lokal mit synthetischen Testdaten getestet. Es existiert noch keine echte Auth-Integration, Datenbank/RLS, deployte Anfrage-API, dauerhafte Speicherung, Benachrichtigung oder Kundendatenverarbeitung.
