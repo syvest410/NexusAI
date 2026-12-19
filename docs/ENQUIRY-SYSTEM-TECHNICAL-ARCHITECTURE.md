@@ -258,6 +258,7 @@ Auf dem Feature-Branch liegen jetzt folgende Bausteine:
 - `server/enquiries/postgres.ts` — PostgreSQL-Repository und Membership-Store über eine kleine injizierte Pool-Schnittstelle; keine Datenbankbibliothek, Zugangsdaten oder Vendor-Bindung.
 - `server/enquiries/production.ts` — Composition Root, die Session-Verifier, PostgreSQL-Pool und Rate-Limiter verbindet. Sie mountet oder deployt keinen Endpunkt.
 - `server/enquiries/migrations/001_initial_enquiry_schema.sql` — initiales Schema, Mitgliedschaften, Audit-Tabelle, Indizes sowie FORCE ROW LEVEL SECURITY-Policies.
+- `server/enquiries/postgres.integration.test.ts` — Migration und RLS gegen eine lokale eingebettete PostgreSQL-19.0-Engine (PGlite), ausschließlich mit synthetischen Daten.
 - `server/enquiries/test-support.ts` — synthetisches In-Memory-Repository ausschließlich für Unit-Tests.
 
 ### PostgreSQL-Isolation und Transaktionen
@@ -272,7 +273,7 @@ Auf dem Feature-Branch liegen jetzt folgende Bausteine:
 
 **Sicherheitsgrenze:** Benutzer-/Mandanten-GUCs sind interne, vom Server nach Session-Verifikation gesetzte Kontextwerte. RLS schützt vor vergessenen Tenant-Filtern und normalen Anwendungsfehlern; ein Angreifer mit gestohlenen Datenbank-Zugangsdaten könnte eigene GUC-Werte setzen. Deshalb müssen DB-Credentials ausschließlich serverseitig bleiben, mit Minimalrechten betrieben und geschützt werden. RLS ersetzt weder sichere Authentifizierung noch Schutz der Datenbank-Credentials.
 
-Die PostgreSQL-Schicht ist noch nicht gegen eine echte PostgreSQL-Instanz ausgeführt worden. Die Tests verwenden einen kontrollierten Fake-Connection-Pool und prüfen SQL-Parameter, Kontextsetzung, Transaktionsreihenfolge und Rollback-Verhalten; die Migration erhält zusätzlich statische Sicherheitsprüfungen. Vor jeglicher Live-Nutzung sind Migration, RLS-Policies und Negative-Cross-Tenant-Tests in einer isolierten echten PostgreSQL-Instanz zu fahren.
+Die Migration, Repository-Adapter und RLS-Policies werden zusätzlich in `server/enquiries/postgres.integration.test.ts` gegen PGlite 0.6.3 (eingebettete PostgreSQL-19.0-Engine in WebAssembly) ausgeführt. Zehn Integrationstests prüfen die tatsächliche SQL-Ausführung, FORCE-RLS-Verhalten, Cross-Tenant-Verweigerung, Rollenrechte, Membership-Auflösung, Audit-Rollback und Privilege-Grenzen mit synthetischen Daten. Die separaten Fake-Pool-Tests bleiben schnelle Unit-Tests für Parameter und Transaktionssteuerung. PGlite ist single-connection; parallele Connection-Pool-Semantik und das Verhalten eines gehosteten PostgreSQL-Dienstes sind damit nicht nachgewiesen. Vor Live-Nutzung sind dieselben Negativtests, Backup/Restore und Rollen-/Netzwerkkonfiguration in einer isolierten, vom späteren Anbieter gehosteten PostgreSQL-Instanz zu wiederholen.
 
 ### Authentifizierungsgrenze
 
@@ -281,7 +282,7 @@ Die PostgreSQL-Schicht ist noch nicht gegen eine echte PostgreSQL-Instanz ausgef
 ### Noch nicht verbunden
 
 - Kein Auth-Provider und keine echte Session-Verifikation.
-- Kein PostgreSQL-Server, Pool/Driver, Datenbankprojekt, Secret oder Migration wurde bereitgestellt/ausgeführt.
+- Kein gehosteter PostgreSQL-Server, kein produktiver Pool/Driver, Datenbankprojekt oder Secret wurde bereitgestellt. Die Migration wurde nur lokal in PGlite ausgeführt, nicht bei einem Cloud-Anbieter.
 - Kein produktiver Rate-Limiter.
 - Die API-Factory ist nicht als Vercel-Route eingebunden.
 - Kein öffentliches Intake-Formular, E-Mail-Versand, CRM, Benachrichtigungs-Worker oder Supportzugriff.
@@ -293,7 +294,7 @@ Run the suite with `npm test` or `npm run test:security`. The production build r
 
 - Bestehende Rollenmatrix, Support-Grant-Validierung, Mandantentrennung, CRUD-Rechte und HTTP-Eingabe-/Origin-/Rate-Limit-Regeln.
 - Verifizierte Identität + DB-Mitgliedschaft; ungültige Session, manipulierte Mandantenauswahl und nicht unterstützte Rolle fail closed.
-- PostgreSQL-Repository: transaktionslokaler Benutzer-/Mandantenkontext, gebundene Tenant-Parameter, atomare Mutation+Audit, Rollback bei Audit-Fehler und Optimistic-Locking-Konflikt.
+- PostgreSQL-Repository: transaktionslokaler Benutzer-/Mandantenkontext, gebundene Tenant-Parameter, atomare Mutation+Audit, Rollback bei Audit-Fehler und Optimistic-Locking-Konflikt; zusätzlich 10 PGlite/PostgreSQL-Engine-Tests für Migration, FORCE RLS, Mandantentrennung und Rollenrechte.
 - PostgreSQL-Membership: Prüfung nur aktiver Mitgliedschaften und keine willkürliche Auswahl bei mehreren Mandanten.
 - Statische Migrationstests für FORCE RLS, user-/tenantbezogene Policies und restriktive Runtime-Rolle.
 

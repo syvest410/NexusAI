@@ -1,9 +1,27 @@
 # Umsetzia — PostgreSQL integration test plan
 
-**Status:** Pending real PostgreSQL environment. Unit/fake-pool tests do not count as database integration evidence.  
+**Status:** Initial SQL/RLS integration suite now runs against PGlite 0.6.3, an embedded PostgreSQL 19.0 engine compiled to WebAssembly. This validates PostgreSQL SQL/policy behaviour locally but is not a managed-provider test or a substitute for provider-hosted integration checks.
 **Scope:** Synthetic tenants, synthetic users and synthetic enquiries only.
 
-## Preconditions
+## Completed local engine validation
+
+PGlite is an embedded WebAssembly build of PostgreSQL for Node.js and supports in-memory databases for CI/testing. Its current upstream API documents a single-user/single-connection limitation; this is why the suite does not claim to validate connection-pool concurrency. See https://pglite.dev/docs/about and https://github.com/electric-sql/pglite.
+
+`server/enquiries/postgres.integration.test.ts` creates a fresh in-memory PostgreSQL engine, applies the real migration, creates a restricted runtime role, seeds synthetic tenants/users/enquiries and runs the actual `PostgresEnquiryRepository` / `PostgresTenantMembershipStore` against PostgreSQL. Ten integration tests pass:
+
+- Migration application and `FORCE ROW LEVEL SECURITY` on all four tables; runtime-role attributes and table ownership.
+- Fail-closed reads/writes without user/tenant context.
+- Cross-tenant reads denied even when the caller selects another tenant.
+- Active database membership lookup and server-side authenticator composition.
+- Staff create/update vs read-only and delete restrictions.
+- Owner deletion and append-only audit access.
+- Tenant reassignment and forged audit actor rejected by RLS.
+- Audit-trigger failure rolls back the underlying enquiry insert.
+- Runtime role cannot escalate to the migration role or create schema objects.
+
+The embedded engine is single-connection. Connection-pool concurrency, hosted PostgreSQL configuration, provider backup/restore and provider-specific roles/network controls remain open. The local integration suite does not connect to Neon, Supabase or any external service.
+
+## Preconditions for a later hosted-provider test
 
 - Use a disposable PostgreSQL 15+ database in a non-production environment.
 - Create a dedicated migration owner and a separate `umsetzia_app` login role (for example: `CREATE ROLE umsetzia_app LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION;`). Set its credential through the provider's secret manager, never in the repository. The runtime role must not be a member of another role.
@@ -15,7 +33,7 @@
 
 Create two tenants, two owners, one staff member, one read-only member and two sample enquiries in the `umsetzia` schema. Give one user memberships in both tenants, with one explicit default. No support role is inserted: the current PostgreSQL RLS migration intentionally does not grant Umsetzia support access.
 
-## Required tests
+## Additional tests still required against a disposable hosted-provider instance
 
 1. Apply `001_initial_enquiry_schema.sql` as the migration owner; verify all objects and indexes are present.
 2. Connect as `umsetzia_app`; inspect `pg_class.relrowsecurity` and `relforcerowsecurity` for `umsetzia.tenants`, `umsetzia.tenant_memberships`, `umsetzia.enquiries` and `umsetzia.enquiry_events`.

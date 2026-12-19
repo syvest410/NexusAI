@@ -8,7 +8,7 @@
     "build": "npm run test:security && vite build",
     "lint": "tsc --noEmit",
     "preview": "vite preview",
-    "test:security": "node --test server/enquiries/*.security.test.ts",
+    "test:security": "node --test server/enquiries/*.security.test.ts server/enquiries/*.integration.test.ts",
     "test": "npm run test:security"
   },
   "dependencies": {
@@ -19,6 +19,7 @@
     "react-router-dom": "^7.13.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@tailwindcss/vite": "^4.2.0",
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
