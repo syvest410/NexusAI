@@ -15,14 +15,20 @@
 
 | Capability | Existing evidence | Remaining work | Status |
 |---|---|---|---|
-| Website implementation | Fictional handcraft website demo; responsive production-build QA | Standardise reusable starter, content workflow, deployment ownership, client acceptance and maintenance | In build |
+| Website implementation | Fictional handcraft website demo; new typed `ClientSiteConfig`, reusable `ClientSiteTemplate`, sample config and noindex preview route | Validate the new route/build; add automated configuration/content tests; confirm per-client release, hosting and handover | In build |
 | Website & enquiry audit | Audit checklist and service specification | Add scoring rubric, sample output and timebox; validate effort | In build |
-| Enquiry handling | Synthetic interactive dashboard with search, status filters, sample-record creation, local CSV export and workflow blueprint | Decide approved production data store, authentication, permissions, notifications, retention, tenant/security model and client-specific deployment; validate the expanded demo interactions | Demo-ready |
+| Enquiry handling | Synthetic interactive dashboard with search, status filters, sample-record creation, local CSV export and workflow blueprint; provider-neutral production architecture drafted | Select and contract approved providers; implement authentication, tenant isolation/RLS, permissions, notifications, retention, deletion/export and cross-tenant security tests; validate demo interactions | Demo-ready |
 | Workflow automation | Interactive workflow simulator with synthetic input, human approval, error state, retry and manual fallback | Validate all demo interactions and add automated/manual evidence; select no vendor until client need is known; design production architecture only after requirements and privacy review | In build |
 | AI-assisted workflow | Server-side strategy generator exists for the website's own planning feature | Define a separate client delivery pattern, provider/data review, evaluation set, monitoring and human approval | In build |
 | Care & optimisation | Service concept only | Define operating hours, tools, backup/monitoring capability, response targets, limits and economics | Not started |
 | Sales/proposal | Proposal and estimation templates | Align templates to approved service packages, pricing and final legal review | In build |
 | Client onboarding/handover | Project brief, QA and handover checklist | Create account/access inventory, secure transfer process and client training checklist | In build |
+
+## New architecture artefacts
+
+- `CLIENT-WEBSITE-STARTER.md` describes the configuration contract and deployment steps. The new starter route is a demonstration, not yet validated by a fresh build in this update.
+- `ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md` is a design document only. No database, authentication, persistence, notification provider or customer data connection has been implemented.
+- `OFFER-PACKAGE-ENVELOPES.md` defines internal bounded scopes and quote inputs; no public price list or purchasable package is approved.
 
 ## Universal service gate
 
