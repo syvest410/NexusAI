@@ -53,6 +53,7 @@ const StrategyGenerator: React.FC = () => {
         // Scroll results into view after render
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          resultRef.current?.focus({ preventScroll: true });
         }, 100);
       }, 500);
     } else {
@@ -246,7 +247,7 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
           </form>
         </div>
       ) : (
-        <div className="relative z-10 animate-fade-in-up" ref={resultRef}>
+        <div className="relative z-10 animate-fade-in-up" ref={resultRef} tabIndex={-1} role="region" aria-labelledby="strategy-report-title">
           <div className="flex flex-col md:flex-row justify-between items-start mb-8 pb-6 border-b border-brand-700 gap-4">
             <div>
               <div className="flex items-center space-x-2 mb-2">
@@ -254,7 +255,7 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                     Individueller Bericht für {role}
                  </span>
               </div>
-              <h3 className="text-3xl font-bold mb-2">Automatisierungsstrategie</h3>
+              <h3 id="strategy-report-title" className="text-3xl font-bold mb-2">Automatisierungsstrategie</h3>
               <p className="text-brand-200 text-sm">Branche: {industry} • Größe: {size}</p>
             </div>
             <div className="flex gap-2">
