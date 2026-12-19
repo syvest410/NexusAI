@@ -26,8 +26,9 @@ const activeSupport: AuthenticatedPrincipal = {
   supportGrant: {
     ticketId: 'SUP-42',
     approvedBy: 'owner-a',
-    approvedAt: '2026-12-19T11:00:00.000Z',
-    expiresAt: '2026-12-19T13:00:00.000Z',
+    approvedAt: '2026-12-19T11:45:00.000Z',
+    expiresAt: '2026-12-19T12:15:00.000Z',
+    enquiryId: 'inq-1',
   },
 };
 const expiredSupport: AuthenticatedPrincipal = {
@@ -70,12 +71,14 @@ test('role matrix grants only the declared actions', () => {
   }
   for (const action of ['list', 'read'] as const) {
     assert.doesNotThrow(() => assertCan(readOnlyA, action, fixedNow));
-    assert.doesNotThrow(() => assertCan(activeSupport, action, fixedNow));
   }
+  assert.doesNotThrow(() => assertCan(activeSupport, 'read', fixedNow));
+  assert.throws(() => assertCan(activeSupport, 'list', fixedNow), EnquiryAuthorizationError);
   assert.throws(() => assertCan(staffA, 'delete', fixedNow), EnquiryAuthorizationError);
   assert.throws(() => assertCan(readOnlyA, 'update_status', fixedNow), EnquiryAuthorizationError);
   assert.throws(() => assertCan(expiredSupport, 'read', fixedNow), EnquiryAuthorizationError);
   assert.throws(() => assertCan({ ...activeSupport, supportGrant: undefined }, 'read', fixedNow), EnquiryAuthorizationError);
+  assert.throws(() => assertCan({ ...activeSupport, supportGrant: { ...activeSupport.supportGrant!, expiresAt: '2026-12-19T13:00:00.000Z' } }, 'read', fixedNow), EnquiryAuthorizationError);
 });
 
 test('listing is scoped to the authenticated tenant and clamps page size', async () => {
@@ -86,10 +89,12 @@ test('listing is scoped to the authenticated tenant and clamps page size', async
   assert.equal(rows.some((item) => item.tenantId === 'tenant-b'), false);
 });
 
-test('a different tenant cannot read a known foreign enquiry id', async () => {
+test('a different tenant cannot read a known foreign enquiry id and support access is ticket-bound', async () => {
   const repository = fixture();
   await assert.rejects(getEnquiry(ownerB, repository, 'inq-1', fixedNow), EnquiryNotFoundError);
   assert.equal(await getEnquiry(ownerB, repository, 'inq-b', fixedNow).then((row) => row.tenantId), 'tenant-b');
+  assert.equal((await getEnquiry(activeSupport, repository, 'inq-1', fixedNow)).id, 'inq-1');
+  await assert.rejects(getEnquiry(activeSupport, repository, 'inq-b', fixedNow), EnquiryAuthorizationError);
 });
 
 test('create assigns tenant from verified principal and rejects caller-supplied tenant/source/status', async () => {
