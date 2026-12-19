@@ -55,6 +55,7 @@
 - [x] Latest PR branch commit `01ec33d211e0e5bff490ce6ce7d065270e08287c` had a Vercel Preview deployment reach READY (`dpl_9hJFFJSzEwJumJGJKPUrX4p4m7oX`).
 - [ ] Complete mobile/axe/keyboard checks for the new route and smoke-test the hosted deployment; the prior test box could access only the local production preview.
 - [x] Synthetic enquiry security regression suite passes (11 tests); `npm test` runs the suite and `npm run build` runs it before Vite compilation.
+- [ ] Refresh Preview deployment for the latest enquiry-security commits. The Vercel deployment API reached its free daily quota (>100 deployments); the CLI fallback is not installed in the isolated QA box. Local security tests, type-check and production build pass; no production deployment was attempted.
 - [ ] Repeat smoke tests on the hosted Vercel preview after authenticated access is available; Deployment Protection prevented this test box from opening the protected deployment.
 - [ ] Complete manual keyboard-only, screen-reader, 200% zoom/reflow, physical-device and browser-specific mail-client checks.
 - [ ] Complete final visual review and confirm the latest PR diff is clean and ready for owner review.
