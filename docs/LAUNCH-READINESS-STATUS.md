@@ -18,6 +18,9 @@
 - [x] Blank sales pipeline CSV template created.
 - [x] Germany launch/admin readiness checklist created.
 - [x] Vercel build command configured to run `npm run lint` before `npm run build`.
+- [x] Removed the external Google Fonts request; the site now uses a system font stack, reducing third-party browser requests.
+- [x] Updated the privacy-notice draft so its font description matches the implementation.
+- [x] Latest preview deployment at commit `838674b8dc1795953ee67a47a4fd08d58c93b135` reached READY; TypeScript and Vite build steps completed successfully.
 - [x] At commit `ec9af597e8e62cadc237c2374f4de42841d74c4b`, TypeScript check completed and Vite built successfully (1,731 modules); deployment reached READY.
 
 ## In progress / verification
@@ -25,7 +28,7 @@
 - [x] Latest deployment containing both interactive demos and launch documents reached READY at commit `59ceea6efd5a6695aae4a711768c813f5ab19dff`.
 - [ ] Visually inspect both demos at desktop and mobile widths.
 - [ ] Complete route-by-route browser QA on the latest preview, including enquiry and email handoff.
-- [ ] Review remaining language/SEO/accessibility issues and dependency audit.
+- [ ] Review remaining language/SEO/accessibility issues and complete a dependency/security audit. The build warnings about unapproved install scripts for `esbuild` and `protobufjs` remain to be reviewed; no package permissions were changed.
 - [ ] Confirm latest PR diff is clean and ready for owner review.
 
 ## Not started / intentionally gated
