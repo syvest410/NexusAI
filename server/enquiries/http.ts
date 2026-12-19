@@ -155,7 +155,7 @@ export function createEnquiryApi(dependencies: EnquiryApiDependencies) {
       const enquiryId = itemMatch?.[1];
       if (!enquiryId) {
         const parsed = await readJsonBody(request);
-        if (!parsed.ok) return json(parsed.status, { error: parsed.error });
+        if (parsed.ok === false) return json(parsed.status, { error: parsed.error });
         const record = await createEnquiry(principal, dependencies.repository, parsed.value, now());
         return json(201, { data: record });
       }
