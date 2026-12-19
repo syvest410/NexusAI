@@ -103,7 +103,7 @@ Ihr Team`
             <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">{leads.length} Demo-Einträge</span>
           </div>
           {leads.map((lead) => (
-            <button key={lead.id} type="button" onClick={() => { setSelectedId(lead.id); setShowDraft(false); }} className={`w-full rounded-2xl border p-5 text-left transition ${selectedId === lead.id ? 'border-sky-500 bg-sky-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
+            <button key={lead.id} type="button" aria-pressed={selectedId === lead.id} onClick={() => { setSelectedId(lead.id); setShowDraft(false); }} className={`w-full rounded-2xl border p-5 text-left transition ${selectedId === lead.id ? 'border-sky-500 bg-sky-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
               <div className="flex items-start justify-between gap-3">
                 <div><p className="text-xs font-bold tracking-wide text-slate-500">{lead.id} · {lead.received}</p><p className="mt-2 font-bold text-slate-950">{lead.company}</p><p className="mt-1 text-sm text-slate-600">{lead.service}</p></div>
                 <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">{lead.status}</span>
@@ -114,7 +114,7 @@ Ihr Team`
         </div>
 
         {selected && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8" role="region" aria-label="Details zur ausgewählten Demo-Anfrage" aria-live="polite">
             <div className="flex items-center justify-between gap-3">
               <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-sky-700">Ausgewählte Anfrage</p><h2 className="mt-2 text-2xl font-bold text-slate-950">{selected.company}</h2></div>
               <div className="rounded-xl bg-sky-50 p-3 text-sky-800"><ClipboardCheck className="h-7 w-7" /></div>
