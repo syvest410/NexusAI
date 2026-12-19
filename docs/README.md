@@ -8,6 +8,7 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Launch readiness status](LAUNCH-READINESS-STATUS.md) — current completion, blockers, and approval gates.
 - [Website delivery kit](WEBSITE-DELIVERY-KIT.md) — repeatable website project sequence, content rules, technical baseline, acceptance checks and handover pack.
 - [Configurable client website starter](CLIENT-WEBSITE-STARTER.md) — typed React configuration, reusable site sections, demo route and release gates.
+- [Client website starter test plan](CLIENT-WEBSITE-STARTER-TEST-PLAN.md) — clean build and local browser evidence plus remaining QA.
 - [Enquiry system architecture](ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md) — tenant isolation, roles, data model, API, security, GDPR operations and go-live gates.
 - [Offer package envelopes](OFFER-PACKAGE-ENVELOPES.md) — bounded internal package definitions and cost-based quote method.
 - [Automation demo test plan](AUTOMATION-DEMO-TEST-PLAN.md) — manual checks for synthetic processing, human approval, failure, retry and manual fallback.
