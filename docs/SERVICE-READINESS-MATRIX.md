@@ -15,7 +15,7 @@
 
 | Capability | Existing evidence | Remaining work | Status |
 |---|---|---|---|
-| Website implementation | Fictional handcraft website demo; new typed `ClientSiteConfig`, reusable `ClientSiteTemplate`, sample config and noindex preview route | Validate the new route/build; add automated configuration/content tests; confirm per-client release, hosting and handover | In build |
+| Website implementation | Fictional handcraft website demo; typed `ClientSiteConfig`, reusable `ClientSiteTemplate`, sample config and noindex preview route; clean TypeScript/Vite build and local Chromium route render passed | Complete mobile/accessibility matrix for new route; test alternate themes/config edge cases; confirm per-client release, hosting and handover | In build |
 | Website & enquiry audit | Audit checklist and service specification | Add scoring rubric, sample output and timebox; validate effort | In build |
 | Enquiry handling | Synthetic interactive dashboard with search, status filters, sample-record creation, local CSV export and workflow blueprint; provider-neutral production architecture drafted | Select and contract approved providers; implement authentication, tenant isolation/RLS, permissions, notifications, retention, deletion/export and cross-tenant security tests; validate demo interactions | Demo-ready |
 | Workflow automation | Interactive workflow simulator with synthetic input, human approval, error state, retry and manual fallback | Validate all demo interactions and add automated/manual evidence; select no vendor until client need is known; design production architecture only after requirements and privacy review | In build |
@@ -26,7 +26,7 @@
 
 ## New architecture artefacts
 
-- `CLIENT-WEBSITE-STARTER.md` describes the configuration contract and deployment steps. The new starter route is a demonstration, not yet validated by a fresh build in this update.
+- `CLIENT-WEBSITE-STARTER.md` describes the configuration contract and deployment steps. `CLIENT-WEBSITE-STARTER-TEST-PLAN.md` records the successful clean build and local route render; mobile/axe/keyboard and hosted checks remain open.
 - `ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md` is a design document only. No database, authentication, persistence, notification provider or customer data connection has been implemented.
 - `OFFER-PACKAGE-ENVELOPES.md` defines internal bounded scopes and quote inputs; no public price list or purchasable package is approved.
 
