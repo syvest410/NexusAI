@@ -129,10 +129,13 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
           <form onSubmit={handleGenerate} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="flex items-center text-sm font-medium text-brand-200">
+                <label htmlFor="strategy-role" className="flex items-center text-sm font-medium text-brand-200">
                   <User className="w-4 h-4 mr-2" /> Ihre Rolle <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input
+                  id="strategy-role"
+                  name="role"
+                  autoComplete="organization-title"
                   type="text"
                   placeholder="z. B. Inhaber, Berater, Betriebsleitung"
                   maxLength={500}
@@ -143,10 +146,12 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                 />
               </div>
               <div className="space-y-2">
-                <label className="flex items-center text-sm font-medium text-brand-200">
+                <label htmlFor="strategy-industry" className="flex items-center text-sm font-medium text-brand-200">
                    <Briefcase className="w-4 h-4 mr-2" /> Branche <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input
+                  id="strategy-industry"
+                  name="industry"
                   type="text"
                   placeholder="z. B. Handwerk, Beratung, Onlinehandel"
                   maxLength={500}
@@ -157,10 +162,12 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                 />
               </div>
               <div className="space-y-2">
-                 <label className="flex items-center text-sm font-medium text-brand-200">
+                 <label htmlFor="strategy-size" className="flex items-center text-sm font-medium text-brand-200">
                    <Building className="w-4 h-4 mr-2" /> Unternehmensgröße
                  </label>
                 <select
+                  id="strategy-size"
+                  name="size"
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
@@ -172,10 +179,12 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                 </select>
               </div>
               <div className="space-y-2">
-                 <label className="flex items-center text-sm font-medium text-brand-200">
+                 <label htmlFor="strategy-channel" className="flex items-center text-sm font-medium text-brand-200">
                    <Share2 className="w-4 h-4 mr-2" /> Welcher Arbeitsbereich passt am besten?
                  </label>
                 <select
+                  id="strategy-channel"
+                  name="channel"
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
                   value={channel}
                   onChange={(e) => setChannel(e.target.value)}
@@ -186,10 +195,12 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                 </select>
               </div>
               <div className="space-y-2 md:col-span-2">
-                <label className="flex items-center text-sm font-medium text-brand-200">
+                <label htmlFor="strategy-pain-point" className="flex items-center text-sm font-medium text-brand-200">
                   <AlertCircle className="w-4 h-4 mr-2" /> Größter Engpass <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input
+                   id="strategy-pain-point"
+                   name="painPoint"
                    type="text"
                    placeholder="z. B. manuelle Dateneingabe, Supportanfragen ..."
                    maxLength={500}
