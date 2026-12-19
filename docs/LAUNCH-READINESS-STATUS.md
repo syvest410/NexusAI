@@ -28,7 +28,11 @@
 - [x] Latest deployment containing both interactive demos and launch documents reached READY at commit `59ceea6efd5a6695aae4a711768c813f5ab19dff`.
 - [ ] Visually inspect both demos at desktop and mobile widths.
 - [ ] Complete route-by-route browser QA on the latest preview, including enquiry and email handoff.
-- [ ] Review remaining language/SEO/accessibility issues and complete a dependency/security audit. The build warnings about unapproved install scripts for `esbuild` and `protobufjs` remain to be reviewed; no package permissions were changed.
+- [x] Focused dependency advisory review documented in `DEPENDENCY-SECURITY-REVIEW.md`; no package upgrades or install-script permissions changed. Full lockfile audit still outstanding.
+- [x] Source-level accessibility fixes added: skip link, visible keyboard focus, mobile menu semantics, form labels, and strategy progress/error announcements.
+- [x] `VITE_CONTACT_EMAIL` configured for the PR #4 Preview branch only; Production remains unchanged.
+- [ ] Complete visual/browser route QA, keyboard/screen-reader checks, zoom/mobile checks, and automated accessibility scan.
+- [ ] Complete full dependency audit and review remaining npm install-script warnings; no package permissions were changed.
 - [ ] Confirm latest PR diff is clean and ready for owner review.
 
 ## Not started / intentionally gated
