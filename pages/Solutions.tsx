@@ -80,6 +80,17 @@ const Solutions: React.FC = () => (
       </div>
     </section>
 
+    <section className="bg-slate-950 py-16 text-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-300">Interaktive Beispiele</p>
+        <h2 className="mt-3 max-w-3xl text-3xl font-bold">Nicht nur darüber sprechen. Abläufe selbst erkunden.</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Link to="/demo/anfragen" className="group rounded-2xl border border-white/10 bg-white/[0.05] p-6 transition hover:border-brand-300/50 hover:bg-white/[0.08]"><p className="text-sm font-bold text-brand-300">01 · ANFRAGEN</p><h3 className="mt-2 text-xl font-bold">Anfrage-Pipeline ausprobieren</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">Beispiel-Einträge suchen, filtern, ergänzen, weiterführen und exportieren – ausschließlich lokal mit fiktiven Daten.</p><span className="mt-5 inline-flex items-center font-bold text-white">Demo öffnen <ArrowRight className="ml-2 h-4 w-4 transition group-hover:translate-x-1" /></span></Link>
+          <Link to="/demo/automation" className="group rounded-2xl border border-white/10 bg-white/[0.05] p-6 transition hover:border-brand-300/50 hover:bg-white/[0.08]"><p className="text-sm font-bold text-brand-300">02 · AUTOMATISIERUNG</p><h3 className="mt-2 text-xl font-bold">Kontrollierten Workflow durchspielen</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">Freigabe, Fehlerzustand, Wiederholung und manuellen Rückfallweg selbst testen.</p><span className="mt-5 inline-flex items-center font-bold text-white">Demo öffnen <ArrowRight className="ml-2 h-4 w-4 transition group-hover:translate-x-1" /></span></Link>
+        </div>
+      </div>
+    </section>
+
     <section className="bg-sky-50 py-16">
       <div className="mx-auto grid min-w-0 max-w-5xl gap-8 px-4 text-center sm:px-6 md:grid-cols-[1fr_auto] md:items-center md:text-left lg:px-8">
         <div className="min-w-0">
