@@ -7,6 +7,7 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Dependency and security review](DEPENDENCY-SECURITY-REVIEW.md) — full npm lockfile audit, registry signature/attestation checks, install-script review, and remaining security limits.
 - [Launch readiness status](LAUNCH-READINESS-STATUS.md) — current completion, blockers, and approval gates.
 - [Website delivery kit](WEBSITE-DELIVERY-KIT.md) — repeatable website project sequence, content rules, technical baseline, acceptance checks and handover pack.
+- [Automation demo test plan](AUTOMATION-DEMO-TEST-PLAN.md) — manual checks for synthetic processing, human approval, failure, retry and manual fallback.
 - [Enquiry demo test plan](ENQUIRY-DEMO-TEST-PLAN.md) — test cases and explicit limits for the synthetic enquiry pipeline.
 - [Client website content brief](../templates/website-starter/CLIENT-CONTENT-BRIEF.md) — reusable content and asset collection template.
 - [Service readiness matrix](SERVICE-READINESS-MATRIX.md) — current state and gates for each service before it can be offered.
@@ -31,6 +32,7 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Enquiry handling workflow](ENQUIRY-HANDLING-WORKFLOW.md) — human-reviewed lead process with synthetic test cases.
 
 ## Demonstration
+- Workflow automation demo route: `/#/demo/automation` — synthetic processing, human approval and failure/fallback simulation.
 - Website demo route in the application: `/#/demo/handwerk`.
 - Interactive enquiry workflow demo: `/#/demo/anfragen`.
 - Demo business name and content are fictional. Do not present it as a customer project or case study.
