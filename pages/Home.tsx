@@ -83,6 +83,62 @@ const Home: React.FC = () => (
       <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24"><div className="mb-9 text-center"><div className="um-section-kicker justify-center">IHR NÄCHSTER SCHRITT</div><h2 className="um-light-title mt-4">Erhalten Sie eine erste Richtung.</h2><p className="mt-4 text-slate-400">Beschreiben Sie Ihren Betrieb und Ihre Herausforderung. Der Strategie-Assistent erstellt einen ersten, unverbindlichen Vorschlag.</p></div><StrategyGenerator /></div>
     </section>
 
+    <section className="um-method-section">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <div className="um-section-kicker">KLARHEIT VOR DEM START</div>
+            <h2 className="um-light-title mt-4">Sie wissen vorher, <span>was Sie bekommen.</span></h2>
+            <p className="mt-5 leading-7 text-slate-400">Kein Projekt sollte mit unklaren Erwartungen beginnen. Bevor etwas umgesetzt wird, stimmen wir Ziel, Umfang und nächste Schritte verständlich mit Ihnen ab.</p>
+            <Link to="/contact" className="um-button-primary mt-8">Unverbindlich anfragen <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="um-service-card !min-h-0">
+              <span className="um-service-number">VOR DER UMSETZUNG</span>
+              <h3 className="mt-6 text-xl font-semibold text-white">Ein gemeinsames Zielbild</h3>
+              <p className="mt-3 leading-7 text-slate-400">Ausgangslage, gewünschtes Ergebnis und Prioritäten werden festgehalten. So ist klar, welches Problem die Lösung tatsächlich lösen soll.</p>
+            </article>
+            <article className="um-service-card !min-h-0">
+              <span className="um-service-number">VOR DER FREIGABE</span>
+              <h3 className="mt-6 text-xl font-semibold text-white">Ein nachvollziehbarer Umfang</h3>
+              <p className="mt-3 leading-7 text-slate-400">Sie erhalten einen abgestimmten Leistungsumfang mit Arbeitsschritten, Zuständigkeiten und einem transparenten Angebot.</p>
+            </article>
+            <article className="um-service-card !min-h-0">
+              <span className="um-service-number">WÄHREND DES PROJEKTS</span>
+              <h3 className="mt-6 text-xl font-semibold text-white">Sichtbarer Fortschritt</h3>
+              <p className="mt-3 leading-7 text-slate-400">Zwischenergebnisse werden besprochen und geprüft. Änderungen werden abgestimmt, statt stillschweigend vorausgesetzt.</p>
+            </article>
+            <article className="um-service-card !min-h-0">
+              <span className="um-service-number">ZUM ABSCHLUSS</span>
+              <h3 className="mt-6 text-xl font-semibold text-white">Saubere Übergabe</h3>
+              <p className="mt-3 leading-7 text-slate-400">Sie erhalten die vereinbarten Ergebnisse, eine verständliche Einweisung und Hinweise für den laufenden Betrieb.</p>
+            </article>
+          </div>
+        </div>
+        <div className="mt-20 grid gap-8 border-t border-white/10 pt-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <div><div className="um-section-kicker">GUTE FRAGEN, KLARE ANTWORTEN</div><h2 className="mt-4 text-3xl font-semibold tracking-tight text-white">Bevor wir sprechen.</h2></div>
+          <div className="space-y-3">
+            <details className="group rounded-xl border border-white/10 bg-white/[0.025] p-5">
+              <summary className="cursor-pointer list-none font-semibold text-white marker:hidden">Muss ich schon genau wissen, was ich brauche?</summary>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">Nein. Beschreiben Sie einfach, was heute nicht gut funktioniert oder welches Ziel Sie erreichen möchten. Wir helfen dabei, den eigentlichen Engpass und einen sinnvollen ersten Schritt herauszuarbeiten.</p>
+            </details>
+            <details className="group rounded-xl border border-white/10 bg-white/[0.025] p-5">
+              <summary className="cursor-pointer list-none font-semibold text-white marker:hidden">Muss ich meine bisherigen Werkzeuge ersetzen?</summary>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">Nicht automatisch. Vorhandene Website-, E-Mail- und Arbeitswerkzeuge werden zunächst betrachtet. Eine Änderung ist nur sinnvoll, wenn sie einen konkreten Vorteil bringt.</p>
+            </details>
+            <details className="group rounded-xl border border-white/10 bg-white/[0.025] p-5">
+              <summary className="cursor-pointer list-none font-semibold text-white marker:hidden">Wie erfahre ich Preis und Zeitrahmen?</summary>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">Nach Klärung von Ziel und Umfang erhalten Sie ein konkretes Angebot. Preis und Zeitrahmen werden nicht aus einer pauschalen Schätzung auf der Website abgeleitet.</p>
+            </details>
+            <details className="group rounded-xl border border-white/10 bg-white/[0.025] p-5">
+              <summary className="cursor-pointer list-none font-semibold text-white marker:hidden">Ist das erste Gespräch verbindlich?</summary>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">Nein. Das erste Gespräch dient dazu, Ihre Situation zu verstehen und mögliche nächste Schritte zu prüfen. Ein Projekt beginnt erst nach einer ausdrücklichen Beauftragung.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="kontaktstart" className="um-final-cta">
       <div className="mx-auto max-w-5xl px-5 py-20 text-center sm:px-8 lg:py-28">
         <div className="um-section-kicker justify-center"><span className="um-kicker-dot" /> DER ERSTE SCHRITT IST EIN GUTES GESPRÄCH</div>
