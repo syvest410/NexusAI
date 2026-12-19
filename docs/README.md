@@ -9,6 +9,7 @@ These documents support the zero-cost preparation phase. They are internal worki
 
 ## Sales and discovery
 - [Customer discovery guide](CUSTOMER-DISCOVERY-GUIDE.md) — interview process and evidence capture.
+- [Sales pipeline CSV](SALES-PIPELINE-TEMPLATE.csv) — blank, minimal lead-tracking structure; apply retention and contact rules before live use.
 - [Website and enquiry audit](WEBSITE-ENQUIRY-AUDIT-CHECKLIST.md) — repeatable preliminary review.
 
 ## Delivery
@@ -19,6 +20,7 @@ These documents support the zero-cost preparation phase. They are internal worki
 
 ## Demonstration
 - Website demo route in the application: `/#/demo/handwerk`.
+- Interactive enquiry workflow demo: `/#/demo/anfragen`.
 - Demo business name and content are fictional. Do not present it as a customer project or case study.
 
 ## Operating rules
