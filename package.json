@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run test:security && vite build",
     "lint": "tsc --noEmit",
     "preview": "vite preview",
     "test:security": "node --experimental-strip-types --test server/enquiries/*.security.test.ts",
