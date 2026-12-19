@@ -1,0 +1,28 @@
+# Umsetzia — Internal build assets
+
+These documents support the zero-cost preparation phase. They are internal working materials, not public promises, approved prices, contracts, or legal advice.
+
+## Operating system
+- [Operating playbook](UMSETZIA-OPERATING-PLAYBOOK.md) — business model, hybrid delivery, weekly rhythm, spending gate.
+- [Project estimation worksheet](PROJECT-ESTIMATION-WORKSHEET.md) — delivery hours, direct costs, contribution, capacity and risk.
+
+## Sales and discovery
+- [Customer discovery guide](CUSTOMER-DISCOVERY-GUIDE.md) — interview process and evidence capture.
+- [Website and enquiry audit](WEBSITE-ENQUIRY-AUDIT-CHECKLIST.md) — repeatable preliminary review.
+
+## Delivery
+- [Project brief template](PROJECT-BRIEF-TEMPLATE.md) — scope, dependencies, data and acceptance.
+- [Proposal template](PROPOSAL-TEMPLATE.md) — structured, non-binding proposal draft.
+- [Delivery QA and handover](DELIVERY-QA-HANDOVER-CHECKLIST.md) — functional, technical, security and handover gates.
+- [Enquiry handling workflow](ENQUIRY-HANDLING-WORKFLOW.md) — human-reviewed lead process with synthetic test cases.
+
+## Demonstration
+- Website demo route in the application: `/#/demo/handwerk`.
+- Demo business name and content are fictional. Do not present it as a customer project or case study.
+
+## Operating rules
+1. No paid purchases or subscriptions without explicit approval.
+2. Use synthetic data for demos.
+3. Do not process real client personal/confidential data in unreviewed tools.
+4. Keep legal, tax, pricing, and contract content in draft until checked.
+5. Do not merge to production or launch publicly until the owner approves and all gates are satisfied.
