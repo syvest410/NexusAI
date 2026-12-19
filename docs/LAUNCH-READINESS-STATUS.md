@@ -9,6 +9,7 @@
 ## Completed in the repository
 
 - [x] Created a reusable website delivery kit and client content/asset brief covering discovery, content, implementation, QA, release and handover.
+- [x] Added the client website starter test plan with clean build and local Chromium evidence; remaining route-specific accessibility/mobile tests are explicitly listed.
 - [x] Added a typed, configuration-driven React website starter with reusable sections and a clearly marked, noindex fictional preview route.
 - [x] Added a provider-neutral production enquiry architecture covering tenant isolation, RBAC, data model, APIs, security, GDPR operations, retention and go-live blockers.
 - [x] Added internal bounded offer envelopes for website, enquiry workflow, automation and maintenance; prices remain unapproved and quote calculations remain effort/cost based.
@@ -47,7 +48,10 @@
 - [x] Reviewed `esbuild` and `protobufjs` install scripts without executing or approving them; no package permissions changed.
 - [x] Source-level accessibility fixes added: skip link, visible keyboard focus, mobile menu semantics, form labels, and strategy progress/error announcements.
 - [x] `VITE_CONTACT_EMAIL` configured for the PR #4 Preview branch only; Production remains unchanged.
-- [ ] Run fresh TypeScript/build and route-level QA for the new website starter and confirm a Vercel preview deployment for the latest branch commit.
+- [x] Clean ephemeral checkout, `npm ci`, `npm run lint` and `npm run build` passed for the new starter (Vite transformed 1,737 modules).
+- [x] Local Chromium loaded `/#/demo/website-starter`; expected configuration sections, fictional-data disclosures and no-contact-submission behaviour were verified; full-page desktop visual review completed.
+- [x] Latest PR branch commit `01ec33d211e0e5bff490ce6ce7d065270e08287c` had a Vercel Preview deployment reach READY (`dpl_9hJFFJSzEwJumJGJKPUrX4p4m7oX`).
+- [ ] Complete mobile/axe/keyboard checks for the new route and smoke-test the hosted deployment; the prior test box could access only the local production preview.
 - [ ] Repeat smoke tests on the hosted Vercel preview after authenticated access is available; Deployment Protection prevented this test box from opening the protected deployment.
 - [ ] Complete manual keyboard-only, screen-reader, 200% zoom/reflow, physical-device and browser-specific mail-client checks.
 - [ ] Complete final visual review and confirm the latest PR diff is clean and ready for owner review.
