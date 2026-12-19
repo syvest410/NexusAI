@@ -64,7 +64,7 @@ Official sources:
 - [ ] Review provider DPAs, subprocessors, processing locations, international transfers, retention, and deletion before sending personal data to third parties or AI services.
 - [ ] Keep real customer personal or confidential data out of demos, unapproved spreadsheets, and AI prompts.
 - [ ] If cookies or device access beyond what is strictly necessary are used, assess consent and information requirements under § 25 TDDDG before deployment.
-- [ ] If analytics, advertising pixels, maps, videos, external fonts, or chat widgets are added, re-map the data flow and consent requirements.
+- [x] External Google Fonts request removed from the current feature-branch website; it now uses system fonts. Re-check if fonts, analytics, advertising pixels, maps, videos, or chat widgets are added later.
 - [ ] Define an incident/breach response process and access-control policy.
 
 Official starting points:
