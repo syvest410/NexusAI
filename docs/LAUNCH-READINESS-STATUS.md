@@ -17,6 +17,7 @@
 - [x] Added PostgreSQL repository and transactional audit writes, transaction-local user/tenant context, atomic status transitions and an initial FORCE RLS schema/policy migration. No database provider or driver is selected and the migration has not been run.
 - [x] Added API composition root for the future auth, PostgreSQL pool, and rate-limiter adapters; no route is mounted and no secrets are read.
 - [x] Expanded regression coverage to 25 passing synthetic tests covering auth, membership, fake-pool transactions/rollback, migration policy assertions and the existing application/HTTP security rules.
+- [x] Researched current official Neon and Supabase free-tier limits, Frankfurt region support, managed-auth options, backup/restore constraints, DPAs and subprocessors. Added a shortlist and approval gates in `ENQUIRY-PROVIDER-DECISION.md`; **no provider is selected, no account/project is created, and no client data is approved**.
 - [x] Added internal bounded offer envelopes for website, enquiry workflow, automation and maintenance; prices remain unapproved and quote calculations remain effort/cost based.
 - [x] Added a dedicated workflow automation demo with synthetic inputs, human approval, a simulated connection failure, retry and manual handoff; added a route and links from the services page.
 - [x] Expanded the enquiry workflow demo with search, status filtering, local-only sample record creation and CSV export; retained explicit synthetic-data/no-persistence/no-external-action disclosures.
