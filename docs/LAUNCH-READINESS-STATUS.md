@@ -16,7 +16,10 @@
 - [x] Added provider-neutral session-verifier/membership composition and issuer-scoped identity keys; roles and tenant selection are resolved from active DB membership, not browser claims.
 - [x] Added PostgreSQL repository and transactional audit writes, transaction-local user/tenant context, atomic status transitions and an initial FORCE RLS schema/policy migration. The migration is executed in local PGlite integration tests; no hosted database/provider or production driver is selected.
 - [x] Added API composition root for the future auth, PostgreSQL pool, and rate-limiter adapters; no route is mounted and no secrets are read.
-- [x] Expanded regression coverage to 35 passing security/integration tests covering auth, membership, fake-pool transactions/rollback, migration policy assertions and the existing application/HTTP security rules.
+- [x] Implemented Neon Managed Better Auth EdDSA/JWKS verification in `server/enquiries/neon-auth.ts`, with issuer/audience/expiry/subject checks, bounded JWKS caching, fail-closed invalid tokens and explicit infrastructure-outage handling.
+- [x] Added Neon/Postgres composition helper; database membership still resolves tenant and role on every request. Token role/org claims are not trusted.
+- [x] Added eight auth-provider tests covering JWT signature, algorithm, issuer, audience, timestamps, banned users, JWKS cache/outage, URL validation and membership composition; no Neon project or real token used.
+- [x] Expanded regression coverage to 43 passing security/integration tests covering auth, membership, fake-pool transactions/rollback, migration policy assertions and the existing application/HTTP security rules.
 - [x] Researched current official Neon and Supabase free-tier limits, Frankfurt region support, managed-auth options, backup/restore constraints, DPAs and subprocessors. Added a shortlist and approval gates in `ENQUIRY-PROVIDER-DECISION.md`; **no provider is selected, no account/project is created, and no client data is approved**.
 - [x] Added internal bounded offer envelopes for website, enquiry workflow, automation and maintenance; prices remain unapproved and quote calculations remain effort/cost based.
 - [x] Added a dedicated workflow automation demo with synthetic inputs, human approval, a simulated connection failure, retry and manual handoff; added a route and links from the services page.
@@ -58,14 +61,14 @@
 - [x] Local Chromium loaded `/#/demo/website-starter`; expected configuration sections, fictional-data disclosures and no-contact-submission behaviour were verified; full-page desktop visual review completed.
 - [x] Latest PR branch commit `01ec33d211e0e5bff490ce6ce7d065270e08287c` had a Vercel Preview deployment reach READY (`dpl_9hJFFJSzEwJumJGJKPUrX4p4m7oX`).
 - [ ] Complete mobile/axe/keyboard checks for the new route and smoke-test the hosted deployment; the prior test box could access only the local production preview.
-- [x] Enquiry security regression suite passes (35 tests); `npm test` runs the suite and `npm run build` runs it before Vite compilation. Ten additional integration tests apply the migration and exercise RLS and the PostgreSQL adapters against an embedded PostgreSQL 19.0 engine (PGlite) with synthetic data. This is not a managed-provider test and does not cover multi-connection pool concurrency.
+- [x] Enquiry security regression suite passes (43 tests); `npm test` runs the suite and `npm run build` runs it before Vite compilation. Ten additional integration tests apply the migration and exercise RLS and the PostgreSQL adapters against an embedded PostgreSQL 19.0 engine (PGlite) with synthetic data. This is not a managed-provider test and does not cover multi-connection pool concurrency.
 - [ ] Refresh Preview deployment for the latest enquiry-security commits. The Vercel deployment API reached its free daily quota (>100 deployments); the CLI fallback is not installed in the isolated QA box. Local security tests, type-check and production build pass; no production deployment was attempted.
 - [ ] Repeat smoke tests on the hosted Vercel preview after authenticated access is available; Deployment Protection prevented this test box from opening the protected deployment.
 - [ ] Complete manual keyboard-only, screen-reader, 200% zoom/reflow, physical-device and browser-specific mail-client checks.
 - [ ] Complete final visual review and confirm the latest PR diff is clean and ready for owner review.
 
 - [ ] Repeat the SQL migration and cross-tenant/role-matrix integration plan against an isolated hosted PostgreSQL instance after provider approval; local PGlite/PostgreSQL-engine tests now pass, but hosted-provider role, networking and backup/restore behaviour remain unverified.
-- [ ] Select and approve an authentication provider and implement its verified-session adapter; the current `SessionVerifier` is an interface only.
+- [ ] Provision an approved isolated Neon Auth project and validate its real JWKS/signing-key rotation/browser token flow against the adapter; test the 15-minute JWT logout/revocation limitation and MFA/session policy. No real Neon Auth project or SDK is connected.
 - [ ] Select a PostgreSQL host/region after DPA, subprocessor, transfer, backup, access and cost review; no database resource or credentials were created.
 
 ## Not started / intentionally gated

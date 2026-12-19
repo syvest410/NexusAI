@@ -1,4 +1,5 @@
 import { createMembershipAuthenticator } from './auth.ts';
+import { createNeonManagedAuthSessionVerifier } from './neon-auth.ts';
 import type { SessionVerifier } from './auth.ts';
 import { createEnquiryApi } from './http.ts';
 import { PostgresEnquiryRepository, PostgresTenantMembershipStore } from './postgres.ts';
@@ -27,6 +28,25 @@ export function createPostgresEnquiryApi(dependencies: {
   return createEnquiryApi({
     authenticator,
     repository,
+    rateLimiter: dependencies.rateLimiter,
+    allowedOrigins: dependencies.allowedOrigins,
+  });
+}
+
+
+/**
+ * Neon Managed Better Auth composition for a later approved provider setup.
+ * No environment variables are read implicitly and no route/resource is created.
+ */
+export function createNeonPostgresEnquiryApi(dependencies: {
+  neonAuthBaseUrl: string;
+  pool: PgConnectionPool;
+  rateLimiter: EnquiryRateLimiter;
+  allowedOrigins: string[];
+}) {
+  return createPostgresEnquiryApi({
+    sessions: createNeonManagedAuthSessionVerifier(dependencies.neonAuthBaseUrl),
+    pool: dependencies.pool,
     rateLimiter: dependencies.rateLimiter,
     allowedOrigins: dependencies.allowedOrigins,
   });

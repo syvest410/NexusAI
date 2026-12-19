@@ -7,7 +7,7 @@
 
 ## Current decision
 
-Implement and test provider-neutral ports first. Do not connect a database, identity provider, email service, CRM, analytics or customer website yet. The PostgreSQL adapter is written against an injected pool interface and adds no driver dependency. The session interface requires a provider-verification adapter but contains no token parser or cryptographic implementation.
+Implement and test provider-neutral ports first. Do not connect a database, identity provider, email service, CRM, analytics or customer website yet. The PostgreSQL adapter is written against an injected pool interface and adds no driver dependency. A Neon Managed Better Auth verifier is now implemented with `jose` EdDSA/JWKS verification and strict issuer/audience/expiry validation. It is tested against locally generated keys and a local JWKS endpoint only; no real Neon Auth project or credentials are connected.
 
 This avoids choosing vendors before the actual client workflow, user count, data categories, retention, support requirements and budget are known.
 
@@ -40,7 +40,7 @@ Risks and gates:
 - Scheduled automated backups are not available on Free. The single manual snapshot and short instant-restore window are not a sufficient backup strategy for customer enquiries.
 - The current Neon plan comparison says its formal compliance/security feature bundle is not available on Free. The existence of a DPA and Frankfurt region does not establish that the Free plan is suitable for the intended client-data processing.
 - The contracting entity is Databricks, Inc. under the Neon Product Specific Schedule and Databricks MCSA. The schedule identifies Grafana Labs in the United States as an additional subprocessor plus all listed Databricks subprocessors. Review the current list and transfer terms.
-- Although Managed Better Auth is listed as available in Frankfurt, the actual project Auth URL, session verification endpoint, issuer/audience, signing-key rotation and server-side validation flow must be tested before adopting it. A browser-side session check is not sufficient to protect the API.
+- The server-side adapter now verifies signed Managed Better Auth EdDSA JWTs against the configured JWKS URL, with exact issuer/audience, expiry and subject requirements. The actual Neon Auth URL, JWKS, signing-key rotation and browser token flow still need an isolated real-project test. The browser obtains `data.session.token` using `authClient.getSession()` and the API receives it as a Bearer token; cross-origin cookie behaviour must be tested on the intended domain. The adapter does not introspect a logged-out/revoked session; a minted JWT may remain usable until its documented 15-minute expiry. DB membership revocation is immediate on each API request.
 - Neon project region is fixed at creation; migration to another project is required to change region.
 
 ### Supabase — alternative candidate
@@ -62,7 +62,7 @@ Risks and gates:
 1. **For a future synthetic integration test:** Neon is the first technical candidate because Frankfurt Postgres and Managed Better Auth are available together, and the 1 GB free database allowance is larger. This is only a provisional technical preference.
 2. **Alternative:** Supabase remains a credible option if its Auth workflow, project controls or operational fit prove better in a concrete test.
 3. **For client enquiries or production:** neither Free plan is approved. The backup, availability, contractual, support, compliance and incident-response gaps must be assessed against the actual project and customer obligations. A later paid plan could be required and would need explicit owner approval.
-4. **No account/project has been created and no provider API, database or auth SDK has been connected.** No spending or real-data processing is authorized by this research.
+4. **No account/project has been created and no provider API, database or Neon Auth SDK has been connected.** The server-side verifier is a local implementation using the standard `jose` library and synthetic test keys; it is not proof of connection to Neon Auth. No spending or real-data processing is authorized by this research.
 
 ## Candidate evaluation requirements
 
@@ -98,6 +98,14 @@ Do not treat an advertised EU region as proof that all data, backups, metadata o
 - Verified identity/membership composition: `server/enquiries/auth.ts`.
 - Framework composition: `server/enquiries/production.ts`.
 - No database URL, pool, driver, auth SDK, service credentials or customer data is configured.
+
+## Neon Auth implementation notes
+
+- `server/enquiries/neon-auth.ts` implements the `SessionVerifier` contract using the current Neon Managed Better Auth JWT/JWKS specification.
+- `server/enquiries/production.ts` includes `createNeonPostgresEnquiryApi` to compose that verifier with PostgreSQL-backed membership resolution.
+- `jose` 6.3.1 is pinned as a runtime dependency; `@electric-sql/pglite` remains a dev-only dependency.
+- Tests use locally generated Ed25519 keys and a local HTTP JWKS fixture. No real Neon token or hosted endpoint has been contacted.
+- Token `role` and organization claims are ignored. Umsetzia role and tenant come from active membership rows. JWTs are short-lived (15 minutes per Neon documentation); individual logout is not introspected by this adapter.
 
 ## Provider source register
 

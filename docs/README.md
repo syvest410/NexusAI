@@ -12,7 +12,7 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Enquiry system architecture](ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md) — tenant isolation, roles, adapters, data model, API, security, GDPR operations and go-live gates.
 - [Enquiry provider decision](ENQUIRY-PROVIDER-DECISION.md) — provider screening criteria and explicit no-provider/no-spend decision.
 - [PostgreSQL integration test plan](ENQUIRY-POSTGRESQL-INTEGRATION-TEST-PLAN.md) — local PGlite/PostgreSQL engine tests and the remaining hosted-provider migration, RLS and cross-tenant checks.
-- Enquiry backend source: `../server/enquiries/` — session/membership ports, PostgreSQL repository, migration, composition root and synthetic repository.
+- Enquiry backend source: `../server/enquiries/` — Neon Managed Better Auth EdDSA/JWKS verifier, session/membership ports, PostgreSQL repository, migration, composition root and synthetic repository.
 - Security and SQL integration tests: `npm test` — synthetic role/auth/membership cases, fake-pool transaction tests and PGlite/PostgreSQL migration, RLS, cross-tenant and rollback tests.
 - [Offer package envelopes](OFFER-PACKAGE-ENVELOPES.md) — bounded internal package definitions and cost-based quote method.
 - [Automation demo test plan](AUTOMATION-DEMO-TEST-PLAN.md) — manual checks for synthetic processing, human approval, failure, retry and manual fallback.

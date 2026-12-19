@@ -252,6 +252,8 @@ Auf dem Feature-Branch liegen jetzt folgende Bausteine:
 
 - `server/enquiries/types.ts` — Auth-, Rollen-, Daten- und Repository-Verträge. Jede Leseoperation trägt nun sowohl die Mandanten-ID als auch die verifizierte Benutzer-ID.
 - `server/enquiries/auth.ts` — Komposition aus verifiziertem Session-Subject und serverseitiger aktiver Mandantenmitgliedschaft. Provider-Claims oder Request-JSON liefern niemals direkt Rolle oder Mandantenberechtigung.
+- `server/enquiries/neon-auth.ts` — konkreter Neon Managed Better Auth Bearer-JWT-Verifier mit EdDSA/JWKS, festem Issuer/Audience, Pflicht-Claims, 16-Minuten-Maximalalter, `banned`-Prüfung und JWKS-Cache.
+- `server/enquiries/production.ts` — enthält zusätzlich `createNeonPostgresEnquiryApi`, damit die Neon-Verifikation explizit mit PostgreSQL-Membership und Repository zusammengesetzt werden kann; weiterhin ohne Route, Env-Lesezugriff oder Provisionierung.
 - `server/enquiries/authorization.ts` — Rollenmatrix und bestehende ticketgebundene Supportfreigabe.
 - `server/enquiries/service.ts` — mandantengebundene Use Cases, Eingabe-Whitelist und Statusübergänge.
 - `server/enquiries/http.ts` — Framework-neutrale HTTP-Factory mit Authentifizierung, exakter Origin-Allowlist bei Mutationen, JSON-/8-KB-Limit, Rate-Limit-Schnittstelle und nicht offenbarendem 404.
@@ -275,13 +277,19 @@ Auf dem Feature-Branch liegen jetzt folgende Bausteine:
 
 Die Migration, Repository-Adapter und RLS-Policies werden zusätzlich in `server/enquiries/postgres.integration.test.ts` gegen PGlite 0.6.3 (eingebettete PostgreSQL-19.0-Engine in WebAssembly) ausgeführt. Zehn Integrationstests prüfen die tatsächliche SQL-Ausführung, FORCE-RLS-Verhalten, Cross-Tenant-Verweigerung, Rollenrechte, Membership-Auflösung, Audit-Rollback und Privilege-Grenzen mit synthetischen Daten. Die separaten Fake-Pool-Tests bleiben schnelle Unit-Tests für Parameter und Transaktionssteuerung. PGlite ist single-connection; parallele Connection-Pool-Semantik und das Verhalten eines gehosteten PostgreSQL-Dienstes sind damit nicht nachgewiesen. Vor Live-Nutzung sind dieselben Negativtests, Backup/Restore und Rollen-/Netzwerkkonfiguration in einer isolierten, vom späteren Anbieter gehosteten PostgreSQL-Instanz zu wiederholen.
 
-### Authentifizierungsgrenze
+### Authentifizierungsgrenze und Neon-Adapter
 
-`SessionVerifier` ist ein Vertrag, keine Authentifizierungsimplementierung. Ein konkreter Provider-Adapter muss Signatur, exakten Issuer und Audience, Ablauf-/Not-before-Zeit, Session-Widerruf und MFA-Anforderungen prüfen. Die DB-Mitgliedschaft wird anschließend anhand des issuer-gebundenen Identitätsschlüssels (JSON-encoded issuer/subject tuple) geladen. Der aktuelle PostgreSQL-Membership-Adapter unterstützt ausschließlich Owner, Staff und Read-only. Der bestehende Support-Grant ist weiterhin nur in der synthetischen Anwendungsschicht getestet und wird von den PostgreSQL-RLS-Policies ausdrücklich nicht freigeschaltet.
+`NeonManagedAuthSessionVerifier` ist als echter kryptografischer Adapter umgesetzt. Er liest ausschließlich `Authorization: Bearer <JWT>`, lädt Neon Managed Better Auth JWKS serverseitig von `NEON_AUTH_BASE_URL + /.well-known/jwks.json` (injected/configuration value), erlaubt nur `EdDSA`, prüft Signatur, exakten `iss` und `aud`, `sub`, `iat`, `exp`, maximal 16 Minuten Token-Alter und lehnt `banned: true` ab. `jose` übernimmt JWKS-Auswahl, Signaturprüfung und gecachtes Schlüssel-Retrieval. Unbekannte oder ungültige Token fail closed; ein unerreichbarer/fehlerhafter JWKS-Endpunkt wird als Auth-Dependency-Fehler weitergegeben, damit die HTTP-Schicht 503 statt einer falschen Anmeldung ausgibt. Auth-URLs müssen HTTPS sein (HTTP nur für Loopback-Tests) und dürfen keine Credentials, Pfade, Query oder Fragmente enthalten.
+
+Der Neon-Verifier gibt nur `{issuer, subject}` aus. Die Auth-Komposition encodiert diese beiden Werte als JSON-Tupel und fragt damit aktive Datenbank-Mitgliedschaft ab. JWT-`role`- und Organisations-Claims werden ausdrücklich nicht als Umsetzia-Rolle oder Mandant vertraut; `x-umsetzia-tenant` bleibt ein Auswahlwunsch, der in der DB gegen aktive Membership geprüft wird. Owner/Staff/Read-only werden ausschließlich aus `tenant_memberships` geladen.
+
+**Token-Abmeldung/Widerruf:** Dies ist die kurzlebige Neon-Managed-Better-Auth JWT-Verifikation, keine Echtzeit-Session-Introspection. Neon dokumentiert 15-Minuten-JWT-Laufzeiten. Ein bereits ausgestelltes Bearer-JWT kann daher bis zum Ablauf noch gültig sein, selbst wenn die Browser-Sitzung abgemeldet wird. Das Entfernen/Deaktivieren einer Mandantenmitgliedschaft wirkt dagegen beim nächsten Request sofort, da Membership live aus PostgreSQL gelesen wird. Vor Livebetrieb sind Logout-Erwartung, MFA, Sperrung/Benutzerdeaktivierung und gegebenenfalls ein zusätzlicher Session-Revocation-Mechanismus ausdrücklich zu entscheiden und zu testen.
+
+Der Client-Flow ist noch nicht angebunden. Neon beschreibt `authClient.getSession()` als Quelle von `data.session.token`; die SPA muss diesen kurzlebigen Token bei API-Aufrufen als Bearer senden. Cross-Origin Cookie- und Safari-ITP-Konfiguration muss mit der realen Domain getestet werden. Es gibt noch keinen Neon-Auth-Projektwert, keine Auth-SDK-Konfiguration und keine Benutzerregistrierung. `SessionVerifier` bleibt für andere Anbieter austauschbar. Der PostgreSQL-Membership-Adapter unterstützt ausschließlich Owner, Staff und Read-only. Der bestehende Support-Grant ist nur in der synthetischen Anwendungsschicht getestet und wird von den PostgreSQL-RLS-Policies ausdrücklich nicht freigeschaltet.
 
 ### Noch nicht verbunden
 
-- Kein Auth-Provider und keine echte Session-Verifikation.
+- Kein Neon-Projekt/Auth-Endpunkt, keine echten Benutzer, kein Auth-Client und keine produktive Session-Konfiguration. Der Neon-EdDSA/JWKS-Verifier ist lokal mit synthetischen Schlüsseln getestet, aber noch nicht gegen ein echtes Neon-JWKS validiert.
 - Kein gehosteter PostgreSQL-Server, kein produktiver Pool/Driver, Datenbankprojekt oder Secret wurde bereitgestellt. Die Migration wurde nur lokal in PGlite ausgeführt, nicht bei einem Cloud-Anbieter.
 - Kein produktiver Rate-Limiter.
 - Die API-Factory ist nicht als Vercel-Route eingebunden.
@@ -293,14 +301,15 @@ Run the suite with `npm test` or `npm run test:security`. The production build r
 ### Verifizierte Tests (synthetische Umgebung)
 
 - Bestehende Rollenmatrix, Support-Grant-Validierung, Mandantentrennung, CRUD-Rechte und HTTP-Eingabe-/Origin-/Rate-Limit-Regeln.
+- Neon Managed Better Auth-Adapter: gültige EdDSA-JWTs, JWKS-Caching, falsche Signatur/Algorithmus/Issuer/Audience, Expired/Future Token, fehlendes Subject, gebannte Nutzer, ungültige Auth-URLs und JWKS-Ausfall; zusätzlich Komposition aus verifiziertem Neon-Subject und DB-Membership.
 - Verifizierte Identität + DB-Mitgliedschaft; ungültige Session, manipulierte Mandantenauswahl und nicht unterstützte Rolle fail closed.
 - PostgreSQL-Repository: transaktionslokaler Benutzer-/Mandantenkontext, gebundene Tenant-Parameter, atomare Mutation+Audit, Rollback bei Audit-Fehler und Optimistic-Locking-Konflikt; zusätzlich 10 PGlite/PostgreSQL-Engine-Tests für Migration, FORCE RLS, Mandantentrennung und Rollenrechte.
 - PostgreSQL-Membership: Prüfung nur aktiver Mitgliedschaften und keine willkürliche Auswahl bei mehreren Mandanten.
 - Statische Migrationstests für FORCE RLS, user-/tenantbezogene Policies und restriktive Runtime-Rolle.
 
-## 12. Provider-Entscheidung (noch offen)
+## 12. Provider-Entscheidung und Status
 
-Es wurde bewusst noch kein Hosting-, PostgreSQL- oder Auth-Anbieter ausgewählt. `docs/ENQUIRY-PROVIDER-DECISION.md` hält die Auswahlkriterien, Datenflussfragen, Kosten-/Exit-Prüfung und Freigabe-Gates fest. Der generische Adapter ist nicht gleichbedeutend mit einer Anbieterfreigabe.
+Neon ist der vorläufige Adapter-Zielanbieter für einen späteren synthetischen Hosted-Test, nicht ausgewählt oder freigegeben. Die Implementierung des Neon JWT/JWKS-Verifiers reduziert die Integrationsarbeit, ersetzt aber weder ein Neon-Projekt noch DPA-/Subprocessor-/Regionsprüfung, Auth-Konfiguration, echte Schlüssel-/Token-Tests oder Hosted-Postgres/RLS-Tests. `docs/ENQUIRY-PROVIDER-DECISION.md` enthält die aktuelle Kandidatenbewertung und Freigabe-Gates.
 
 ## 13. Go-live-Blocker
 
@@ -316,4 +325,4 @@ Es wurde bewusst noch kein Hosting-, PostgreSQL- oder Auth-Anbieter ausgewählt.
 - [ ] Vertrag, Supportzeiten und Zuständigkeiten freigegeben.
 - [ ] Schriftliche Go-live-Freigabe des Kunden eingeholt.
 
-**Derzeitiger Status:** Adapter, Migration und Composition Root sind im Feature-Branch gebaut und lokal mit synthetischen Tests geprüft. Es existiert noch keine echte Auth-Integration, ausgeführte Datenbankmigration, deployte Anfrage-API, Rate-Limit-Integration, dauerhafte Live-Speicherung, Benachrichtigung oder Kundendatenverarbeitung.
+**Derzeitiger Status:** PostgreSQL-Migration und RLS sind in PGlite/PostgreSQL 19.0 lokal mit synthetischen Testdaten ausgeführt; der Neon-EdDSA/JWKS-Adapter ist mit lokal erzeugten Ed25519-Schlüsseln und einem lokalen Test-JWKS geprüft. Es gibt noch kein Neon-Projekt, keine echte Neon-Schlüssel-/Token-Validierung, keinen Hosted-Postgres-Test, keinen echten Auth-Client, keine echte Session-Widerrufprüfung, keinen produktiven Rate-Limiter, keine deployte Anfrage-API, keine dauerhafte Live-Speicherung und keine Kundendatenverarbeitung.
