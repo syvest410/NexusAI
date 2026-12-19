@@ -10,6 +10,8 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Configurable client website starter](CLIENT-WEBSITE-STARTER.md) — typed React configuration, reusable site sections, demo route and release gates.
 - [Client website starter test plan](CLIENT-WEBSITE-STARTER-TEST-PLAN.md) — clean build and local browser evidence plus remaining QA.
 - [Enquiry system architecture](ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md) — tenant isolation, roles, data model, API, security, GDPR operations and go-live gates.
+- Enquiry backend source: `../server/enquiries/` — provider-neutral application/HTTP boundary and synthetic tenant repository.
+- Security regression tests: `npm test` — synthetic role, tenant, request validation, rate-limit and concurrency tests.
 - [Offer package envelopes](OFFER-PACKAGE-ENVELOPES.md) — bounded internal package definitions and cost-based quote method.
 - [Automation demo test plan](AUTOMATION-DEMO-TEST-PLAN.md) — manual checks for synthetic processing, human approval, failure, retry and manual fallback.
 - [Enquiry demo test plan](ENQUIRY-DEMO-TEST-PLAN.md) — test cases and explicit limits for the synthetic enquiry pipeline.
