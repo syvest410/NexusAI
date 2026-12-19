@@ -1,4 +1,5 @@
 import type {
+  EnquiryAuditEvent,
   EnquiryListQuery,
   EnquiryRecord,
   EnquiryRepository,
@@ -9,6 +10,11 @@ import type {
 export class SyntheticEnquiryRepository implements EnquiryRepository {
   private records = new Map<string, EnquiryRecord>();
   private sequence = 0;
+  private audit: EnquiryAuditEvent[] = [];
+
+  auditEvents(): EnquiryAuditEvent[] {
+    return this.audit.map((event) => ({ ...event }));
+  }
 
   private key(tenantId: string, enquiryId: string): string {
     return `${tenantId}:${enquiryId}`;
@@ -55,6 +61,7 @@ export class SyntheticEnquiryRepository implements EnquiryRepository {
       closedAt: null,
     };
     this.records.set(this.key(input.tenantId, record.id), record);
+    this.audit.push({ tenantId: input.tenantId, enquiryId: record.id, actorUserId: input.actorUserId, eventType: 'created', toValue: 'new', occurredAt: timestamp });
     return { ...record };
   }
 
@@ -75,6 +82,7 @@ export class SyntheticEnquiryRepository implements EnquiryRepository {
       closedAt: input.nextStatus === 'closed' ? new Date('2026-01-01T00:01:00.000Z').toISOString() : null,
     };
     this.records.set(key, updated);
+    this.audit.push({ tenantId: input.tenantId, enquiryId: input.enquiryId, actorUserId: input.actorUserId, eventType: 'status_changed', fromValue: current.status, toValue: input.nextStatus, occurredAt: updated.updatedAt });
     return { ...updated };
   }
 
@@ -83,6 +91,11 @@ export class SyntheticEnquiryRepository implements EnquiryRepository {
     enquiryId: string;
     actorUserId: string;
   }): Promise<boolean> {
-    return this.records.delete(this.key(input.tenantId, input.enquiryId));
+    const key = this.key(input.tenantId, input.enquiryId);
+    const existing = this.records.get(key);
+    if (!existing) return false;
+    this.records.delete(key);
+    this.audit.push({ tenantId: input.tenantId, enquiryId: input.enquiryId, actorUserId: input.actorUserId, eventType: 'deleted', fromValue: existing.status, occurredAt: new Date('2026-01-01T00:02:00.000Z').toISOString() });
+    return true;
   }
 }
