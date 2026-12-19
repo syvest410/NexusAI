@@ -3,6 +3,7 @@
 These documents support the zero-cost preparation phase. They are internal working materials, not public promises, approved prices, contracts, or legal advice.
 
 ## Operating system
+- [Dependency and security review](DEPENDENCY-SECURITY-REVIEW.md) — focused lockfile/advisory review; full dependency audit still outstanding.
 - [Launch readiness status](LAUNCH-READINESS-STATUS.md) — current completion, blockers, and approval gates.
 - [Operating playbook](UMSETZIA-OPERATING-PLAYBOOK.md) — business model, hybrid delivery, weekly rhythm, spending gate.
 - [Project estimation worksheet](PROJECT-ESTIMATION-WORKSHEET.md) — delivery hours, direct costs, contribution, capacity and risk.
