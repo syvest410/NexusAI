@@ -59,6 +59,8 @@ export function createEnquiryApi(dependencies: EnquiryApiDependencies) {
     if (method === 'POST' && !isCollection) return json(405, { error: 'Method not allowed.' });
     if (method !== 'POST' && isCollection && method !== 'GET') return json(405, { error: 'Method not allowed.' });
     if (['POST', 'PATCH', 'DELETE'].includes(method)) {
+      const declaredLength = Number(request.headers.get('content-length') ?? 0);
+      if (Number.isFinite(declaredLength) && declaredLength > 8192) return json(413, { error: 'Request body is too large.' });
       const origin = request.headers.get('origin');
       if (!origin || !dependencies.allowedOrigins.includes(origin)) return json(403, { error: 'Origin not allowed.' });
       if (method !== 'DELETE' && !request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
