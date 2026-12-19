@@ -20,13 +20,13 @@
 - [x] Vercel build command configured to run `npm run lint` before `npm run build`.
 - [x] Removed the external Google Fonts request; the site now uses a system font stack, reducing third-party browser requests.
 - [x] Updated the privacy-notice draft so its font description matches the implementation.
-- [x] Latest preview deployment at commit `838674b8dc1795953ee67a47a4fd08d58c93b135` reached READY; TypeScript and Vite build steps completed successfully.
+- [x] Latest preview deployment at commit `c3aba9c5b001c0824cae833531053e893bc76e8a` reached READY; TypeScript check and Vite build completed successfully (1,733 modules transformed).
 - [x] At commit `ec9af597e8e62cadc237c2374f4de42841d74c4b`, TypeScript check completed and Vite built successfully (1,731 modules); deployment reached READY.
 
 ## In progress / verification
 
 - [x] Latest deployment containing both interactive demos and launch documents reached READY at commit `59ceea6efd5a6695aae4a711768c813f5ab19dff`.
-- [ ] Visually inspect both demos at desktop and mobile widths.
+- [ ] Visually inspect both demos at desktop and mobile widths; static preview asset checks passed, but interactive browser inspection is still outstanding.
 - [ ] Complete route-by-route browser QA on the latest preview, including enquiry and email handoff.
 - [x] Focused dependency advisory review documented in `DEPENDENCY-SECURITY-REVIEW.md`; no package upgrades or install-script permissions changed. Full lockfile audit still outstanding.
 - [x] Source-level accessibility fixes added: skip link, visible keyboard focus, mobile menu semantics, form labels, and strategy progress/error announcements.
