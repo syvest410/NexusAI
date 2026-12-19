@@ -218,16 +218,16 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
             </button>
 
             {loading && (
-              <div className="w-full bg-brand-800 rounded-full h-2.5 mt-4">
+              <div className="w-full bg-brand-800 rounded-full h-2.5 mt-4" role="progressbar" aria-label="Fortschritt der Erstellung" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
                 <div
                   className="bg-brand-400 h-2.5 rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 ></div>
-                <p className="text-center text-xs text-brand-300 mt-2">Analysiere {industry} ...</p>
+                <p className="text-center text-xs text-brand-300 mt-2" role="status" aria-live="polite">Analysiere {industry} ...</p>
               </div>
             )}
 
-            {error && <p className="text-red-300 text-sm mt-2 bg-red-900/20 p-2 rounded border border-red-500/30">{error}</p>}
+            {error && <p role="alert" className="text-red-300 text-sm mt-2 bg-red-900/20 p-2 rounded border border-red-500/30">{error}</p>}
 
             <p className="text-xs text-brand-300 mt-4 text-center">
               KI-generierte Planungshilfe. Prüfen Sie Werkzeugempfehlungen, Zeitschätzungen und Eignung, bevor Sie handeln.
