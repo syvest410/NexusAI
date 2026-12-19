@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Layers3, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,8 +15,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex h-[76px] items-center justify-between">
             <Link to="/" className="flex items-center gap-3" onClick={closeMenu} aria-label="Umsetzia Startseite">
-              <span className="um-logo-mark"><Layers3 className="h-5 w-5" /></span>
-              <span className="text-[19px] font-bold tracking-[-0.04em] text-white">umsetzia<span className="text-lime-300">.</span></span>
+              <img src="/umsetzia-mark.svg" alt="" aria-hidden="true" className="h-10 w-10" />
+              <span className="text-[19px] font-bold tracking-[-0.04em] text-white">Umsetzia<span className="text-lime-300">.</span></span>
             </Link>
             <nav className="hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
               <Link to="/" className={isActive('/')}>Startseite</Link>
@@ -38,7 +38,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <footer className="um-footer py-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_.7fr_.9fr]">
-            <div><div className="mb-4 flex items-center gap-3"><span className="um-logo-mark"><Layers3 className="h-5 w-5" /></span><span className="text-xl font-bold tracking-tight text-white">umsetzia<span className="text-lime-300">.</span></span></div><p className="max-w-sm text-sm leading-7 text-slate-400">Websites, Anfrageprozesse und praktische Automatisierung für kleine Unternehmen. Erst verstehen. Dann sinnvoll umsetzen.</p></div>
+            <div><div className="mb-4 flex items-center gap-3"><img src="/umsetzia-mark.svg" alt="" aria-hidden="true" className="h-10 w-10" /><span className="text-xl font-bold tracking-tight text-white">Umsetzia<span className="text-lime-300">.</span></span></div><p className="max-w-sm text-sm leading-7 text-slate-400">Websites, Anfrageprozesse und praktische Automatisierung für kleine Unternehmen. Erst verstehen. Dann sinnvoll umsetzen.</p></div>
             <div><h2 className="mb-4 text-sm font-bold text-white">Entdecken</h2><ul className="space-y-3 text-sm"><li><Link to="/solutions">Leistungen</Link></li><li><Link to="/contact">Kontakt</Link></li><li><Link to="/strategy-call">Erstgespräch</Link></li></ul></div>
             <div><h2 className="mb-4 text-sm font-bold text-white">Rechtliches</h2><ul className="space-y-3 text-sm"><li><Link to="/impressum">Impressum</Link></li><li><Link to="/datenschutz">Datenschutzhinweise</Link></li><li><Link to="/bedingungen">AGB</Link></li></ul><p className="mt-4 text-xs leading-5 text-amber-200">Rechtstexte sind Entwürfe und müssen vor dem öffentlichen Geschäftsstart vervollständigt und geprüft werden.</p></div>
           </div>
