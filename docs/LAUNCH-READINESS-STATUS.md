@@ -1,0 +1,57 @@
+# Umsetzia — Launch Readiness Status
+
+**Last updated:** 19 December 2026  
+**Working branch:** `feature/umsetzia-operating-system`  
+**Pull request:** https://github.com/syvest410/NexusAI/pull/4  
+**Production status:** Unchanged. No merge or public launch has been authorized.  
+**Spending status:** €0 additional spend authorized.
+
+## Completed in the repository
+
+- [x] German-first customer journey exists on the feature branch.
+- [x] Contact and introductory-call email handoff were tested and confirmed by the owner on the earlier German preview.
+- [x] Fictional local-trades website demo added at `/#/demo/handwerk`.
+- [x] Interactive synthetic enquiry workflow added at `/#/demo/anfragen`.
+- [x] Internal operating playbook created for hybrid founder-led delivery and full-time capacity.
+- [x] Customer discovery guide and website/enquiry audit checklist created.
+- [x] Project brief, proposal, QA/handover, estimation, and enquiry workflow templates created.
+- [x] Blank sales pipeline CSV template created.
+- [x] Germany launch/admin readiness checklist created.
+- [x] Vercel build command configured to run `npm run lint` before `npm run build`.
+- [x] At commit `ec9af597e8e62cadc237c2374f4de42841d74c4b`, TypeScript check completed and Vite built successfully (1,731 modules); deployment reached READY.
+
+## In progress / verification
+
+- [ ] Verify latest deployment containing both interactive demos and the latest documents reaches READY.
+- [ ] Visually inspect both demos at desktop and mobile widths.
+- [ ] Complete route-by-route browser QA on the latest preview, including enquiry and email handoff.
+- [ ] Review remaining language/SEO/accessibility issues and dependency audit.
+- [ ] Confirm latest PR diff is clean and ready for owner review.
+
+## Not started / intentionally gated
+
+- [ ] Domain registration. Owner reports `umsetzia.de` appears available, but it has not been purchased or connected.
+- [ ] Trademark clearance in DPMA, EUIPO/TMview, and WIPO. Not established.
+- [ ] Final legal identity, legal form, and business activity classification.
+- [ ] Gewerbe / freelance registration decision and required filing.
+- [ ] ELSTER tax registration and VAT/Kleinunternehmer decision.
+- [ ] Final Impressum, privacy notice, terms, consumer withdrawal and contract review.
+- [ ] Final pricing and margin validation based on actual delivery estimates and market evidence.
+- [ ] Customer discovery interviews and validation of the first narrow offer.
+- [ ] Real customer project, case study, or testimonial. None should be claimed yet.
+- [ ] Domain email, payment collection, production DNS, and public launch.
+
+## Launch blockers
+
+The following must be resolved before accepting paid work or publicly launching:
+1. Confirm legal form and trade/freelance classification with the competent authority or qualified adviser.
+2. Complete required registration and tax setup at the correct time.
+3. Approve final website provider information and privacy/legal content based on real data flows.
+4. Finalize scope, customer contract, pricing, VAT treatment, and consumer/B2B rules.
+5. Complete trademark/domain screening and decide whether to register the domain.
+6. Verify all website routes and both demos in a real browser.
+7. Obtain explicit owner approval for merge, production deployment, purchases, and launch.
+
+## Operating decision
+
+Continue building and testing with existing tools only. Do not spend money, register a domain, change DNS, merge PRs, or change production until the owner explicitly approves the specific action.
