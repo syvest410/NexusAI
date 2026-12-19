@@ -7,7 +7,7 @@ import InquiryComposer from '../components/InquiryComposer';
 
 const Contact: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const topic = searchParams.get('topic') || 'Project enquiry';
+  const topic = searchParams.get('topic') || 'Projektanfrage';
 
   return (
     <Layout>
