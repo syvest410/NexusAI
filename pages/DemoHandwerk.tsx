@@ -95,6 +95,17 @@ const DemoHandwerk: React.FC = () => (
       </div>
     </section>
 
+    <section className="bg-sky-50 px-4 py-14">
+      <div className="mx-auto flex max-w-5xl flex-col gap-5 rounded-3xl border border-sky-100 bg-white p-7 shadow-sm md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-sky-700">Zweites Beispiel</p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-950">Ein Anfrageprozess mit klaren nächsten Schritten.</h2>
+          <p className="mt-2 max-w-2xl text-slate-600">Sehen Sie, wie eine fiktive Anfrageübersicht mit Status, Aufgaben und menschlicher Freigabe funktionieren kann.</p>
+        </div>
+        <Link to="/demo/anfragen" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-950 px-6 py-4 font-bold text-white hover:bg-sky-700">Workflow-Demo öffnen <ArrowRight className="ml-2 h-5 w-5" /></Link>
+      </div>
+    </section>
+
     <section className="bg-slate-950 px-4 py-16 text-center text-white">
       <div className="mx-auto max-w-3xl">
         <h2 className="text-3xl font-bold md:text-4xl">Eine Website, die den nächsten Schritt erleichtert.</h2>
