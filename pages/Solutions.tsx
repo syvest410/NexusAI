@@ -58,7 +58,7 @@ const Solutions: React.FC = () => (
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-brand-600">0{index + 1}</p>
             <h2 className="text-2xl font-bold text-dark-900 md:text-3xl">{offer.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-gray-600">{offer.description}</p>
-            <p className="mt-6 rounded-xl bg-gray-50 p-4 text-sm leading-relaxed text-gray-700"><strong>Often a fit when:</strong> {offer.fit}</p>
+            <p className="mt-6 rounded-xl bg-gray-50 p-4 text-sm leading-relaxed text-gray-700"><strong>Passt häufig, wenn:</strong> {offer.fit}</p>
           </div>
           <div className="flex flex-col justify-between rounded-2xl bg-gray-50 p-6">
             <div>
@@ -71,6 +71,17 @@ const Solutions: React.FC = () => (
           </div>
         </article>
       ))}
+    </section>
+
+    <section className="bg-sky-50 py-16">
+      <div className="mx-auto grid max-w-5xl gap-8 px-4 text-center sm:px-6 md:grid-cols-[1fr_auto] md:items-center md:text-left lg:px-8">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-sky-700">Ein konkretes Beispiel</p>
+          <h2 className="mt-2 text-3xl font-bold text-dark-900">So kann eine Website für einen lokalen Handwerksbetrieb aussehen.</h2>
+          <p className="mt-3 leading-relaxed text-gray-600">Die Demo nutzt ausschließlich erfundene Firmendaten. Sie zeigt Struktur, Leistungsdarstellung und einen nachvollziehbaren Anfrageweg – keine echte Kundenreferenz.</p>
+        </div>
+        <Link to="/demo/handwerk" className="inline-flex items-center justify-center rounded-xl bg-dark-900 px-6 py-4 font-bold text-white transition hover:bg-sky-700">Demo ansehen <ArrowRight className="ml-2 h-5 w-5" /></Link>
+      </div>
     </section>
 
     <section className="bg-brand-50 py-16">
