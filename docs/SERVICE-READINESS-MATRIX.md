@@ -17,8 +17,8 @@
 |---|---|---|---|
 | Website implementation | Fictional handcraft website demo; responsive production-build QA | Standardise reusable starter, content workflow, deployment ownership, client acceptance and maintenance | In build |
 | Website & enquiry audit | Audit checklist and service specification | Add scoring rubric, sample output and timebox; validate effort | In build |
-| Enquiry handling | Synthetic interactive dashboard and workflow blueprint | Decide approved production data store, authentication, permissions, notifications, retention and client-specific deployment | Demo-ready |
-| Workflow automation | Interactive concept simulator and process design principles | Build a dedicated synthetic automation demo with error, retry, approval and rollback states; select no vendor until client need is known | In build |
+| Enquiry handling | Synthetic interactive dashboard with search, status filters, sample-record creation, local CSV export and workflow blueprint | Decide approved production data store, authentication, permissions, notifications, retention, tenant/security model and client-specific deployment; validate the expanded demo interactions | Demo-ready |
+| Workflow automation | Interactive workflow simulator with synthetic input, human approval, error state, retry and manual fallback | Validate all demo interactions and add automated/manual evidence; select no vendor until client need is known; design production architecture only after requirements and privacy review | In build |
 | AI-assisted workflow | Server-side strategy generator exists for the website's own planning feature | Define a separate client delivery pattern, provider/data review, evaluation set, monitoring and human approval | In build |
 | Care & optimisation | Service concept only | Define operating hours, tools, backup/monitoring capability, response targets, limits and economics | Not started |
 | Sales/proposal | Proposal and estimation templates | Align templates to approved service packages, pricing and final legal review | In build |
