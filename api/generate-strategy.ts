@@ -2,7 +2,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { createHash } from "node:crypto";
 
 const MAX_FIELD_LENGTH = 500;
-const allowedChannels = new Set(["Email", "Slack", "PDF"]);
+const channelLabels: Record<string, string> = {\n  "E-Mail-Nachverfolgung": "Email",\n  "Teamkommunikation": "Slack",\n  "Dokumente und PDFs": "PDF",\n  "Email": "Email",\n  "Slack": "Slack",\n  "PDF": "PDF"\n};\nconst allowedChannels = new Set(Object.keys(channelLabels));
 
 type StrategyInput = {
   industry: string;
@@ -287,7 +287,7 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const input: StrategyInput = { industry, businessSize, painPoint, role, channel };
+    const input: StrategyInput = { industry, businessSize, painPoint, role, channel: channelLabels[channel] };
     const prompt = buildPrompt(input);
     const result = provider === "openai"
       ? await generateWithOpenAI(prompt)
