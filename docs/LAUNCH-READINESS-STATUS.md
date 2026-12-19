@@ -8,6 +8,11 @@
 
 ## Completed in the repository
 
+- [x] Added an internal service catalogue/business model with concrete scope, deliverables, exclusions, acceptance criteria, revenue model and delivery lifecycle.
+- [x] Added a per-service readiness matrix and a safe automation delivery runbook covering human approval, privacy/security review, testing, rollback and handover.
+- [x] Updated the German services page to describe bounded deliverables, a four-step delivery lifecycle and ongoing care with explicit limits; removed the standalone SEO product framing.
+- [x] Added an animated, perspective-styled workflow map to the live website/enquiry/automation showcase; reduced-motion support is included.
+
 - [x] Created the first structured service catalogue and business-model specification, including deliverables, exclusions, acceptance criteria, revenue model, delivery lifecycle, proof rules and per-service readiness gates. This is an internal specification; it does not claim that every service is production-ready.
 
 - [x] German-first customer journey exists on the feature branch.
