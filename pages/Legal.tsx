@@ -28,7 +28,7 @@ const pageContent: Record<LegalPageKind, { title: string; intro: string; section
       { title: 'Kontaktformular und E-Mail', body: 'Die Website übermittelt die Eingaben des Kontakt- oder Gesprächsanfrageformulars nicht an einen eigenen Formularspeicher. Beim Auswählen der Schaltfläche wird ein E-Mail-Entwurf im E-Mail-Programm der besuchenden Person vorbereitet. Die Nachricht wird erst versendet, wenn die Person sie in ihrem E-Mail-Programm selbst absendet. Ab diesem Zeitpunkt werden die Angaben im Rahmen der E-Mail-Kommunikation verarbeitet. Die tatsächlich eingesetzten E-Mail-Dienste und deren Bedingungen müssen in der finalen Datenschutzerklärung berücksichtigt werden.' },
       { title: 'KI-gestützte Workflow-Einschätzung', body: 'Wenn die freiwillige Workflow-Einschätzung verwendet wird, werden die eingegebenen Angaben zu Rolle, Branche, Unternehmensgröße, Arbeitsproblem und gewünschtem Ausgabeformat an die serverseitige API dieser Website übermittelt und zur Erstellung einer Antwort an die Google-Gemini-API weitergegeben. Bitte keine Passwörter, besonderen Kategorien personenbezogener Daten oder vertraulichen Kundendaten eingeben. Die genaue Google-Vertragskonfiguration, Datenverarbeitung, mögliche Drittlandübermittlungen und Speicherfristen müssen vor dem Start geprüft und hier konkret beschrieben werden.' },
       { title: 'Hosting, technische Protokolle und Missbrauchsschutz', body: 'Die Website wird über Vercel bereitgestellt. Für den Schutz des KI-Endpunkts wird Upstash Redis als Ratenbegrenzung eingesetzt. Dabei wird eine aus der Client-IP gebildete SHA-256-Kennung als Schlüssel für ein zeitlich begrenztes Zählfenster verwendet; die unveränderte IP-Adresse wird nicht als Redis-Schlüssel gespeichert. Technische Zugriffs- und Fehlerprotokolle der eingesetzten Anbieter sowie deren Speicherfristen müssen anhand der tatsächlichen Kontoeinstellungen und Verträge ergänzt werden.' },
-      { title: 'Schriftarten', body: 'Die aktuelle Startseite bindet die Schriftart Inter über Google Fonts ein. Beim Laden der Seite kann der Browser deshalb eine Verbindung zu Google-Servern herstellen. Vor Veröffentlichung sollte entschieden werden, ob die Schrift lokal gehostet wird; andernfalls sind die damit verbundenen Empfänger- und Transferinformationen sowie die Rechtsgrundlage zu prüfen und korrekt zu erläutern.' },
+      { title: 'Schriftarten', body: 'Die Website verwendet Systemschriften des jeweiligen Betriebssystems und bindet keine Schriftdateien über Google Fonts oder einen anderen externen Schriftanbieter ein.' },
       { title: 'Cookies und ähnliche Technologien', body: 'Die aktuell überprüften Dateien enthalten keine bewusst eingebundene Analyse- oder Werbeplattform. Das ist keine abschließende technische Prüfung aller ausgelieferten Skripte und Anbieter. Vor Veröffentlichung müssen sämtliche Cookies, Local-Storage-Einträge, eingebetteten Dienste und sonstigen Zugriffe auf Endgeräte geprüft werden. Eine Einwilligung ist nach § 25 TDDDG erforderlich, soweit keine gesetzliche Ausnahme greift.' },
       { title: 'Rechtsgrundlagen, Empfänger und Drittlandübermittlungen', body: '[Für jeden einzelnen Zweck die konkrete Rechtsgrundlage nach DSGVO angeben. Alle Empfänger und Auftragsverarbeiter, Rollen, eingesetzten Vertragsgrundlagen, Drittlandtransfers und ggf. Garantien konkret benennen. Keine pauschale Einwilligung für alle Verarbeitungen verwenden.]' },
       { title: 'Speicherdauer und Betroffenenrechte', body: '[Konkrete Speicherdauer oder nachvollziehbare Kriterien je Verarbeitung nennen. Informationen zu Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch, Widerruf erteilter Einwilligungen und Beschwerderecht bei einer Datenschutzaufsichtsbehörde ergänzen.]' },
@@ -54,12 +54,12 @@ const LegalPage: React.FC<LegalPageProps> = ({ page }) => {
   return (
     <Layout>
       <SEOHead title={content.title} description={content.intro} noIndex />
-      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="w-full bg-white px-4 py-14 text-slate-900 sm:px-6 lg:px-8"><div className="mx-auto max-w-4xl">
         <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
           <p className="text-sm font-bold uppercase tracking-wide">Vorläufiger Entwurf – nicht final</p>
           <p className="mt-2 text-sm leading-relaxed">{content.intro}</p>
         </div>
-        <h1 className="mt-10 text-4xl font-bold text-dark-900">{content.title}</h1>
+        <h1 className="mt-10 break-words text-4xl font-bold text-dark-900">{content.title}</h1>
         <div className="mt-8 space-y-8">
           {content.sections.map((section) => (
             <section key={section.title}>
@@ -68,8 +68,8 @@ const LegalPage: React.FC<LegalPageProps> = ({ page }) => {
             </section>
           ))}
         </div>
-        <p className="mt-12 border-t border-gray-200 pt-6 text-sm leading-relaxed text-gray-500">Diese Seiten sind noch nicht vollständig und dürfen erst nach Ergänzung der tatsächlichen Anbieterangaben, Prüfung der technischen Datenflüsse und rechtlicher Prüfung als endgültige Rechtstexte verwendet werden.</p>
-      </section>
+        <p className="mt-12 border-t border-gray-200 pt-6 text-sm leading-relaxed text-gray-600">Diese Seiten sind noch nicht vollständig und dürfen erst nach Ergänzung der tatsächlichen Anbieterangaben, Prüfung der technischen Datenflüsse und rechtlicher Prüfung als endgültige Rechtstexte verwendet werden.</p>
+      </div></section>
     </Layout>
   );
 };

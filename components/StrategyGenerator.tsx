@@ -53,6 +53,7 @@ const StrategyGenerator: React.FC = () => {
         // Scroll results into view after render
         setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          resultRef.current?.focus({ preventScroll: true });
         }, 100);
       }, 500);
     } else {
@@ -109,7 +110,7 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
   };
 
   return (
-    <div className="bg-brand-900 rounded-3xl p-6 md:p-12 text-white overflow-hidden relative shadow-2xl border border-brand-700">
+    <div className="bg-brand-900 rounded-3xl p-6 md:p-12 text-white overflow-hidden relative min-w-0 shadow-2xl border border-brand-700">
       {/* Background Effects */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform -translate-x-1/2 translate-y-1/2"></div>
@@ -127,41 +128,48 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
           </p>
 
           <form onSubmit={handleGenerate} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid min-w-0 grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="flex items-center text-sm font-medium text-brand-200">
+                <label htmlFor="strategy-role" className="flex items-center text-sm font-medium text-brand-200">
                   <User className="w-4 h-4 mr-2" /> Ihre Rolle <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input
+                  id="strategy-role"
+                  name="role"
+                  autoComplete="organization-title"
                   type="text"
                   placeholder="z. B. Inhaber, Berater, Betriebsleitung"
                   maxLength={500}
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
+                  className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                   required
                 />
               </div>
               <div className="space-y-2">
-                <label className="flex items-center text-sm font-medium text-brand-200">
+                <label htmlFor="strategy-industry" className="flex items-center text-sm font-medium text-brand-200">
                    <Briefcase className="w-4 h-4 mr-2" /> Branche <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input
+                  id="strategy-industry"
+                  name="industry"
                   type="text"
                   placeholder="z. B. Handwerk, Beratung, Onlinehandel"
                   maxLength={500}
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
+                  className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                   value={industry}
                   onChange={(e) => setBranche(e.target.value)}
                   required
                 />
               </div>
               <div className="space-y-2">
-                 <label className="flex items-center text-sm font-medium text-brand-200">
+                 <label htmlFor="strategy-size" className="flex items-center text-sm font-medium text-brand-200">
                    <Building className="w-4 h-4 mr-2" /> Unternehmensgröße
                  </label>
                 <select
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
+                  id="strategy-size"
+                  name="size"
+                  className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
                 >
@@ -172,11 +180,13 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                 </select>
               </div>
               <div className="space-y-2">
-                 <label className="flex items-center text-sm font-medium text-brand-200">
+                 <label htmlFor="strategy-channel" className="flex items-center text-sm font-medium text-brand-200">
                    <Share2 className="w-4 h-4 mr-2" /> Welcher Arbeitsbereich passt am besten?
                  </label>
                 <select
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
+                  id="strategy-channel"
+                  name="channel"
+                  className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all [&>option]:text-dark-900"
                   value={channel}
                   onChange={(e) => setChannel(e.target.value)}
                 >
@@ -186,14 +196,16 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                 </select>
               </div>
               <div className="space-y-2 md:col-span-2">
-                <label className="flex items-center text-sm font-medium text-brand-200">
+                <label htmlFor="strategy-pain-point" className="flex items-center text-sm font-medium text-brand-200">
                   <AlertCircle className="w-4 h-4 mr-2" /> Größter Engpass <span className="text-red-400 ml-1">*</span>
                 </label>
                 <input
+                   id="strategy-pain-point"
+                   name="painPoint"
                    type="text"
                    placeholder="z. B. manuelle Dateneingabe, Supportanfragen ..."
                    maxLength={500}
-                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
+                   className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/10 transition-all"
                    value={painPoint}
                    onChange={(e) => setPainPoint(e.target.value)}
                    required
@@ -208,7 +220,7 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-brand-500 px-7 py-4 font-bold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-brand-500 px-7 py-4 font-bold text-dark-900 shadow-lg shadow-brand-500/30 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
             >
               {loading ? (
                 <><Loader2 className="mr-2 h-5 w-5 animate-spin" />Erstelle Vorschlag ...</>
@@ -218,16 +230,16 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
             </button>
 
             {loading && (
-              <div className="w-full bg-brand-800 rounded-full h-2.5 mt-4">
+              <div className="w-full bg-brand-800 rounded-full h-2.5 mt-4" role="progressbar" aria-label="Fortschritt der Erstellung" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
                 <div
                   className="bg-brand-400 h-2.5 rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 ></div>
-                <p className="text-center text-xs text-brand-300 mt-2">Analysiere {industry} ...</p>
+                <p className="text-center text-xs text-brand-300 mt-2" role="status" aria-live="polite">Analysiere {industry} ...</p>
               </div>
             )}
 
-            {error && <p className="text-red-300 text-sm mt-2 bg-red-900/20 p-2 rounded border border-red-500/30">{error}</p>}
+            {error && <p role="alert" className="text-red-300 text-sm mt-2 bg-red-900/20 p-2 rounded border border-red-500/30">{error}</p>}
 
             <p className="text-xs text-brand-300 mt-4 text-center">
               KI-generierte Planungshilfe. Prüfen Sie Werkzeugempfehlungen, Zeitschätzungen und Eignung, bevor Sie handeln.
@@ -235,7 +247,7 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
           </form>
         </div>
       ) : (
-        <div className="relative z-10 animate-fade-in-up" ref={resultRef}>
+        <div className="relative z-10 animate-fade-in-up" ref={resultRef} tabIndex={-1} role="region" aria-labelledby="strategy-report-title">
           <div className="flex flex-col md:flex-row justify-between items-start mb-8 pb-6 border-b border-brand-700 gap-4">
             <div>
               <div className="flex items-center space-x-2 mb-2">
@@ -243,7 +255,7 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
                     Individueller Bericht für {role}
                  </span>
               </div>
-              <h3 className="text-3xl font-bold mb-2">Automatisierungsstrategie</h3>
+              <h3 id="strategy-report-title" className="text-3xl font-bold mb-2">Automatisierungsstrategie</h3>
               <p className="text-brand-200 text-sm">Branche: {industry} • Größe: {size}</p>
             </div>
             <div className="flex gap-2">
