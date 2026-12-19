@@ -49,8 +49,8 @@ const Home: React.FC = () => {
   return (
     <Layout>
       <SEOHead
-        title="Websites and practical automation for small businesses"
-        description="Umsetzia helps small businesses in Germany improve their websites, enquiry handling and repetitive workflows with practical digital systems."
+        title="Websites und praktische Automatisierung für kleine Unternehmen"
+        description="Umsetzia unterstützt kleine Unternehmen in Deutschland mit klaren Websites, besserer Anfragebearbeitung und praktischer Prozessautomatisierung."
       />
 
       <section className="relative overflow-hidden bg-white py-20 md:py-28">
