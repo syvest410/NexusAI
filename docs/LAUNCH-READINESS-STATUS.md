@@ -8,6 +8,8 @@
 
 ## Completed in the repository
 
+- [x] Created the first structured service catalogue and business-model specification, including deliverables, exclusions, acceptance criteria, revenue model, delivery lifecycle, proof rules and per-service readiness gates. This is an internal specification; it does not claim that every service is production-ready.
+
 - [x] German-first customer journey exists on the feature branch.
 - [x] Contact and introductory-call email handoff were tested and confirmed by the owner on the earlier German preview.
 - [x] Fictional local-trades website demo added at `/#/demo/handwerk`.
