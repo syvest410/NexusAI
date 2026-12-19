@@ -20,7 +20,7 @@ const HeroExperience: React.FC = () => (
         <div className="mt-9 flex flex-col gap-3 sm:flex-row"><a href="#erlebnis" className="um-button-primary"><Play className="h-4 w-4 fill-current" /> Live-Erlebnis starten</a><a href="#kontaktstart" className="um-button-secondary">Projekt besprechen <ArrowUpRight className="h-4 w-4" /></a></div>
         <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-slate-400"><span className="flex items-center gap-2"><Check className="h-4 w-4 text-lime-300" /> Klarer Leistungsumfang</span><span className="flex items-center gap-2"><Check className="h-4 w-4 text-lime-300" /> Menschlich geprüft</span><span className="flex items-center gap-2"><Check className="h-4 w-4 text-lime-300" /> Für den Alltag gebaut</span></div>
       </div>
-      <div className="um-orbit-stage" aria-label="Animierte 3D-Visualisierung eines vernetzten digitalen Geschäftssystems">
+      <div className="um-orbit-stage" role="img" aria-label="Animierte 3D-Visualisierung eines vernetzten digitalen Geschäftssystems">
         <div className="um-orbit-halo" /><div className="um-orbit um-orbit-one"><span /><i /><b /></div><div className="um-orbit um-orbit-two"><span /><i /></div><div className="um-orbit um-orbit-three"><span /></div>
         <div className="um-core"><div className="um-core-inner"><Layers3 className="h-10 w-10 text-lime-200" /><span>UMSETZIA</span><small>BUSINESS ENGINE</small></div></div>
         <div className="um-float-card um-float-top"><span className="um-float-icon"><Workflow className="h-4 w-4" /></span><span><b>Workflows</b><small>klar verbunden</small></span><span className="um-live-dot" /></div>
