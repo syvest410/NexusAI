@@ -10,7 +10,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <div className="flex min-h-screen flex-col font-sans">
-      <header className="um-header">
+      <a href="#main-content" className="um-skip-link">Zum Inhalt springen</a>
+      <header className="um-header" onKeyDown={(event) => { if (event.key === "Escape") closeMenu(); }}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex h-[76px] items-center justify-between">
             <Link to="/" className="flex items-center gap-3" onClick={closeMenu} aria-label="Umsetzia Startseite">
@@ -23,17 +24,17 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <Link to="/contact" className={isActive('/contact')}>Kontakt</Link>
               <Link to="/strategy-call" className="um-nav-cta">Gespräch anfragen <ArrowUpRight className="h-4 w-4" /></Link>
             </nav>
-            <button type="button" className="rounded-lg p-2 text-slate-200 hover:bg-white/10 md:hidden" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={isMenuOpen}>{isMenuOpen ? <X /> : <Menu />}</button>
+            <button type="button" className="rounded-lg p-2 text-slate-200 hover:bg-white/10 md:hidden" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={isMenuOpen} aria-controls="um-mobile-navigation">{isMenuOpen ? <X /> : <Menu />}</button>
           </div>
         </div>
-        {isMenuOpen && <nav className="um-mobile-nav md:hidden" aria-label="Mobile Navigation"><div className="space-y-1 px-5 py-4">
+        {isMenuOpen && <nav id="um-mobile-navigation" className="um-mobile-nav md:hidden" aria-label="Mobile Navigation"><div className="space-y-1 px-5 py-4">
           <Link to="/" onClick={closeMenu} className="block rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-white/5">Startseite</Link>
           <Link to="/solutions" onClick={closeMenu} className="block rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-white/5">Leistungen</Link>
           <Link to="/contact" onClick={closeMenu} className="block rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-white/5">Kontakt</Link>
           <Link to="/strategy-call" onClick={closeMenu} className="mt-2 flex items-center justify-center gap-2 rounded-full bg-lime-300 px-4 py-3 text-sm font-bold text-slate-950">Gespräch anfragen <ArrowUpRight className="h-4 w-4" /></Link>
         </div></nav>}
       </header>
-      <main className="flex-grow">{children}</main>
+      <main id="main-content" className="flex-grow" tabIndex={-1}>{children}</main>
       <footer className="um-footer py-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_.7fr_.9fr]">
