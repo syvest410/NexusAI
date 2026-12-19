@@ -101,7 +101,7 @@ Nutzen Sie diese Roadmap als Ausgangspunkt. Prüfen Sie die Annahmen und klären
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Umsetzia_Strategy_${industry.replace(/\s+/g, '_')}.txt`;
+    link.download = `Umsetzia_Strategie_${industry.replace(/\s+/g, '_')}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
