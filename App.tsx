@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import Solutions from './pages/Solutions';
 import DemoHandwerk from './pages/DemoHandwerk';
 import DemoAnfragen from './pages/DemoAnfragen';
+import DemoAutomation from './pages/DemoAutomation';
 import BookCall from './pages/BookCall';
 import Contact from './pages/Contact';
 import LegalPage from './pages/Legal';
@@ -15,6 +16,7 @@ const App: React.FC = () => (
       <Route path="/solutions" element={<Solutions />} />
       <Route path="/demo/handwerk" element={<DemoHandwerk />} />
       <Route path="/demo/anfragen" element={<DemoAnfragen />} />
+      <Route path="/demo/automation" element={<DemoAutomation />} />
       <Route path="/blog/*" element={<Navigate to="/solutions" replace />} />
       <Route path="/case-studies" element={<Navigate to="/solutions" replace />} />
       <Route path="/strategy-call" element={<BookCall />} />
