@@ -78,8 +78,8 @@ export interface EnquiryAuditEvent {
  * Mutations and their audit event must commit in one transaction.
  */
 export interface EnquiryRepository {
-  listByTenant(tenantId: string, query: EnquiryListQuery): Promise<EnquiryRecord[]>;
-  findByTenant(tenantId: string, enquiryId: string): Promise<EnquiryRecord | null>;
+  listByTenant(input: { tenantId: string; userId: string; query: EnquiryListQuery }): Promise<EnquiryRecord[]>;
+  findByTenant(input: { tenantId: string; userId: string; enquiryId: string }): Promise<EnquiryRecord | null>;
   insertForTenant(input: {
     tenantId: string;
     actorUserId: string;

@@ -105,7 +105,7 @@ export async function listEnquiries(
   assertCan(principal, 'list', now);
   const limit = Math.min(Math.max(Math.trunc(query.limit ?? 25), 1), 50);
   const offset = Math.max(Math.trunc(query.offset ?? 0), 0);
-  return repository.listByTenant(principal.tenantId, { status: query.status, limit, offset });
+  return repository.listByTenant({ tenantId: principal.tenantId, userId: principal.userId, query: { status: query.status, limit, offset } });
 }
 
 export async function getEnquiry(
@@ -116,7 +116,7 @@ export async function getEnquiry(
 ): Promise<EnquiryRecord> {
   assertCan(principal, 'read', now);
   assertSupportRecordScope(principal, enquiryId);
-  const record = await repository.findByTenant(principal.tenantId, enquiryId);
+  const record = await repository.findByTenant({ tenantId: principal.tenantId, userId: principal.userId, enquiryId });
   if (!record) throw new EnquiryNotFoundError();
   return record;
 }
@@ -149,7 +149,7 @@ export async function updateEnquiryStatus(
     throw new EnquiryValidationError('The requested status is invalid.');
   }
 
-  const current = await repository.findByTenant(principal.tenantId, enquiryId);
+  const current = await repository.findByTenant({ tenantId: principal.tenantId, userId: principal.userId, enquiryId });
   if (!current) throw new EnquiryNotFoundError();
 
   const status = nextStatus as EnquiryStatus;
@@ -165,7 +165,7 @@ export async function updateEnquiryStatus(
     nextStatus: status,
   });
   if (!updated) {
-    const latest = await repository.findByTenant(principal.tenantId, enquiryId);
+    const latest = await repository.findByTenant({ tenantId: principal.tenantId, userId: principal.userId, enquiryId });
     if (!latest) throw new EnquiryNotFoundError();
     throw new EnquiryConflictError('The enquiry changed while the status was being updated. Refresh and try again.');
   }

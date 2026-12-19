@@ -246,44 +246,73 @@ Eine rein EU-basierte Datenbank garantiert für sich genommen keine DSGVO-Konfor
 11. Pilot mit schriftlicher Kundenfreigabe, begrenztem Umfang, Datenverarbeitungsvertrag und klarer Abschalt-/Exportoption.
 12. Erst nach mehreren belastbaren Piloten SaaS-Produktisierung und Abrechnung erwägen.
 
-## 11. Implementierte Anwendungsgrundlage
+## 11. Implementierte Anwendungs- und Adaptergrundlage
 
-Die folgenden provider-neutralen Dateien sind auf dem Feature-Branch vorhanden:
+Auf dem Feature-Branch liegen jetzt folgende Bausteine:
 
-- `server/enquiries/types.ts` — Auth-, Rollen-, Daten- und Repository-Verträge.
-- `server/enquiries/authorization.ts` — Role-action matrix und ticketgebundene Supportfreigabe.
-- `server/enquiries/service.ts` — tenant-scoped list/read/create/status/delete use cases, allow-listed payload validation and status transition rules.
-- `server/enquiries/http.ts` — Framework-neutral HTTP factory with authentication dependency, exact Origin allowlist for mutations, JSON content-type check, 8 KB body limit, rate-limit dependency, no-store responses and non-disclosing 404 for foreign records.
-- `server/enquiries/test-support.ts` — in-memory synthetic repository with test audit-event capture only.
-- `server/enquiries/enquiries.security.test.ts` — Node test-runner regression suite.
+- `server/enquiries/types.ts` — Auth-, Rollen-, Daten- und Repository-Verträge. Jede Leseoperation trägt nun sowohl die Mandanten-ID als auch die verifizierte Benutzer-ID.
+- `server/enquiries/auth.ts` — Komposition aus verifiziertem Session-Subject und serverseitiger aktiver Mandantenmitgliedschaft. Provider-Claims oder Request-JSON liefern niemals direkt Rolle oder Mandantenberechtigung.
+- `server/enquiries/authorization.ts` — Rollenmatrix und bestehende ticketgebundene Supportfreigabe.
+- `server/enquiries/service.ts` — mandantengebundene Use Cases, Eingabe-Whitelist und Statusübergänge.
+- `server/enquiries/http.ts` — Framework-neutrale HTTP-Factory mit Authentifizierung, exakter Origin-Allowlist bei Mutationen, JSON-/8-KB-Limit, Rate-Limit-Schnittstelle und nicht offenbarendem 404.
+- `server/enquiries/postgres.ts` — PostgreSQL-Repository und Membership-Store über eine kleine injizierte Pool-Schnittstelle; keine Datenbankbibliothek, Zugangsdaten oder Vendor-Bindung.
+- `server/enquiries/production.ts` — Composition Root, die Session-Verifier, PostgreSQL-Pool und Rate-Limiter verbindet. Sie mountet oder deployt keinen Endpunkt.
+- `server/enquiries/migrations/001_initial_enquiry_schema.sql` — initiales Schema, Mitgliedschaften, Audit-Tabelle, Indizes sowie FORCE ROW LEVEL SECURITY-Policies.
+- `server/enquiries/test-support.ts` — synthetisches In-Memory-Repository ausschließlich für Unit-Tests.
 
-Repository implementations are contractually required to scope every operation by tenant and commit record changes with their audit event in one database transaction. A production database/RLS implementation still does not exist. Optimistic status transitions require both tenant and expected previous status in the eventual atomic database update.
+### PostgreSQL-Isolation und Transaktionen
 
-Run the suite with `npm test` or `npm run test:security`. The production build also runs the security tests before Vite compiles the browser application.
+- Jede Repository-Operation läuft in einer eigenen Transaktion und setzt `app.user_id` und `app.tenant_id` mit `set_config(..., true)` transaktionslokal. Damit bleiben Benutzer- und Mandantenkontext nicht im Connection-Pool hängen.
+- SQL-Abfragen enthalten zusätzlich explizite Mandantenprädikate und verwenden gebundene Parameter.
+- RLS ist für `tenants`, `tenant_memberships`, `enquiries` und `enquiry_events` aktiviert und erzwungen (`FORCE ROW LEVEL SECURITY`). Policies prüfen die aktive Mitgliedschaft des aktuellen Benutzers und den aktuellen Mandanten.
+- Owner/Staff dürfen Anfragen anlegen und bearbeiten; nur Owner dürfen löschen. Audit-Events sind append-only und werden in derselben Transaktion wie die jeweilige Änderung geschrieben.
+- Statusänderungen verwenden ein atomares `UPDATE ... WHERE status = expected_status`; veraltete Änderungen werden nicht überschrieben.
+- Der Runtime-DB-Role-Check lehnt Superuser, `BYPASSRLS`, `CREATEDB`, `CREATEROLE`, Replikationsrechte, `INHERIT` und Mitgliedschaften in anderen Rollen ab. Tabellenbesitz und Migrationen bleiben von der Runtime-Rolle getrennt.
+- Die Datenbank-Membership-Lookup wählt eine einzelne Mitgliedschaft oder eine explizit als Standard markierte Mitgliedschaft. Bei mehreren gleichberechtigten Mandanten ohne eindeutige Auswahl wird Zugriff verweigert; `x-umsetzia-tenant` ist nur ein Auswahlwert und wird gegen die DB-Mitgliedschaft geprüft.
 
-### Verified test coverage (synthetic only)
+**Sicherheitsgrenze:** Benutzer-/Mandanten-GUCs sind interne, vom Server nach Session-Verifikation gesetzte Kontextwerte. RLS schützt vor vergessenen Tenant-Filtern und normalen Anwendungsfehlern; ein Angreifer mit gestohlenen Datenbank-Zugangsdaten könnte eigene GUC-Werte setzen. Deshalb müssen DB-Credentials ausschließlich serverseitig bleiben, mit Minimalrechten betrieben und geschützt werden. RLS ersetzt weder sichere Authentifizierung noch Schutz der Datenbank-Credentials.
 
-- Role permissions for owner, staff, readonly and support.
-- Expired, absent, overlong and record-mismatched support grants.
-- Cross-tenant record lookup and list isolation.
-- Caller-supplied tenant/source/status field rejection.
-- Creation, status transition and deletion audit-event behaviour in the test repository.
-- Invalid workflow transitions and concurrent-update conflict handling.
-- Unauthenticated request, bad Origin, wrong Content-Type, malformed/oversized JSON, denied role and rate limiting.
-- Tenant query-string tampering does not override server-resolved tenant identity.
+Die PostgreSQL-Schicht ist noch nicht gegen eine echte PostgreSQL-Instanz ausgeführt worden. Die Tests verwenden einen kontrollierten Fake-Connection-Pool und prüfen SQL-Parameter, Kontextsetzung, Transaktionsreihenfolge und Rollback-Verhalten; die Migration erhält zusätzlich statische Sicherheitsprüfungen. Vor jeglicher Live-Nutzung sind Migration, RLS-Policies und Negative-Cross-Tenant-Tests in einer isolierten echten PostgreSQL-Instanz zu fahren.
 
-## 12. Go-live-Blocker
+### Authentifizierungsgrenze
+
+`SessionVerifier` ist ein Vertrag, keine Authentifizierungsimplementierung. Ein konkreter Provider-Adapter muss Signatur, exakten Issuer und Audience, Ablauf-/Not-before-Zeit, Session-Widerruf und MFA-Anforderungen prüfen. Die DB-Mitgliedschaft wird anschließend anhand des issuer-gebundenen Identitätsschlüssels (JSON-encoded issuer/subject tuple) geladen. Der aktuelle PostgreSQL-Membership-Adapter unterstützt ausschließlich Owner, Staff und Read-only. Der bestehende Support-Grant ist weiterhin nur in der synthetischen Anwendungsschicht getestet und wird von den PostgreSQL-RLS-Policies ausdrücklich nicht freigeschaltet.
+
+### Noch nicht verbunden
+
+- Kein Auth-Provider und keine echte Session-Verifikation.
+- Kein PostgreSQL-Server, Pool/Driver, Datenbankprojekt, Secret oder Migration wurde bereitgestellt/ausgeführt.
+- Kein produktiver Rate-Limiter.
+- Die API-Factory ist nicht als Vercel-Route eingebunden.
+- Kein öffentliches Intake-Formular, E-Mail-Versand, CRM, Benachrichtigungs-Worker oder Supportzugriff.
+- Keine realen Kundendaten, keine dauerhafte Live-Speicherung und keine Verarbeitung personenbezogener Daten.
+
+Run the suite with `npm test` or `npm run test:security`. The production build runs it before Vite compilation.
+
+### Verifizierte Tests (synthetische Umgebung)
+
+- Bestehende Rollenmatrix, Support-Grant-Validierung, Mandantentrennung, CRUD-Rechte und HTTP-Eingabe-/Origin-/Rate-Limit-Regeln.
+- Verifizierte Identität + DB-Mitgliedschaft; ungültige Session, manipulierte Mandantenauswahl und nicht unterstützte Rolle fail closed.
+- PostgreSQL-Repository: transaktionslokaler Benutzer-/Mandantenkontext, gebundene Tenant-Parameter, atomare Mutation+Audit, Rollback bei Audit-Fehler und Optimistic-Locking-Konflikt.
+- PostgreSQL-Membership: Prüfung nur aktiver Mitgliedschaften und keine willkürliche Auswahl bei mehreren Mandanten.
+- Statische Migrationstests für FORCE RLS, user-/tenantbezogene Policies und restriktive Runtime-Rolle.
+
+## 12. Provider-Entscheidung (noch offen)
+
+Es wurde bewusst noch kein Hosting-, PostgreSQL- oder Auth-Anbieter ausgewählt. `docs/ENQUIRY-PROVIDER-DECISION.md` hält die Auswahlkriterien, Datenflussfragen, Kosten-/Exit-Prüfung und Freigabe-Gates fest. Der generische Adapter ist nicht gleichbedeutend mit einer Anbieterfreigabe.
+
+## 13. Go-live-Blocker
 
 - [ ] Provider und Verträge freigegeben.
 - [ ] EU-/Drittland-Datenflüsse dokumentiert und geprüft.
-- [ ] Authentifizierung, MFA und Rollenmatrix getestet.
-- [ ] Tenant isolation und Cross-tenant negative tests bestanden.
-- [ ] Backup/restore, export, deletion and retention tests passed.
-- [ ] Abuse/spam/rate-limit controls tested.
-- [ ] Secure logs and incident process tested.
-- [ ] Human approval and no-auto-send controls verified.
-- [ ] Customer-specific legal notice and processor agreement approved.
-- [ ] Contract, support hours and responsibilities approved.
-- [ ] Written customer go-live approval obtained.
+- [ ] Echter Auth-Provider samt MFA, Session-Widerruf und Rollenmatrix getestet.
+- [ ] Migration auf echter PostgreSQL-Version ausgeführt; FORCE RLS und Cross-Tenant-Negativtests direkt gegen die DB bestanden.
+- [ ] Backup/restore, Export, Löschung und Aufbewahrung getestet.
+- [ ] Abuse-/Spam-/Rate-Limit-Kontrollen getestet.
+- [ ] Sichere Logs und Incident-Prozess getestet.
+- [ ] Menschliche Freigabe und kein automatischer Versand nachgewiesen.
+- [ ] Kundenspezifischer Datenschutzhinweis und AV-Vertrag freigegeben.
+- [ ] Vertrag, Supportzeiten und Zuständigkeiten freigegeben.
+- [ ] Schriftliche Go-live-Freigabe des Kunden eingeholt.
 
-**Derzeitiger Status:** Die Anwendungslogik und HTTP factory sind lokal mit synthetischen Testdaten getestet. Es existiert noch keine echte Auth-Integration, Datenbank/RLS, deployte Anfrage-API, dauerhafte Speicherung, Benachrichtigung oder Kundendatenverarbeitung.
+**Derzeitiger Status:** Adapter, Migration und Composition Root sind im Feature-Branch gebaut und lokal mit synthetischen Tests geprüft. Es existiert noch keine echte Auth-Integration, ausgeführte Datenbankmigration, deployte Anfrage-API, Rate-Limit-Integration, dauerhafte Live-Speicherung, Benachrichtigung oder Kundendatenverarbeitung.

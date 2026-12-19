@@ -13,7 +13,10 @@
 - [x] Added a typed, configuration-driven React website starter with reusable sections and a clearly marked, noindex fictional preview route.
 - [x] Added a provider-neutral production enquiry architecture covering tenant isolation, RBAC, data model, APIs, security, GDPR operations, retention and go-live blockers.
 - [x] Implemented the provider-neutral enquiry application/HTTP boundary, tenant-scoped repository contract, status transition controls and record-bound short-lived support grant; API is not mounted and no live persistence/auth provider is connected.
-- [x] Added synthetic security regression tests for roles, cross-tenant access, tenant-field tampering, HTTP origin/content-type/body/rate-limit controls, audit events and concurrent status updates.
+- [x] Added provider-neutral session-verifier/membership composition and issuer-scoped identity keys; roles and tenant selection are resolved from active DB membership, not browser claims.
+- [x] Added PostgreSQL repository and transactional audit writes, transaction-local user/tenant context, atomic status transitions and an initial FORCE RLS schema/policy migration. No database provider or driver is selected and the migration has not been run.
+- [x] Added API composition root for the future auth, PostgreSQL pool, and rate-limiter adapters; no route is mounted and no secrets are read.
+- [x] Expanded regression coverage to 25 passing synthetic tests covering auth, membership, fake-pool transactions/rollback, migration policy assertions and the existing application/HTTP security rules.
 - [x] Added internal bounded offer envelopes for website, enquiry workflow, automation and maintenance; prices remain unapproved and quote calculations remain effort/cost based.
 - [x] Added a dedicated workflow automation demo with synthetic inputs, human approval, a simulated connection failure, retry and manual handoff; added a route and links from the services page.
 - [x] Expanded the enquiry workflow demo with search, status filtering, local-only sample record creation and CSV export; retained explicit synthetic-data/no-persistence/no-external-action disclosures.
@@ -54,11 +57,15 @@
 - [x] Local Chromium loaded `/#/demo/website-starter`; expected configuration sections, fictional-data disclosures and no-contact-submission behaviour were verified; full-page desktop visual review completed.
 - [x] Latest PR branch commit `01ec33d211e0e5bff490ce6ce7d065270e08287c` had a Vercel Preview deployment reach READY (`dpl_9hJFFJSzEwJumJGJKPUrX4p4m7oX`).
 - [ ] Complete mobile/axe/keyboard checks for the new route and smoke-test the hosted deployment; the prior test box could access only the local production preview.
-- [x] Synthetic enquiry security regression suite passes (11 tests); `npm test` runs the suite and `npm run build` runs it before Vite compilation.
+- [x] Enquiry security regression suite passes (25 tests); `npm test` runs the suite and `npm run build` runs it before Vite compilation. PostgreSQL adapter tests use a fake pool; they are not real database integration tests.
 - [ ] Refresh Preview deployment for the latest enquiry-security commits. The Vercel deployment API reached its free daily quota (>100 deployments); the CLI fallback is not installed in the isolated QA box. Local security tests, type-check and production build pass; no production deployment was attempted.
 - [ ] Repeat smoke tests on the hosted Vercel preview after authenticated access is available; Deployment Protection prevented this test box from opening the protected deployment.
 - [ ] Complete manual keyboard-only, screen-reader, 200% zoom/reflow, physical-device and browser-specific mail-client checks.
 - [ ] Complete final visual review and confirm the latest PR diff is clean and ready for owner review.
+
+- [ ] Execute the SQL migration against a disposable real PostgreSQL instance and run the cross-tenant/role-matrix integration plan before considering any production database.
+- [ ] Select and approve an authentication provider and implement its verified-session adapter; the current `SessionVerifier` is an interface only.
+- [ ] Select a PostgreSQL host/region after DPA, subprocessor, transfer, backup, access and cost review; no database resource or credentials were created.
 
 ## Not started / intentionally gated
 

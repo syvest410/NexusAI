@@ -9,9 +9,11 @@ These documents support the zero-cost preparation phase. They are internal worki
 - [Website delivery kit](WEBSITE-DELIVERY-KIT.md) — repeatable website project sequence, content rules, technical baseline, acceptance checks and handover pack.
 - [Configurable client website starter](CLIENT-WEBSITE-STARTER.md) — typed React configuration, reusable site sections, demo route and release gates.
 - [Client website starter test plan](CLIENT-WEBSITE-STARTER-TEST-PLAN.md) — clean build and local browser evidence plus remaining QA.
-- [Enquiry system architecture](ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md) — tenant isolation, roles, data model, API, security, GDPR operations and go-live gates.
-- Enquiry backend source: `../server/enquiries/` — provider-neutral application/HTTP boundary and synthetic tenant repository.
-- Security regression tests: `npm test` — synthetic role, tenant, request validation, rate-limit and concurrency tests.
+- [Enquiry system architecture](ENQUIRY-SYSTEM-TECHNICAL-ARCHITECTURE.md) — tenant isolation, roles, adapters, data model, API, security, GDPR operations and go-live gates.
+- [Enquiry provider decision](ENQUIRY-PROVIDER-DECISION.md) — provider screening criteria and explicit no-provider/no-spend decision.
+- [PostgreSQL integration test plan](ENQUIRY-POSTGRESQL-INTEGRATION-TEST-PLAN.md) — required real-database migration, RLS and cross-tenant tests.
+- Enquiry backend source: `../server/enquiries/` — session/membership ports, PostgreSQL repository, migration, composition root and synthetic repository.
+- Security regression tests: `npm test` — synthetic role, auth, membership, fake-pool transaction, migration-policy and request validation tests.
 - [Offer package envelopes](OFFER-PACKAGE-ENVELOPES.md) — bounded internal package definitions and cost-based quote method.
 - [Automation demo test plan](AUTOMATION-DEMO-TEST-PLAN.md) — manual checks for synthetic processing, human approval, failure, retry and manual fallback.
 - [Enquiry demo test plan](ENQUIRY-DEMO-TEST-PLAN.md) — test cases and explicit limits for the synthetic enquiry pipeline.

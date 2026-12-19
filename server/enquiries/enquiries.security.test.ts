@@ -151,7 +151,7 @@ test('concurrent status change is rejected instead of overwriting newer state', 
     updateEnquiryStatus(staffA, repository, 'inq-1', 'in_review', fixedNow),
     EnquiryConflictError,
   );
-  assert.equal((await repository.findByTenant('tenant-a', 'inq-1'))?.status, 'waiting');
+  assert.equal((await repository.findByTenant({ tenantId: 'tenant-a', userId: 'staff-a', enquiryId: 'inq-1' }))?.status, 'waiting');
 });
 
 test('HTTP API requires authentication, trusted origin and JSON mutation requests', async () => {

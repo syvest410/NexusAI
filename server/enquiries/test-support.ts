@@ -24,7 +24,8 @@ export class SyntheticEnquiryRepository implements EnquiryRepository {
     this.records.set(this.key(record.tenantId, record.id), { ...record });
   }
 
-  async listByTenant(tenantId: string, query: EnquiryListQuery): Promise<EnquiryRecord[]> {
+  async listByTenant(input: { tenantId: string; userId: string; query: EnquiryListQuery }): Promise<EnquiryRecord[]> {
+    const { tenantId, query } = input;
     return [...this.records.values()]
       .filter((record) => record.tenantId === tenantId && (!query.status || record.status === query.status))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -32,7 +33,8 @@ export class SyntheticEnquiryRepository implements EnquiryRepository {
       .map((record) => ({ ...record }));
   }
 
-  async findByTenant(tenantId: string, enquiryId: string): Promise<EnquiryRecord | null> {
+  async findByTenant(input: { tenantId: string; userId: string; enquiryId: string }): Promise<EnquiryRecord | null> {
+    const { tenantId, enquiryId } = input;
     const record = this.records.get(this.key(tenantId, enquiryId));
     return record ? { ...record } : null;
   }
