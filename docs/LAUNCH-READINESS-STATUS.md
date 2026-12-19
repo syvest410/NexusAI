@@ -9,6 +9,7 @@
 ## Completed in the repository
 
 - [x] Created a reusable website delivery kit and client content/asset brief covering discovery, content, implementation, QA, release and handover.
+- [x] Added a dedicated workflow automation demo with synthetic inputs, human approval, a simulated connection failure, retry and manual handoff; added a route and links from the services page.
 - [x] Expanded the enquiry workflow demo with search, status filtering, local-only sample record creation and CSV export; retained explicit synthetic-data/no-persistence/no-external-action disclosures.
 - [x] Added a dedicated enquiry-demo test plan and updated the service readiness matrix.
 
