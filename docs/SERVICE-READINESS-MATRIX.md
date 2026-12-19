@@ -1,0 +1,63 @@
+# Umsetzia — Service Readiness Matrix
+
+**Purpose:** Prevent marketing or selling a service before the business can deliver it reliably.  
+**Status:** Initial baseline for internal use; update after each build and test.
+
+## Status definitions
+
+- **Not started:** no implementation kit or validated demonstration.
+- **In build:** work exists but one or more readiness gates remain open.
+- **Demo-ready:** synthetic demonstration works; production delivery is not yet validated.
+- **Pilot-ready:** internal process, test plan, contract scope and rollback are ready for a tightly bounded pilot, subject to legal/business prerequisites.
+- **Ready to offer:** all service gates pass and capacity, pricing, contracts, data handling and handover are approved.
+
+## Current baseline
+
+| Capability | Existing evidence | Remaining work | Status |
+|---|---|---|---|
+| Website implementation | Fictional handcraft website demo; responsive production-build QA | Standardise reusable starter, content workflow, deployment ownership, client acceptance and maintenance | In build |
+| Website & enquiry audit | Audit checklist and service specification | Add scoring rubric, sample output and timebox; validate effort | In build |
+| Enquiry handling | Synthetic interactive dashboard and workflow blueprint | Decide approved production data store, authentication, permissions, notifications, retention and client-specific deployment | Demo-ready |
+| Workflow automation | Interactive concept simulator and process design principles | Build a dedicated synthetic automation demo with error, retry, approval and rollback states; select no vendor until client need is known | In build |
+| AI-assisted workflow | Server-side strategy generator exists for the website's own planning feature | Define a separate client delivery pattern, provider/data review, evaluation set, monitoring and human approval | In build |
+| Care & optimisation | Service concept only | Define operating hours, tools, backup/monitoring capability, response targets, limits and economics | Not started |
+| Sales/proposal | Proposal and estimation templates | Align templates to approved service packages, pricing and final legal review | In build |
+| Client onboarding/handover | Project brief, QA and handover checklist | Create account/access inventory, secure transfer process and client training checklist | In build |
+
+## Universal service gate
+
+A service cannot be marked Ready to Offer until:
+- [ ] Problem and intended customer are defined.
+- [ ] Scope, exclusions, assumptions and change control are documented.
+- [ ] Reusable implementation kit exists.
+- [ ] Demonstration is functional and accurately labelled.
+- [ ] End-to-end test cases pass.
+- [ ] Failure and manual fallback are tested.
+- [ ] Security, privacy and provider dependencies are reviewed.
+- [ ] Pricing covers actual time, risk, direct costs and support.
+- [ ] Proposal, agreement and payment terms are approved.
+- [ ] Client handover and support ownership are defined.
+- [ ] Delivery capacity and competence are confirmed.
+- [ ] Public wording avoids unsupported claims.
+
+## Evidence to record per service
+
+For each build, store:
+- Git commit or release identifier;
+- test date, environment and test cases;
+- screenshots or walkthrough;
+- known limitations;
+- estimated versus actual hours;
+- third-party dependencies and costs;
+- review owner and next review date.
+
+## Current business-level blockers
+
+- Legal form, registration, tax and VAT setup are not final.
+- Legal pages and contract templates remain drafts.
+- No domain purchase or trademark clearance.
+- No approved production CRM/form/automation vendor.
+- No real client project or testimonial.
+- Hosted preview smoke test and remaining manual accessibility checks are outstanding.
+
+Passing a technical service gate does not override these business-level launch blockers.
